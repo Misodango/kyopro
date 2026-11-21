@@ -1,0 +1,16 @@
+{
+  "valid": true,
+  "score": 800000000,
+  "score_direction": "min",
+  "mean_correct_probability": 0.19999999999999996,
+  "installed_sorters": 0,
+  "conveyors": 1,
+  "reachable_processors": 1,
+  "correct_probability_by_processor": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

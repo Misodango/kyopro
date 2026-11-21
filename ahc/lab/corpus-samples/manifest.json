@@ -1,0 +1,3115 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-11-21T09:46:40.459794+00:00",
+  "catalog_scope": "AHC001--AHC074",
+  "purpose": "Official local-test input availability; acquisition is not solver implementation or benchmark coverage.",
+  "latest_requested_problems": [
+    "ahc074"
+  ],
+  "latest_limit": 3,
+  "max_archive_bytes": 31457280,
+  "status_counts": {
+    "reused_existing_data": 8,
+    "sampled_official_inputs": 66
+  },
+  "contests": [
+    {
+      "contest_id": "ahc001",
+      "task_url": "https://atcoder.jp/contests/ahc001/tasks/ahc001_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.422060+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 50,
+      "existing_data_directory": "data/ahc001",
+      "source_url": "https://img.atcoder.jp/ahc001/ded8fd3366b4ff0b0d7d053f553cdb84.zip",
+      "archive_sha256": "167a9f89fd34c21620d2c5c0eddf5fcc4171a9a86337029225243ac560a59a1c",
+      "provenance_path": "data/ahc001/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc002",
+      "task_url": "https://atcoder.jp/contests/ahc002/tasks/ahc002_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.422838+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc002/8c847d8177acc2dd417be4327252e39e.zip",
+          "archive_sha256": "51afa6e0eb466cadffe2a0a1ef2f16e10aab2b5e7f515876188546955e0b8b86",
+          "archive_size_bytes": 682578,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "in/0000.txt",
+          "sha256": "b9cf03185cb7ca19212a7378ab83c79a0af846c014836e48ce2b7ff183c465dc",
+          "size_bytes": 17677,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "in/0001.txt",
+          "sha256": "9123d67b2794a90595293f6c4a3b0145c52c31067a3fa8b2b7e132a30616e731",
+          "size_bytes": 17716,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "in/0002.txt",
+          "sha256": "0092eab402729a1067b39a6cd204fe869327610739139109e0a73dbef0fd7ae2",
+          "size_bytes": 17709,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc002/8c847d8177acc2dd417be4327252e39e.zip",
+      "archive_sha256": "51afa6e0eb466cadffe2a0a1ef2f16e10aab2b5e7f515876188546955e0b8b86",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc002"
+    },
+    {
+      "contest_id": "ahc003",
+      "task_url": "https://atcoder.jp/contests/ahc003/tasks/ahc003_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.424135+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc003/c1ae4a8996958aa31f5f9d3aa3f51033.zip",
+          "archive_sha256": "9a815dd2008b866e6bb0297f7a77784372acfd37793cd2547efebcb9beb3da7b",
+          "archive_size_bytes": 13197,
+          "used_cached_archive": false,
+          "available_case_count": 0,
+          "status": "no_bundled_inputs"
+        },
+        {
+          "url": "https://img.atcoder.jp/ahc003/499df4d8fb8c9326c7b718917d14f17a.zip",
+          "archive_sha256": "ac718683ae2f66b3706d04e2f302921397de84b89a08570c8260c3012135d4bb",
+          "archive_size_bytes": 2119563,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "in/0000.txt",
+          "sha256": "50109df9e78a3b5570949cd738a6775318c15b227581f3d4b5ee90748fec3a92",
+          "size_bytes": 44258,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "in/0001.txt",
+          "sha256": "fd28e1fcd8c2f0ff54be4fb053718f692ffdef33b211b8fc5ba7dd10fe79af3c",
+          "size_bytes": 44127,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "in/0002.txt",
+          "sha256": "4d916597bd55904cdc4d4a026a7967373eebc008729d20a09570101f0310fc78",
+          "size_bytes": 44209,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc003/499df4d8fb8c9326c7b718917d14f17a.zip",
+      "archive_sha256": "ac718683ae2f66b3706d04e2f302921397de84b89a08570c8260c3012135d4bb",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc003"
+    },
+    {
+      "contest_id": "ahc004",
+      "task_url": "https://atcoder.jp/contests/ahc004/tasks/ahc004_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.424526+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc004",
+      "source_url": "https://img.atcoder.jp/ahc004/a45fa3f18ab177158bf5961b12872f93.zip",
+      "archive_sha256": null,
+      "provenance_path": "data/ahc004/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc005",
+      "task_url": "https://atcoder.jp/contests/ahc005/tasks/ahc005_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.424749+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc005/c746dac8cc11fd18c68063546997666e.zip",
+          "archive_sha256": "ae1567059a688a75b2682a47b7581655e8021ec3b571aa16bd716450f5883b3a",
+          "archive_size_bytes": 73770,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "in/0000.txt",
+          "sha256": "13595e99ef965d3cfef637d977994cb3c2ac333e7d726e382b22980d08660ac6",
+          "size_bytes": 2459,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "in/0001.txt",
+          "sha256": "239d0c05022cda652017207d9963f3837746d2e74ba2d9acdf950276efab579f",
+          "size_bytes": 3089,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "in/0002.txt",
+          "sha256": "68890fbc6222e5771aac9773d0baf0ba0ccfe3528bf41637a5331589279eda03",
+          "size_bytes": 2661,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc005/c746dac8cc11fd18c68063546997666e.zip",
+      "archive_sha256": "ae1567059a688a75b2682a47b7581655e8021ec3b571aa16bd716450f5883b3a",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc005"
+    },
+    {
+      "contest_id": "ahc006",
+      "task_url": "https://atcoder.jp/contests/ahc006/tasks/ahc006_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.428590+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc006",
+      "source_url": "https://img.atcoder.jp/ahc006/c21daebb77aa4d38d65f4d7f7c7249.zip",
+      "archive_sha256": null,
+      "provenance_path": "data/ahc006/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc007",
+      "task_url": "https://atcoder.jp/contests/ahc007/tasks/ahc007_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:08.432764+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc007/a855b6a456c9892b747e147001b0f89.zip",
+          "archive_sha256": "50d13ca564ada8e06e4aea2b797c2c7e19fdc3cecd41b3b48222cc9f35cc76f0",
+          "archive_size_bytes": 1670016,
+          "used_cached_archive": false,
+          "available_case_count": 150,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "a7c2919b6afc3ab435c48e32411dd620a35f0f2e1ae844063be82775a710db73",
+          "size_bytes": 24820,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "b21fe7bbdb0f347d37ae1a2ef7ddc457e3c4f028bcd101a50ee0c8282f189a9e",
+          "size_bytes": 24810,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "4e500d8795a17908d3656f0456537d779f5945c88e4f53635f300b7072c5e04c",
+          "size_bytes": 24884,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc007/a855b6a456c9892b747e147001b0f89.zip",
+      "archive_sha256": "50d13ca564ada8e06e4aea2b797c2c7e19fdc3cecd41b3b48222cc9f35cc76f0",
+      "available_case_count": 150,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc007"
+    },
+    {
+      "contest_id": "ahc008",
+      "task_url": "https://atcoder.jp/contests/ahc008/tasks/ahc008_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:15.432211+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc008/tools_v3.zip",
+          "archive_sha256": "bee27b0f7a548629c55c4a1c74e9a670264f229fd501f662f401356cab82e490",
+          "archive_size_bytes": 45053,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "5abab8e864262e0e6c7a0c4ebc61d4e3538111f02c6f2fa274911ac7585d2f73",
+          "size_bytes": 125,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "af6a0775edf949c1eaf90a352c29c9aa7c6ae5288dd992c60cab203ee46ad2b1",
+          "size_bytes": 205,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "f50de3647d9ffd05adccabf7614e6d0e00f322371b8a7a25f17d496a3e6ea368",
+          "size_bytes": 202,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc008/tools_v3.zip",
+      "archive_sha256": "bee27b0f7a548629c55c4a1c74e9a670264f229fd501f662f401356cab82e490",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc008"
+    },
+    {
+      "contest_id": "ahc009",
+      "task_url": "https://atcoder.jp/contests/ahc009/tasks/ahc009_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:15.467279+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc009",
+      "source_url": "https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60.zip",
+      "archive_sha256": "550e01f0eef9aaf24e0f28958d9f490a766984dcf93af8110d852df245067e2a",
+      "provenance_path": "data/ahc009/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc010",
+      "task_url": "https://atcoder.jp/contests/ahc010/tasks/ahc010_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:15.470761+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc010/d3a6c91ee76cb8.zip",
+          "archive_sha256": "85c510ae959ac05c75ad252909abc511a1517c1325375542ae3311b0dd670d9a",
+          "archive_size_bytes": 78490,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "7116f47c67fa84337b18bdff6397ae27fd0edb1885c40896998a3fbdfb36502b",
+          "size_bytes": 930,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "bb8572ab838073dcd55d9b632ba50a2fb9693082d92b66ea2edf566c48d4cecf",
+          "size_bytes": 930,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "f2039a3df061b34e6df3a31398c458351472bd9d68a81c4ac5910be4c7fd9a90",
+          "size_bytes": 930,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc010/d3a6c91ee76cb8.zip",
+      "archive_sha256": "85c510ae959ac05c75ad252909abc511a1517c1325375542ae3311b0dd670d9a",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc010"
+    },
+    {
+      "contest_id": "ahc011",
+      "task_url": "https://atcoder.jp/contests/ahc011/tasks/ahc011_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:16.156505+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc011/df8bb452a2.zip",
+          "archive_sha256": "3ebb896e7cb31ed34149a714617c40dc4983749b3a9f52efc8639f35e2e763cc",
+          "archive_size_bytes": 34582,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "da44e6e311425a6102a8ef56f00a9644ae1f31ff2ae3dd4eae612a2c3a4797a6",
+          "size_bytes": 48,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "513975486d8d6e12784b0b45d8eaf0c1553de1fda2b62df24377bb70018a16fb",
+          "size_bytes": 62,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "eec9181079429f3e3511bc87286d9ac357f4c3a5f27a8da5840176a918489ba1",
+          "size_bytes": 79,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc011/df8bb452a2.zip",
+      "archive_sha256": "3ebb896e7cb31ed34149a714617c40dc4983749b3a9f52efc8639f35e2e763cc",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc011"
+    },
+    {
+      "contest_id": "ahc012",
+      "task_url": "https://atcoder.jp/contests/ahc012/tasks/ahc012_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:20.727816+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc012",
+      "source_url": "https://img.atcoder.jp/ahc012/f756367b32.zip",
+      "archive_sha256": null,
+      "provenance_path": "data/ahc012/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc013",
+      "task_url": "https://atcoder.jp/contests/ahc013/tasks/ahc013_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:20.729572+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc013/a42302b3af.zip",
+          "archive_sha256": "f237a241d71e4130824b52a3490c83bb405dd78d9f9723647872b238e04f24bb",
+          "archive_size_bytes": 60162,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "fa16ce27a4de5894d4b4a506f61a548b953534ac2269a223aec037c20bb155a1",
+          "size_bytes": 245,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "9cc82717dd014a4bf2f515c8d3be6fcfd617b9568c4d8d317c476753421aa9b9",
+          "size_bytes": 1127,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "4c1b70da6a0419f012bd2d11c5f7163cff6e52bb00792f1464884ce6cd4feae3",
+          "size_bytes": 875,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc013/a42302b3af.zip",
+      "archive_sha256": "f237a241d71e4130824b52a3490c83bb405dd78d9f9723647872b238e04f24bb",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc013"
+    },
+    {
+      "contest_id": "ahc014",
+      "task_url": "https://atcoder.jp/contests/ahc014/tasks/ahc014_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:20.778766+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc014/a3c240f5b1.zip",
+          "archive_sha256": "7c651dcb19bb1d6fca9bb792fa08f3ec31c46df55236266248e2f5879bf460af",
+          "archive_size_bytes": 56669,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "c726b10c738905d8f34795f7b7e36c52df5831f953c09d76c10ea3b8a4be2b47",
+          "size_bytes": 347,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "8be4ee066cd20a923b420b924c88f8c4aaadb9d02dbec25e6553a5521b8adbf3",
+          "size_bytes": 434,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "0227e9c2b6c9cd2499056b1ed66f828ff4d9cc0a63d5c1dd8421a01e9a225dc5",
+          "size_bytes": 348,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc014/a3c240f5b1.zip",
+      "archive_sha256": "7c651dcb19bb1d6fca9bb792fa08f3ec31c46df55236266248e2f5879bf460af",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc014"
+    },
+    {
+      "contest_id": "ahc015",
+      "task_url": "https://atcoder.jp/contests/ahc015/tasks/ahc015_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:20.971250+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc015/b639c75d.zip",
+          "archive_sha256": "10ae3597179d011db09356c460b9b1bc4e88d7d58443a6808fdaf265f6835d86",
+          "archive_size_bytes": 52544,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "33ef51157f7d711586af74156d0c55abfe34cc90a625d782ea1781ffbcec817a",
+          "size_bytes": 464,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "e3b1299016d822e22799e609a38f2a905a515b1db727bb3668a8adb813897ed0",
+          "size_bytes": 473,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "b858ca03949e2ea802312e75f71f141a33c4c7d37982acdcd0a5247eccbd4b47",
+          "size_bytes": 470,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc015/b639c75d.zip",
+      "archive_sha256": "10ae3597179d011db09356c460b9b1bc4e88d7d58443a6808fdaf265f6835d86",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc015"
+    },
+    {
+      "contest_id": "ahc016",
+      "task_url": "https://atcoder.jp/contests/ahc016/tasks/ahc016_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:21.710806+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc016/d5f3c281.zip",
+          "archive_sha256": "deb94e1de9a56c55bd407113a9281d080071b43ee6fdd01c587d2dd1ded3ceb8",
+          "archive_size_bytes": 44973,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "7aa6b6c67aa5db5fffa7d43a4f2a86f746f2a764381fec5ee9dc61888a543278",
+          "size_bytes": 228,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "e0674cd987172e025464f990b10261f6fc508d950d032ab82e668eaed16962f2",
+          "size_bytes": 316,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e349e6f4fb976007e0462ae237e64dafb9e8e10e14b3bad7fb20bc7576975810",
+          "size_bytes": 320,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc016/d5f3c281.zip",
+      "archive_sha256": "deb94e1de9a56c55bd407113a9281d080071b43ee6fdd01c587d2dd1ded3ceb8",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc016"
+    },
+    {
+      "contest_id": "ahc017",
+      "task_url": "https://atcoder.jp/contests/ahc017/tasks/ahc017_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:27.314639+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc017/a7a9e57e.zip",
+          "archive_sha256": "a143383aef48481af19fe83d8bb2397feb641ca17bc6d5cb685ce085938c8ab7",
+          "archive_size_bytes": 1320094,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "1565e7d77fd41f712d3edf8db7427c1557f424fde7243d441c248b5f5de239a3",
+          "size_bytes": 37505,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "840eeacdb82a46af8c11c2c9f1c449f53a88e05f83e931fd7dcd9243cc663638",
+          "size_bytes": 20583,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "cc8160bf608e5666fefe42f49d454d9f3612e33e7544f50ecad18c316fc43884",
+          "size_bytes": 28802,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc017/a7a9e57e.zip",
+      "archive_sha256": "a143383aef48481af19fe83d8bb2397feb641ca17bc6d5cb685ce085938c8ab7",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc017"
+    },
+    {
+      "contest_id": "ahc018",
+      "task_url": "https://atcoder.jp/contests/ahc018/tasks/ahc018_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:27.319058+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc018/6bada50282.zip",
+          "archive_sha256": "b1a4f09ded38c019f89be3556e857465d6ad92d9ee3051a591a2ca1382383f5d",
+          "archive_size_bytes": 5951371,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "0c169f3b411e13faf9582d75c017af99fb1584c67022f24dbeee3babfed173a5",
+          "size_bytes": 164408,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "9071915246bf1bcea0b522f63dceb7076bb8fadd89d7786248c6f4452e587003",
+          "size_bytes": 150330,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "1cf38bc92311324bdd44eb28a9a840e70526d22e3577a6c8fc493eb904564f3e",
+          "size_bytes": 167600,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc018/6bada50282.zip",
+      "archive_sha256": "b1a4f09ded38c019f89be3556e857465d6ad92d9ee3051a591a2ca1382383f5d",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc018"
+    },
+    {
+      "contest_id": "ahc019",
+      "task_url": "https://atcoder.jp/contests/ahc019/tasks/ahc019_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:27.322369+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc019/b36525d8.zip",
+          "archive_sha256": "2978a1bbb6a4ec2c28f4819007af65bdc9b923730d537d0e7f388a6c4282e71d",
+          "archive_size_bytes": 38946,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "c7d8c5f88cfd20302f03a86f7994d916d0e9d3a8d2225e0ddda316a2a5ecb917",
+          "size_bytes": 122,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "8ab43116951781d67652ae360211bf67bbb7ca45a098da604f1c121017540238",
+          "size_bytes": 290,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "eaf2188897124dc9ceb1f9bb5228fc2844a646de6f600b038fc8b46f15d1e2f6",
+          "size_bytes": 290,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc019/b36525d8.zip",
+      "archive_sha256": "2978a1bbb6a4ec2c28f4819007af65bdc9b923730d537d0e7f388a6c4282e71d",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc019"
+    },
+    {
+      "contest_id": "ahc020",
+      "task_url": "https://atcoder.jp/contests/ahc020/tasks/ahc020_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:27.324130+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc020/db611066.zip",
+          "archive_sha256": "5a969d3a45301b4af059f19f07f8208de226b9fb40dd622d4702c8f2a37d1f5b",
+          "archive_size_bytes": 2103212,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "292bc22d679aa616eba67d6b575fd19521bb3e8333b859778b2fd9dc5f5776f0",
+          "size_bytes": 58072,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "9a23e62d99471a9fea079c1d20fc73b559ed870247894aedb76686809bd97681",
+          "size_bytes": 41598,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "681d307b4ba1da7372dbb821b3196c338eb2fff2fa132684e3b10173e6656be1",
+          "size_bytes": 28128,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc020/db611066.zip",
+      "archive_sha256": "5a969d3a45301b4af059f19f07f8208de226b9fb40dd622d4702c8f2a37d1f5b",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc020"
+    },
+    {
+      "contest_id": "ahc021",
+      "task_url": "https://atcoder.jp/contests/ahc021/tasks/ahc021_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:32.972611+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc021/d17182d7.zip",
+          "archive_sha256": "4b6a4c445137b614c20ef6801fa217b1192259062d175d66ab4a7563a249859e",
+          "archive_size_bytes": 113572,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "60e2346c701e0441cb8ee5b45f1f2eeee4984c3cf7fd24f70c6d925c0d6a7676",
+          "size_bytes": 1750,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "e72dfd6cfd48ef202435977153c3cddf749ae51c980b40b55d5812609c3e837c",
+          "size_bytes": 1750,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "83f84b6327e36e75801135dae0d84f904de6d36908c298b15a11a4bb56be294d",
+          "size_bytes": 1750,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc021/d17182d7.zip",
+      "archive_sha256": "4b6a4c445137b614c20ef6801fa217b1192259062d175d66ab4a7563a249859e",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc021"
+    },
+    {
+      "contest_id": "ahc022",
+      "task_url": "https://atcoder.jp/contests/ahc022/tasks/ahc022_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:33.895546+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc022/u4u4grds7n.zip",
+          "archive_sha256": "d4bc4f50335717fe862a2d822c500fdb5d09addd638c5b3518e247ee660ff58d",
+          "archive_size_bytes": 1669699,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "b762341168bc97a4f02d9499310469b75ca6da26c62a8beb5cf5fb4582fb7764",
+          "size_bytes": 33763,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "011939bad2572303bd35017d80cb7918054f82e6366d64dcddfcedbf69cb3b25",
+          "size_bytes": 42592,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "a2a4ef5359f0d9d01193eedcf266a52d2378b43c06c23a8fe924875e10ccf8ca",
+          "size_bytes": 43148,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc022/u4u4grds7n.zip",
+      "archive_sha256": "d4bc4f50335717fe862a2d822c500fdb5d09addd638c5b3518e247ee660ff58d",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc022"
+    },
+    {
+      "contest_id": "ahc023",
+      "task_url": "https://atcoder.jp/contests/ahc023/tasks/asprocon10_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:33.996662+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc023/asprocon10_5XtyY7PgVPtBANvV.zip",
+          "archive_sha256": "0934a5019b97236d97907347f3910feb4fe4bd7c77bf016c76b9f251da08f7e7",
+          "archive_size_bytes": 1228098,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "9e1ebb53814a3dde2b445774fa8a8963d421d2211f1ff0577ec0eb4963f8d900",
+          "size_bytes": 30123,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "d799fa8bd283ccce2c36a4d0a608aedd7493402668db01296304bb79f692c0e2",
+          "size_bytes": 35473,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "f66479cffd2c6b4ec2dcb97f9c4e8422cc6f8f64cc1e7605e7773a9d4decc1c9",
+          "size_bytes": 33471,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc023/asprocon10_5XtyY7PgVPtBANvV.zip",
+      "archive_sha256": "0934a5019b97236d97907347f3910feb4fe4bd7c77bf016c76b9f251da08f7e7",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc023"
+    },
+    {
+      "contest_id": "ahc024",
+      "task_url": "https://atcoder.jp/contests/ahc024/tasks/ahc024_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:34.381378+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc024/AU5KcDyn.zip",
+          "archive_sha256": "dc2c6f5c9a4c11f11d625270ca3e407fda15cb38db01fac4c18b1b7133c3ea23",
+          "archive_size_bytes": 116022,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "9d9be98a6f0a6a19322162aa864c925f21a5c71fd2443a0935429b5b9b78e084",
+          "size_bytes": 7271,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "20d48924bf92f480229bc33c3fda8e4760d575e7ae3c0557780b748058494f2c",
+          "size_bytes": 7289,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "fb982e67594c668469c84afae832fcb29ada1f24424c598fdc115d9a30342175",
+          "size_bytes": 7332,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc024/AU5KcDyn.zip",
+      "archive_sha256": "dc2c6f5c9a4c11f11d625270ca3e407fda15cb38db01fac4c18b1b7133c3ea23",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc024"
+    },
+    {
+      "contest_id": "ahc025",
+      "task_url": "https://atcoder.jp/contests/ahc025/tasks/ahc025_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:38.626070+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc025/tNvZmDfV.zip",
+          "archive_sha256": "ac864127f401f74403a464f45d4188ba65e5caa680ab42e2f14bd6824710fdfe",
+          "archive_size_bytes": 54821,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "273d9ccd548e5cbc7c6ff9ca8d32b2ef29a151e932bf273294dcaaebaa27c848",
+          "size_bytes": 200,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "da5a9eac7dec6ea57470254edb99fece920acdb48e04ba78386187c28882c810",
+          "size_bytes": 365,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "8d8020f68811f1f35ea2a8560dc039ce1abb400a14203bc9fbec85e5be3ba037",
+          "size_bytes": 595,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc025/tNvZmDfV.zip",
+      "archive_sha256": "ac864127f401f74403a464f45d4188ba65e5caa680ab42e2f14bd6824710fdfe",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc025"
+    },
+    {
+      "contest_id": "ahc026",
+      "task_url": "https://atcoder.jp/contests/ahc026/tasks/ahc026_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:38.714568+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc026/lPQezTZx.zip",
+          "archive_sha256": "c2c67b391ae3bb5ef48622507773da415b22f3d7926b7a28acf64d50677da46f",
+          "archive_size_bytes": 63584,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "2b7d0c85bb7d03f89d65eab639f30af1da73c38c4a434c0fb3fe26ef58e4dd57",
+          "size_bytes": 699,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "683e04be70d79434fbaa56b1304a79138f33560cc89804ff3a682325c256f1ca",
+          "size_bytes": 699,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e9767fb5109e9edbc865e4725507be3ffb80a86217de7698ceaf801db7cd09fd",
+          "size_bytes": 699,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc026/lPQezTZx.zip",
+      "archive_sha256": "c2c67b391ae3bb5ef48622507773da415b22f3d7926b7a28acf64d50677da46f",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc026"
+    },
+    {
+      "contest_id": "ahc027",
+      "task_url": "https://atcoder.jp/contests/ahc027/tasks/ahc027_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:39.198909+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc027/aPdjCUIZ_v2.zip",
+          "archive_sha256": "cb237468c91f8b4e7f27ffc5df26d8c4e9ffbeeee3d9d48b8cd91c2190fe63b2",
+          "archive_size_bytes": 128877,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "60f5548f500ae5f92c016fb836494d094312e3c31a9fb1e47b6e6882088c5ad8",
+          "size_bytes": 1767,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "e7489fd8e4b3fe4f63e632f5966300d6887808e28f3d845d0df9d0025cd95d27",
+          "size_bytes": 3027,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "12f098651acd8be79bd00271242a61ebe4c782b350bd952819c751618503ac23",
+          "size_bytes": 1965,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc027/aPdjCUIZ_v2.zip",
+      "archive_sha256": "cb237468c91f8b4e7f27ffc5df26d8c4e9ffbeeee3d9d48b8cd91c2190fe63b2",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc027"
+    },
+    {
+      "contest_id": "ahc028",
+      "task_url": "https://atcoder.jp/contests/ahc028/tasks/ahc028_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:39.363837+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc028/fWRno7xB.zip",
+          "archive_sha256": "16fda683fa619a2082686403ddfd8a54817d5f73d0bc0244babf577aba0d51e0",
+          "archive_size_bytes": 118442,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "108910a6e24cc5386810bc84ad0620a34462860394e185f04285f71377de071a",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "b36b06ba9882ded855f948b0c45d8de31359f07101f86521a0b4eba12c7b4ee7",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "71cebfb9611e2a1e86ec25260fd78229c6b9bc1f0b4f18c38a7bb2c420ab123d",
+          "size_bytes": 1451,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc028/fWRno7xB.zip",
+      "archive_sha256": "16fda683fa619a2082686403ddfd8a54817d5f73d0bc0244babf577aba0d51e0",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc028"
+    },
+    {
+      "contest_id": "ahc029",
+      "task_url": "https://atcoder.jp/contests/ahc029/tasks/ahc029_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:44.275862+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc029/45e6da0b06.zip",
+          "archive_sha256": "eb9ec35da9daae9cc877580edbb82ca5720af96c8d16d39c467b50af25c3eb23",
+          "archive_size_bytes": 1936524,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "2c64e152bf26098dd42d7cbcadad19adccbfddaea563349936664e4c30daeac8",
+          "size_bytes": 32533,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "48d6a0c69a2dce9663d8795e997adc1c194efc7255ec14e4730a0a6ca35ca7fe",
+          "size_bytes": 61917,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "a9e92a335a2ccac4674a471a33f917f2e645c89850a401324b13de9d93e05a51",
+          "size_bytes": 71132,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc029/45e6da0b06.zip",
+      "archive_sha256": "eb9ec35da9daae9cc877580edbb82ca5720af96c8d16d39c467b50af25c3eb23",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc029"
+    },
+    {
+      "contest_id": "ahc030",
+      "task_url": "https://atcoder.jp/contests/ahc030/tasks/ahc030_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:44.343583+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc030/awGA15Om_v3.zip",
+          "archive_sha256": "a4fb47c576734b848977db04cd61ce3192b57b15ff3e5fbea116a5fc64be7f7c",
+          "archive_size_bytes": 324063,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "ddeb9019fe2a4365f2fac06661ad793ba06fc0afae09c03427c0b2300760e9aa",
+          "size_bytes": 6696,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "986419d072721cfc42ecb20d8c3ff0ee44d9eec4b62742567b93a9b63881cdfa",
+          "size_bytes": 5053,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "0dd89f5cedf2400ba2f0ee06a831f529a6c8a552bb87aa1fb73b1cbda5cd9c1c",
+          "size_bytes": 5194,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc030/awGA15Om_v3.zip",
+      "archive_sha256": "a4fb47c576734b848977db04cd61ce3192b57b15ff3e5fbea116a5fc64be7f7c",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc030"
+    },
+    {
+      "contest_id": "ahc031",
+      "task_url": "https://atcoder.jp/contests/ahc031/tasks/ahc031_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:44.469973+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc031/PJcas1sL.zip",
+          "archive_sha256": "20ca7cfc237ddd37a2ec5cffcaa126b3b47fa1e1d2bd99cfe15066e05e3315fc",
+          "archive_size_bytes": 231006,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "1c5c8e74ea7d534ea9a30218a7d53dd3a18663f0b20918424d67ce951073f3c2",
+          "size_bytes": 320,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "e726fa421bf631b8fc01e6a40271390630df3a19cc92e2333982af6304d562db",
+          "size_bytes": 5126,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "9b7662802732c55e366eb2cc05c95c598394b063cdfbd13db1ce9bce2d1f0da0",
+          "size_bytes": 2296,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc031/PJcas1sL.zip",
+      "archive_sha256": "20ca7cfc237ddd37a2ec5cffcaa126b3b47fa1e1d2bd99cfe15066e05e3315fc",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc031"
+    },
+    {
+      "contest_id": "ahc032",
+      "task_url": "https://atcoder.jp/contests/ahc032/tasks/ahc032_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:44.530146+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc032/e2weanqa.zip",
+          "archive_sha256": "3de95d18685cfe2cd856038d347c2598a8e1cde177c9ee0022db2d0f69e97225",
+          "archive_size_bytes": 164517,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "da58c495add09a0074e7fb7835996c6c23600d1982ec6e13c2b81c1707c30639",
+          "size_bytes": 2592,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "ed2ed397f2c4157d2a30cf4402c9ae8fe2c808aaa5fa329f3b3482118f6ed545",
+          "size_bytes": 2594,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "63c2e3ab1525834a81f3766eb0e03f1488ec3cb967b14bd07d0af3e8b1d0992b",
+          "size_bytes": 2592,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc032/e2weanqa.zip",
+      "archive_sha256": "3de95d18685cfe2cd856038d347c2598a8e1cde177c9ee0022db2d0f69e97225",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc032"
+    },
+    {
+      "contest_id": "ahc033",
+      "task_url": "https://atcoder.jp/contests/ahc033/tasks/ahc033_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:50.325960+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc033/ELSlXTEw.zip",
+          "archive_sha256": "7ed433050fed2d0eba0794cf7df2898b54f3e17cd6d2904403e86d970e4c7b77",
+          "archive_size_bytes": 35903,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "8e84fcb79de37c13263855e7925af55a5aa8181e1fe055af747105610a9e0e68",
+          "size_bytes": 67,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "bbe682cfc5df637cc6e00518f9ed6ab28e774e8b8affa49d7d5b1b9534bc92c9",
+          "size_bytes": 67,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "aa1045b6cf7dc21cc2ae1126649f80b8056795d04f6206c0d436fcb5fa8ed7bf",
+          "size_bytes": 67,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc033/ELSlXTEw.zip",
+      "archive_sha256": "7ed433050fed2d0eba0794cf7df2898b54f3e17cd6d2904403e86d970e4c7b77",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc033"
+    },
+    {
+      "contest_id": "ahc034",
+      "task_url": "https://atcoder.jp/contests/ahc034/tasks/ahc034_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:50.458954+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc034/vImT4eac.zip",
+          "archive_sha256": "760ada866c10f11d9f914a5934139cfe740556a07f60e2b6c9b4d17148c6c7fe",
+          "archive_size_bytes": 78306,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "f6697bbca67cd6a8199e89c1201105859df87d7f43ac3691ad09f8268373761f",
+          "size_bytes": 1221,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "4bb23e7fa7f0c5dc0285de94a8df94aeed85bb68b4e80193cded68dcacc8a218",
+          "size_bytes": 1242,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e8c6d97973278c96b64e0a8b6b2d1931de6e1ba2c6da45813028aa5ecd9df662",
+          "size_bytes": 1264,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc034/vImT4eac.zip",
+      "archive_sha256": "760ada866c10f11d9f914a5934139cfe740556a07f60e2b6c9b4d17148c6c7fe",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc034"
+    },
+    {
+      "contest_id": "ahc035",
+      "task_url": "https://atcoder.jp/contests/ahc035/tasks/ahc035_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:50.498122+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc035/F5dI2O6U.zip",
+          "archive_sha256": "65c6519f921863e5772e4a2391d49a8462e85351d2cb5744e62e68ce21d5018e",
+          "archive_size_bytes": 362418,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "f365d9b8a2b061141e6279fe990918bc03a8ae936d24c455b5e63995fd355a34",
+          "size_bytes": 12070,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "c55ab142a40bd1332cec4e715db85f52988fced157606078864738e5744fea4a",
+          "size_bytes": 12050,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "b5485f68278b3c942a864ca34780b6fbadbba5032be9a7ff53c7a720cc818395",
+          "size_bytes": 12075,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc035/F5dI2O6U.zip",
+      "archive_sha256": "65c6519f921863e5772e4a2391d49a8462e85351d2cb5744e62e68ce21d5018e",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc035"
+    },
+    {
+      "contest_id": "ahc036",
+      "task_url": "https://atcoder.jp/contests/ahc036/tasks/ahc036_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:50.946622+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc036/e5f02df53f30d36e.zip",
+          "archive_sha256": "6eb27811e0af9703ec36fc8bd44efdec110d1faa762161d4934d0a29d232944b",
+          "archive_size_bytes": 817663,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "6a6524f3b972b1b5b4cc18ad81b6f24b4545700048c71d549720b8c4b27d6079",
+          "size_bytes": 20064,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "ce4b8c06f56682465c4093d066302984fd938c0d216c9092aacdc1236f17c7e2",
+          "size_bytes": 15161,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "1ccc3c87b055c00f1db91589a4b159ab7ca470dd2ad95a6fc69de7edc71665c7",
+          "size_bytes": 14682,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc036/e5f02df53f30d36e.zip",
+      "archive_sha256": "6eb27811e0af9703ec36fc8bd44efdec110d1faa762161d4934d0a29d232944b",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc036"
+    },
+    {
+      "contest_id": "ahc037",
+      "task_url": "https://atcoder.jp/contests/ahc037/tasks/ahc037_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:56.869051+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc037/WneGTzJP.zip",
+          "archive_sha256": "2cabb0d33a2af69d250b753038ba065fd67de02b32911ac3769e6f8fa74774bf",
+          "archive_size_bytes": 1080400,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "66a65b306c239259ab1bb067a6b45762d1fac2b205f35acd38be9f0052a2ac82",
+          "size_bytes": 19757,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "0824c9e905d0c62fb23ca6cdbe3c48691c6fd90068e64259761fdb640b13b496",
+          "size_bytes": 19771,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "6b3e25fd931f5f2eddf48157ef71c587498d39b52312160899ebdf18e9853f22",
+          "size_bytes": 19755,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc037/WneGTzJP.zip",
+      "archive_sha256": "2cabb0d33a2af69d250b753038ba065fd67de02b32911ac3769e6f8fa74774bf",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc037"
+    },
+    {
+      "contest_id": "ahc038",
+      "task_url": "https://atcoder.jp/contests/ahc038/tasks/ahc038_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:57.072484+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc038/GhBuR36w.zip",
+          "archive_sha256": "17c16e0a69eaba4e199612699bf65ecf7dbc3ac83d297c1a0f6aecf1277dc8c2",
+          "archive_size_bytes": 49677,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "a9b9c5a5ff57581f1def2d84e8873575c728693dfe6245f9683db79b87a4c455",
+          "size_bytes": 489,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "d0f423d50671381f255b33eb841a9d423316f71f0d9381d2bf0dcaa4f54d01c4",
+          "size_bytes": 848,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "61d2a98396cafef74847834a13a02ced1bd0ac946f11dab0506c1b0eda82187f",
+          "size_bytes": 849,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc038/GhBuR36w.zip",
+      "archive_sha256": "17c16e0a69eaba4e199612699bf65ecf7dbc3ac83d297c1a0f6aecf1277dc8c2",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc038"
+    },
+    {
+      "contest_id": "ahc039",
+      "task_url": "https://atcoder.jp/contests/ahc039/tasks/ahc039_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:57.249001+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc039/KNtTkgAy.zip",
+          "archive_sha256": "e9f3a1f20e899e7781eaefcafeb71718a96e96f52822e3204a42be258d037f43",
+          "archive_size_bytes": 5830206,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "a378024c5e74451864939f8e3d31b614636fddb79368f7ce123e3201105631d0",
+          "size_bytes": 120000,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "1bfb30ce6c0a3e21358a06fb53329964414d43674c1827d4b68726c5d2b4b0ba",
+          "size_bytes": 120001,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "d09c6f2ff9e12067e9617d675ec528b86347a0b5af4533bd73d1da0ff9c69aa8",
+          "size_bytes": 120005,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc039/KNtTkgAy.zip",
+      "archive_sha256": "e9f3a1f20e899e7781eaefcafeb71718a96e96f52822e3204a42be258d037f43",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc039"
+    },
+    {
+      "contest_id": "ahc040",
+      "task_url": "https://atcoder.jp/contests/ahc040/tasks/ahc040_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:44:57.633361+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc040/RGoXy7re.zip",
+          "archive_sha256": "7dec6bd96ac23fec2b41c59ce39e0aadf799a31b90929313065040dfe1a0ad45",
+          "archive_size_bytes": 173223,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "61a2c9ae62596a609344aefa13b7a55514563f06ff840148e1f82a7d02d2e567",
+          "size_bytes": 1388,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "93bbdf51259fc2e51c6bab999f84b0c190d28beb95a3e01031a93f4ad7e7cf7f",
+          "size_bytes": 2775,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "d4ae67b08d67aef7e3b648e79c57dde1c45749dd93f079885c2ecfb4805f9477",
+          "size_bytes": 1348,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc040/RGoXy7re.zip",
+      "archive_sha256": "7dec6bd96ac23fec2b41c59ce39e0aadf799a31b90929313065040dfe1a0ad45",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc040"
+    },
+    {
+      "contest_id": "ahc041",
+      "task_url": "https://atcoder.jp/contests/ahc041/tasks/ahc041_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:03.832391+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc041",
+      "source_url": "https://img.atcoder.jp/ahc041/m0Bwp9WL.zip",
+      "archive_sha256": "8ff26edd91a700f08a4798a997a559b60f37d1a32217bfbaf63b8122bcec1386",
+      "provenance_path": "data/ahc041/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc042",
+      "task_url": "https://atcoder.jp/contests/ahc042/tasks/ahc042_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:03.833744+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc042/cnhLtdRT.zip",
+          "archive_sha256": "9435144959a13c67a4b9428ceb474057de86ecb331a3b3c1ad98cc74031dbb69",
+          "archive_size_bytes": 43261,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "5cb9db3b200b430b873f19b7d46ee8d18d14cfdce6e8557282206b814abfbc97",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "621d57d56accd783635edd6dfb82e331348d9b395207e8d43bddd5a0129adec2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "01e2ebdf80d2f156ee63f97251f5090faf9966b8185e4f5a6276d346b8e2f66e",
+          "size_bytes": 423,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc042/cnhLtdRT.zip",
+      "archive_sha256": "9435144959a13c67a4b9428ceb474057de86ecb331a3b3c1ad98cc74031dbb69",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc042"
+    },
+    {
+      "contest_id": "ahc043",
+      "task_url": "https://atcoder.jp/contests/ahc043/tasks/ahc043_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:04.289356+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc043/de43f43a9c.zip",
+          "archive_sha256": "be1de3e41c6a1b6897a2825635fc308b72b3b434f71a440599b09c32fb16bd70",
+          "archive_size_bytes": 318068,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "6fa58fa483856f12fda430812fd9fdad2877f48d4806ebc38c58106383647817",
+          "size_bytes": 597,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "8b276d56acc4d878edd475e1cd9e035d774d7010a00824c111e02c82c5017ccb",
+          "size_bytes": 1803,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "ad81d0746c8c7280f2e2878e0fc40f1f0b2c7bef149187f850cd3845feef29d0",
+          "size_bytes": 937,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc043/de43f43a9c.zip",
+      "archive_sha256": "be1de3e41c6a1b6897a2825635fc308b72b3b434f71a440599b09c32fb16bd70",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc043"
+    },
+    {
+      "contest_id": "ahc044",
+      "task_url": "https://atcoder.jp/contests/ahc044/tasks/ahc044_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:04.665410+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc044/PnJFT8lu.zip",
+          "archive_sha256": "1d63fb96b1b76ebb383fdc083cff4e9b1864a58dcd580d44e16928fbc9a5962d",
+          "archive_size_bytes": 56271,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "4f6de8bbbe1c934e9e346b9ae88ad00af08dc434be2b0f2eba68334c75b5a119",
+          "size_bytes": 501,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "48c9082f021e79ebab3b601c9a90150a0e07e82a1afcbf17585320a1830f6e43",
+          "size_bytes": 503,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "178a46d40989dd968a2b6f8c9b48fbf687d8a6c958da38901aaec4a5a35d7990",
+          "size_bytes": 495,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc044/PnJFT8lu.zip",
+      "archive_sha256": "1d63fb96b1b76ebb383fdc083cff4e9b1864a58dcd580d44e16928fbc9a5962d",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc044"
+    },
+    {
+      "contest_id": "ahc045",
+      "task_url": "https://atcoder.jp/contests/ahc045/tasks/ahc045_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:05.051049+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc045/jOO09LxU_v2.zip",
+          "archive_sha256": "dfaab9fa13032ab4fd60211ac9194dbdfbaa416e0799d834bb75ac4551e47e03",
+          "archive_size_bytes": 1226327,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "7963f18384637c2c833022784551f23515c22243405dc4cd64f7f7017d4a9986",
+          "size_bytes": 23661,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "8096962ee990f40c2ce6be098dd2d804d78fe5b47d5e5cbaa5c14cc879610d5e",
+          "size_bytes": 23491,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "3d4087ba8e459557509fe282795139658a7652a055d07a7b0ac7c2ed321af92f",
+          "size_bytes": 23547,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc045/jOO09LxU_v2.zip",
+      "archive_sha256": "dfaab9fa13032ab4fd60211ac9194dbdfbaa416e0799d834bb75ac4551e47e03",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc045"
+    },
+    {
+      "contest_id": "ahc046",
+      "task_url": "https://atcoder.jp/contests/ahc046/tasks/ahc046_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:09.926440+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc046/EuNd3uow.zip",
+          "archive_sha256": "e25c761f89d545bed344fcbddfed2dab282a524a67e064b4da3d5841efe51858",
+          "archive_size_bytes": 41719,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "af209b22703f3de4b5632bc31bdc1cff73a37dcd45043c41de03f7ffd84a0731",
+          "size_bytes": 209,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "760f217cf8a6f356eabb1c5966637c9aaeb6c32150a4684d90e12b6297e5a16e",
+          "size_bytes": 205,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "50c4010911bd4a7fceab639a576ef28c88413f8a1dc64ae53d8d2f6e71dfcb05",
+          "size_bytes": 212,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc046/EuNd3uow.zip",
+      "archive_sha256": "e25c761f89d545bed344fcbddfed2dab282a524a67e064b4da3d5841efe51858",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc046"
+    },
+    {
+      "contest_id": "ahc047",
+      "task_url": "https://atcoder.jp/contests/ahc047/tasks/ahc047_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:09.927287+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc047/cHmFekjC.zip",
+          "archive_sha256": "f02fae4dd6f9a811d269e28e4338d349ded5e7bb2539a6fea21b568a48ef223c",
+          "archive_size_bytes": 59878,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "9003001fc9a320b9edc8cbff59fbb533063b707a9b048cc4b06bce79279bb781",
+          "size_bytes": 532,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "3537346525fe99f821ee9b82425d7710edf0971df3df069e8fe49a7d7aaf6766",
+          "size_bytes": 525,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "9c32a757bf8684fec7f20ad1e90aca30319f6912c5647dbf36c6ec96b121cc13",
+          "size_bytes": 542,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc047/cHmFekjC.zip",
+      "archive_sha256": "f02fae4dd6f9a811d269e28e4338d349ded5e7bb2539a6fea21b568a48ef223c",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc047"
+    },
+    {
+      "contest_id": "ahc048",
+      "task_url": "https://atcoder.jp/contests/ahc048/tasks/ahc048_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:10.277372+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc048/lI5DXOAV.zip",
+          "archive_sha256": "109dae9526eb761204d32060e6c8ef791688809be9eea5d1d9821ff1e5c402eb",
+          "archive_size_bytes": 984968,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "038cdab24bc43b67aa6b8be00238dd6465bd05cc8caad3611a063c2ff390c7e5",
+          "size_bytes": 24117,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "84ef17db8e7cf4b06c0da12125a1e1872f6988c585ac40543ef052d8adedca5d",
+          "size_bytes": 24235,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "77bfab3fb899e886fefb44763eaca795d83b68498c1db0b7d439e9f20ef2da76",
+          "size_bytes": 24140,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc048/lI5DXOAV.zip",
+      "archive_sha256": "109dae9526eb761204d32060e6c8ef791688809be9eea5d1d9821ff1e5c402eb",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc048"
+    },
+    {
+      "contest_id": "ahc049",
+      "task_url": "https://atcoder.jp/contests/ahc049/tasks/ahc049_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:10.691894+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc049/LDUZCjLO.zip",
+          "archive_sha256": "6a76f776bfe8c8ebd9f909afdb23149c6fbcd9a38922edb9d0c9a1a70ac39ecc",
+          "archive_size_bytes": 198983,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "37cc08d6b825bc2669d3d52f4626f3a6b2da85b5a5ac21c0157900f352e231f6",
+          "size_bytes": 3484,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "245dc3fe5759b8a40d23a1686de0a6a84600668fc874d3446f2e95d1f1dd8cc2",
+          "size_bytes": 3424,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "7807327bfbd5063336ab6deb1a3b91b8861c42dccc5e96f00da27d0e9a1c2a3c",
+          "size_bytes": 3488,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc049/LDUZCjLO.zip",
+      "archive_sha256": "6a76f776bfe8c8ebd9f909afdb23149c6fbcd9a38922edb9d0c9a1a70ac39ecc",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc049"
+    },
+    {
+      "contest_id": "ahc050",
+      "task_url": "https://atcoder.jp/contests/ahc050/tasks/ahc050_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:15.865584+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc050/k1BmZE1o.zip",
+          "archive_sha256": "86f8e49153c72e20637cc166419e3eae929324ffb515c3a0c8bd25e219a11692",
+          "archive_size_bytes": 63600,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "35153cb0dd868239680afb938d5670e5870ced05335cb99ee5c33b879939986b",
+          "size_bytes": 1647,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "28cc1d53ed68cc81b04c9f6ec01f065c678fcffb939ef608df82583566fae353",
+          "size_bytes": 1647,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e3c7a06d378088c16e02c0362fc20734fc45269b17baaa9df0b32dc99b9c2302",
+          "size_bytes": 1647,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc050/k1BmZE1o.zip",
+      "archive_sha256": "86f8e49153c72e20637cc166419e3eae929324ffb515c3a0c8bd25e219a11692",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc050"
+    },
+    {
+      "contest_id": "ahc051",
+      "task_url": "https://atcoder.jp/contests/ahc051/tasks/ahc051_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:15.943031+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc051/jdd9gfQC.zip",
+          "archive_sha256": "7b6401fb897b9f6909934ebf41a802600c73c74c2cb8999d417fa00701daa054",
+          "archive_size_bytes": 313801,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "bac0269e615cc7784c406c2d0466238348c50202988a60f08a350271d21c6c08",
+          "size_bytes": 5713,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "8e5f0c0fe80edb813dc742cafa7abac3a0614bcc0f0adae67e0bc3e6a7213ad3",
+          "size_bytes": 5526,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "73ab01e680e9733fbf7dadb8435af352100059617eef0f25df4903194f8b69f5",
+          "size_bytes": 4161,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc051/jdd9gfQC.zip",
+      "archive_sha256": "7b6401fb897b9f6909934ebf41a802600c73c74c2cb8999d417fa00701daa054",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc051"
+    },
+    {
+      "contest_id": "ahc052",
+      "task_url": "https://atcoder.jp/contests/ahc052/tasks/ahc052_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:16.276486+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc052/ZN1uhrbm.zip",
+          "archive_sha256": "cfc51f8a0bffa1c9513024a82fa1dfc99cdf44ee1484df471ecea9d295825809",
+          "archive_size_bytes": 39626,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "a57f6aa67539cc7e525c3de44fb3669b3010dd2f8eb6a4fd57b632e0e4e6f5ee",
+          "size_bytes": 1862,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "d348e1ffd79e6b7068b6c7f8979643e8ab68a94265c0ac238cc3461c7c5bf11a",
+          "size_bytes": 1862,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "93aa082eef9bae34f4ae4d7db4bd1bd0b7b1d9d7578f4aa5dfaa86c9ab5e802c",
+          "size_bytes": 1863,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc052/ZN1uhrbm.zip",
+      "archive_sha256": "cfc51f8a0bffa1c9513024a82fa1dfc99cdf44ee1484df471ecea9d295825809",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc052"
+    },
+    {
+      "contest_id": "ahc053",
+      "task_url": "https://atcoder.jp/contests/ahc053/tasks/ahc053_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:16.712760+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc053/Q405bDmv.zip",
+          "archive_sha256": "aa3f21701a4e4c881e1bab6961cc4e1276a8e9df8821c96d13c3b4cd060ee04b",
+          "archive_size_bytes": 72728,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "4e3d728b33a28332082a6428f8a135547615ebb9da55289601b069f3821d034a",
+          "size_bytes": 865,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "6725dcf24aaccaeb1a10d9d66a71787d0087a80ae32c0fc61964ad2fee42cd71",
+          "size_bytes": 865,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "b8ffd73cf18be3a8716b68e25f7ffc6ebd8118d0455c8f7a55d18001c40622dc",
+          "size_bytes": 862,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc053/Q405bDmv.zip",
+      "archive_sha256": "aa3f21701a4e4c881e1bab6961cc4e1276a8e9df8821c96d13c3b4cd060ee04b",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc053"
+    },
+    {
+      "contest_id": "ahc054",
+      "task_url": "https://atcoder.jp/contests/ahc054/tasks/ahc054_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:21.339274+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc054/YDAxDRZr_v2.zip",
+          "archive_sha256": "1410408e787880e574e7b0a709798c9682e45be7358da2c134ea386b4d7c33e3",
+          "archive_size_bytes": 235152,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "2e1203848a0b2bef54972091e0982047a34360ad07f3bd1017fb9bbabe647d57",
+          "size_bytes": 2423,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "a4b1c3ab7edeb365ed3a7baeafaab249f6b26b02a74c6cb9fccbb31f55671432",
+          "size_bytes": 4242,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "34c243e911ab51c11d248de79ee625d61dd132be3458ad1e2c2e6051b6744498",
+          "size_bytes": 2691,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc054/YDAxDRZr_v2.zip",
+      "archive_sha256": "1410408e787880e574e7b0a709798c9682e45be7358da2c134ea386b4d7c33e3",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc054"
+    },
+    {
+      "contest_id": "ahc055",
+      "task_url": "https://atcoder.jp/contests/ahc055/tasks/ahc055_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:21.393130+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc055/ys4u9l6aru.zip",
+          "archive_sha256": "8d3cd3922a7e7e4180a621c781417e7c5f2b63c27862046af29c92b12279479e",
+          "archive_size_bytes": 2376393,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "418ae754d567055dec9686be23aeb710c9c6217eb239bb00df23d15ba9299c34",
+          "size_bytes": 85821,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "f948052f73391d6fe297f83e3efd3d8a78ef0d32a64b60da1a130bcad4a646c7",
+          "size_bytes": 85699,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "87d1ff472669315b25b6efbf24a11033591dd6d5fe8b2f106a478a336f907738",
+          "size_bytes": 85654,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc055/ys4u9l6aru.zip",
+      "archive_sha256": "8d3cd3922a7e7e4180a621c781417e7c5f2b63c27862046af29c92b12279479e",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc055"
+    },
+    {
+      "contest_id": "ahc056",
+      "task_url": "https://atcoder.jp/contests/ahc056/tasks/ahc056_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:21.393974+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc056/zUbWUSnS.zip",
+          "archive_sha256": "51954f94791b30020d983a87ec442bdf6aeff8a393814fed4f3745c8ea655ad7",
+          "archive_size_bytes": 59001,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "76c289a6cd46668d1115b8c20a07d034ba07c3941ada6f6a487129900dbd524e",
+          "size_bytes": 966,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "afcf797eb8dac51e7380d6b6c6206e290a89cd41eff792395e76bcde43d9c747",
+          "size_bytes": 1025,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e67b86a12059f4448e0f3b281c670bd152f6296c57f8ea0fb590bb6d7ab30240",
+          "size_bytes": 431,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc056/zUbWUSnS.zip",
+      "archive_sha256": "51954f94791b30020d983a87ec442bdf6aeff8a393814fed4f3745c8ea655ad7",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc056"
+    },
+    {
+      "contest_id": "ahc057",
+      "task_url": "https://atcoder.jp/contests/ahc057/tasks/ahc057_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:21.755672+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc057/BJTm8xSg.zip",
+          "archive_sha256": "173c23b31ed5cd694921a2d5d3fd6cfef09df045a0f6471613a5171467c306c6",
+          "archive_size_bytes": 317447,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "380f6ca570d9cfd9475f704068492b60c6d88d8ae6aef4337ffea2b22a1875e7",
+          "size_bytes": 5585,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "d822a90db820617a1b6fc54d704888a2d8fa5a15e1c2873e76f8dc49beb42678",
+          "size_bytes": 5632,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "b2a9f9e726eaf7df0dcd808850d66dd1c392c4708a32eaffb5b6bb0949d9990a",
+          "size_bytes": 5608,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc057/BJTm8xSg.zip",
+      "archive_sha256": "173c23b31ed5cd694921a2d5d3fd6cfef09df045a0f6471613a5171467c306c6",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc057"
+    },
+    {
+      "contest_id": "ahc058",
+      "task_url": "https://atcoder.jp/contests/ahc058/tasks/ahc058_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:26.859608+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc058/UpvAVdx6.zip",
+          "archive_sha256": "580fa32d99059c78dbe87310b6de771cb64c385c4bf461c7f2865336c9a99ac8",
+          "archive_size_bytes": 49420,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "35c1e1f53acfe03b37f09db566e6f43940c67aa12c36c8810d3dcff82271a63a",
+          "size_bytes": 330,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "9f1d6f51ad1fa62294c65f3e8436afba5dc75b58cb0651c7769dd95564161d22",
+          "size_bytes": 332,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "ee57f6f2d6389b501744a91186e77dd178dee86ba63d6b9698f7c3ab136af3a2",
+          "size_bytes": 324,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc058/UpvAVdx6.zip",
+      "archive_sha256": "580fa32d99059c78dbe87310b6de771cb64c385c4bf461c7f2865336c9a99ac8",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc058"
+    },
+    {
+      "contest_id": "ahc059",
+      "task_url": "https://atcoder.jp/contests/ahc059/tasks/ahc059_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:27.241679+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc059/b8ckwh7N.zip",
+          "archive_sha256": "481498bc67a5311e0e51819bb9f81ba576e57b1107043fd873bc953c22a78e50",
+          "archive_size_bytes": 93497,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "a81afe9f99ae798e632f5da4bd3cf57c35f631835606b52ecaa31ccdcf9929e0",
+          "size_bytes": 1383,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "dde1b8f9d254a4af99ca1355d8c6d8fe64f8eb3761d6a0983d149586e3c329d7",
+          "size_bytes": 1383,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e2fc6dbb05a46b64db9912b723b9147891bb2629d5e27cced8a7408fc2b25a60",
+          "size_bytes": 1383,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc059/b8ckwh7N.zip",
+      "archive_sha256": "481498bc67a5311e0e51819bb9f81ba576e57b1107043fd873bc953c22a78e50",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc059"
+    },
+    {
+      "contest_id": "ahc060",
+      "task_url": "https://atcoder.jp/contests/ahc060/tasks/ahc060_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:27.287041+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc060/wX0NuJxV.zip",
+          "archive_sha256": "5cb24b3eeeda9febfa7743ef30327ea2d0ff6f45f9c9c18eec68e270b53cc7c3",
+          "archive_size_bytes": 104758,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "b75f7dfb8bf2359c9734b2247ac9abe54cf23494a3c2bd679001eb3ed47af0e9",
+          "size_bytes": 1508,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "5f9e48cc298ae318974c1ea86b552157c9bd38efb568c3175c69111d081345d2",
+          "size_bytes": 1500,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "3946f1fbcb524b7536a5fdd0a2d7616ef88057fe6d0373259a340f2f1b002782",
+          "size_bytes": 1490,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc060/wX0NuJxV.zip",
+      "archive_sha256": "5cb24b3eeeda9febfa7743ef30327ea2d0ff6f45f9c9c18eec68e270b53cc7c3",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc060"
+    },
+    {
+      "contest_id": "ahc061",
+      "task_url": "https://atcoder.jp/contests/ahc061/tasks/ahc061_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:27.810508+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc061/N52XwIfp.zip",
+          "archive_sha256": "9a77bcb9476f6cc2ca0e7360126360cab6d63b0df96d2a8841c13742ee1df5b9",
+          "archive_size_bytes": 771857,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "4d410ed31511634b34fae4d887c66f6f46c89e66cf2f606c5e7f2da6db146e82",
+          "size_bytes": 12298,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "08bde79323917123c267b57b93e6ca19dcb9ce40d58a771593a9e56e3b762cf0",
+          "size_bytes": 12292,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "1603d4d02400b54f391d4f95960da7db5dff0d037a522c323829f1176cfe14e8",
+          "size_bytes": 12316,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc061/N52XwIfp.zip",
+      "archive_sha256": "9a77bcb9476f6cc2ca0e7360126360cab6d63b0df96d2a8841c13742ee1df5b9",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc061"
+    },
+    {
+      "contest_id": "ahc062",
+      "task_url": "https://atcoder.jp/contests/ahc062/tasks/ahc062_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:32.432138+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc062/u5OpcTjC.zip",
+          "archive_sha256": "81619ab6bceca755711bb045ab24701507f6d3f264a0ed4fd67b8def95da626d",
+          "archive_size_bytes": 5170766,
+          "used_cached_archive": false,
+          "available_case_count": 50,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "fc9b301085a3ac8b5181c40456b1ff717f690f26ee201f253bb448ae70f8ad9f",
+          "size_bytes": 228898,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "e6f7c202e0c3d2239cb40f91fdefc28423127bbe51026ecaa78150149bb365c0",
+          "size_bytes": 228898,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "7e6bef8c09f31f978ac96caf2d227ed9d2428e440ac28b76ca9bca96022d6f12",
+          "size_bytes": 228898,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc062/u5OpcTjC.zip",
+      "archive_sha256": "81619ab6bceca755711bb045ab24701507f6d3f264a0ed4fd67b8def95da626d",
+      "available_case_count": 50,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc062"
+    },
+    {
+      "contest_id": "ahc063",
+      "task_url": "https://atcoder.jp/contests/ahc063/tasks/ahc063_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:32.573310+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc063/EbfTtMTp.zip",
+          "archive_sha256": "1e33aa4e7fa4b6e08eac2b1dafb4e33ca8205fe2891809bd4264ed9abc4adaf0",
+          "archive_size_bytes": 48963,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "7698f98be585c139c4613e3291e8976aee03fb665fce3c243a86b3aa739f02b5",
+          "size_bytes": 195,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "7106981f7000b8de0a82e6762bec30b0bb41833706542279c089019997ac3521",
+          "size_bytes": 245,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "089b37b17663664ea1d4297a26d75ffcc8b166a85660ed147663d5c797676228",
+          "size_bytes": 655,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc063/EbfTtMTp.zip",
+      "archive_sha256": "1e33aa4e7fa4b6e08eac2b1dafb4e33ca8205fe2891809bd4264ed9abc4adaf0",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc063"
+    },
+    {
+      "contest_id": "ahc064",
+      "task_url": "https://atcoder.jp/contests/ahc064/tasks/ahc064_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:32.627908+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc064/fLqO0Ras.zip",
+          "archive_sha256": "85822cc3334ec0c682465a209e3bb6144127cc8c2ce0d2cb4fd6ab4676c01dc9",
+          "archive_size_bytes": 46747,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "1e01cb9bd10a2149a42a526b45a4e2968548ccf8e5280d7bf7cbc14d64b404f0",
+          "size_bytes": 293,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "183b69ad7d63c89023596d920eb29efaea6c76017b8360f27489b29eaacba633",
+          "size_bytes": 293,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "22ff00775273ad45ff37b1e62c5ea825255ef198bc0e0b0bea203f978fd9a302",
+          "size_bytes": 293,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc064/fLqO0Ras.zip",
+      "archive_sha256": "85822cc3334ec0c682465a209e3bb6144127cc8c2ce0d2cb4fd6ab4676c01dc9",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc064"
+    },
+    {
+      "contest_id": "ahc065",
+      "task_url": "https://atcoder.jp/contests/ahc065/tasks/ahc065_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:33.257185+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc065/b8iUCXAV.zip",
+          "archive_sha256": "66a951ee1c75111c3800d49bb83aec0d1cfaa801a5976fcd26aca3a02f78cc8b",
+          "archive_size_bytes": 102144,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "6be31a43c21324519aa010ba5c499d2ebae0d1a6c7d279d11ca92154eeb45a7e",
+          "size_bytes": 1493,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "31215c8a6a9dbe2c1f05868b4958c291ddc6ebb545fc4b5c4ee4e9bc2508e6ad",
+          "size_bytes": 1493,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "669e48b8ff9822bb1d4db73e8b563fcf8d9fdc7fa203fdf89c804ece4faa5725",
+          "size_bytes": 1493,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc065/b8iUCXAV.zip",
+      "archive_sha256": "66a951ee1c75111c3800d49bb83aec0d1cfaa801a5976fcd26aca3a02f78cc8b",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc065"
+    },
+    {
+      "contest_id": "ahc066",
+      "task_url": "https://atcoder.jp/contests/ahc066/tasks/ahc066_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:38.022725+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc066/O25rQjiK.zip",
+          "archive_sha256": "a320640f3cf55504c29e1083e4c030cbcaf09fd681b42f10f2b21035a2011505",
+          "archive_size_bytes": 45375,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "f37657ce227ff483672c39c18a3ad4d920c8409295a32192e4ac12cc2e342f94",
+          "size_bytes": 742,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "c575ba1bd1bd592e83f7f92ea1c4d9a53c0ae83701e76262680ce5282d839ba4",
+          "size_bytes": 447,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "3a22001aba4a427e699a7ba3f3f17bae808cad99091cf49d19eddf9038d15146",
+          "size_bytes": 549,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc066/O25rQjiK.zip",
+      "archive_sha256": "a320640f3cf55504c29e1083e4c030cbcaf09fd681b42f10f2b21035a2011505",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc066"
+    },
+    {
+      "contest_id": "ahc067",
+      "task_url": "https://atcoder.jp/contests/ahc067/tasks/ahc067_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:38.056460+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc067/BpPfrS30.zip",
+          "archive_sha256": "4236f283383b3384ef1fa92a60e0326f030bad1de06ef9002d0888886b187baa",
+          "archive_size_bytes": 46798,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "7c531d14e52f88b53a139fb5c11660a96bcd4a4ccdc8aebd88a61a5bee936b7e",
+          "size_bytes": 429,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "f7fcf232e1bd15edc8c14d2d417504883a2c28d2cf57d82451f35ec53cde8f74",
+          "size_bytes": 429,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "b315c289f9798ebd7ad0d1c97aaad7c4a6cd2b94461eba2ba42adf3a9617d02b",
+          "size_bytes": 429,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc067/BpPfrS30.zip",
+      "archive_sha256": "4236f283383b3384ef1fa92a60e0326f030bad1de06ef9002d0888886b187baa",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc067"
+    },
+    {
+      "contest_id": "ahc068",
+      "task_url": "https://atcoder.jp/contests/ahc068/tasks/ahc068_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:38.254598+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc068/FCpa2O61.zip",
+          "archive_sha256": "c94738149945314ed425ef736f8b1605b0c6838b20a07e2df8aff4a12c71b78c",
+          "archive_size_bytes": 108683,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "450274940da959d3b82983f99847688636b0f75a32943a95caf4b21b09714af0",
+          "size_bytes": 2292,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "533ba29cc8cdabddef346d1237537787c698440e7bfbc5fc37270802ccb8f19a",
+          "size_bytes": 2292,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "847e960dc62eeac2a10d9a8fd5c22eff42dc3db6899f4ee04e2b86ac75790ad3",
+          "size_bytes": 2292,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc068/FCpa2O61.zip",
+      "archive_sha256": "c94738149945314ed425ef736f8b1605b0c6838b20a07e2df8aff4a12c71b78c",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc068"
+    },
+    {
+      "contest_id": "ahc069",
+      "task_url": "https://atcoder.jp/contests/ahc069/tasks/ahc069_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:39.452834+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc069/AdcJXWH4.zip",
+          "archive_sha256": "4a602b749a31f570f797c4b454479c7b9a6e31b25714a83ef7b05cbb287c1069",
+          "archive_size_bytes": 1337038,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "61857f9adeb56546a876f9f54eec3e95be617d4a1135d987ae790a2248304754",
+          "size_bytes": 27362,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "1c7eff30e432e30080eac0e05c96da923de8e96b437fbc8f0709d2136d629285",
+          "size_bytes": 27523,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "3e36e0dd25339bc6711f4571c435e3748e20e4252a77335b2fbb8cc483002722",
+          "size_bytes": 27620,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc069/AdcJXWH4.zip",
+      "archive_sha256": "4a602b749a31f570f797c4b454479c7b9a6e31b25714a83ef7b05cbb287c1069",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc069"
+    },
+    {
+      "contest_id": "ahc070",
+      "task_url": "https://atcoder.jp/contests/ahc070/tasks/ahc070_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:43.450112+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc070/f4sYgUzY.zip",
+          "archive_sha256": "53d033594bd2a1f7702adf908d58d7ba4b4ab29a107c20010993c37a1c8a0d46",
+          "archive_size_bytes": 2446111,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "19c823301a108c8d202a692535fba455990aae26d5a6c5eb98511e9df56cfba0",
+          "size_bytes": 58006,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "9fde151e1f3f6b224183be39fa3c1bb8cccb4b6269a4b155580468198241943d",
+          "size_bytes": 58006,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "6c01d47962cd6aa82a116df0bbfb7896790b20f0dcfecb92ba9f8b3414faa51b",
+          "size_bytes": 58006,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc070/f4sYgUzY.zip",
+      "archive_sha256": "53d033594bd2a1f7702adf908d58d7ba4b4ab29a107c20010993c37a1c8a0d46",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc070"
+    },
+    {
+      "contest_id": "ahc071",
+      "task_url": "https://atcoder.jp/contests/ahc071/tasks/ahc071_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:43.484177+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc071/Wfu7FwbO.zip",
+          "archive_sha256": "0fa200cf130466de2614753983d521ab09721ed415cb78c8490a2de3d475a6bf",
+          "archive_size_bytes": 66064,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "f2addd99ec42376a873ac41ac433df534bf93c95857cce9789a5786ef78025ed",
+          "size_bytes": 694,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "147b2a004cbfd9e122b0771e6d3220d67af4862b59a8f3fa14e3e94d1a6484c4",
+          "size_bytes": 695,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "16f31631a5b7002ef30fa3619247414b9b6c5c3245109f3df399ae73daaf54c7",
+          "size_bytes": 690,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc071/Wfu7FwbO.zip",
+      "archive_sha256": "0fa200cf130466de2614753983d521ab09721ed415cb78c8490a2de3d475a6bf",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc071"
+    },
+    {
+      "contest_id": "ahc072",
+      "task_url": "https://atcoder.jp/contests/ahc072/tasks/ahc072_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:43.664748+00:00",
+      "requested_case_limit": 3,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc072/BrsBAXF2.zip",
+          "archive_sha256": "f0a36b87eb9b6291efe91434c9916a66156106ed04e56a9e25350fa73c393912",
+          "archive_size_bytes": 52168,
+          "used_cached_archive": false,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "efcf6459e3648f96d1390ed07962530ac9edb2d98c82f0cc7cb4748ae2b0d999",
+          "size_bytes": 161,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "f4098e16cf9341535c3370c29f1c8664c4ffb6e7a0e852bfb6507a13538bcbe6",
+          "size_bytes": 215,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "e40a8d86e260d9ceb0a76a4d4dc19c6e0123b50cf9a4f653b094328ab30617be",
+          "size_bytes": 215,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc072/BrsBAXF2.zip",
+      "archive_sha256": "f0a36b87eb9b6291efe91434c9916a66156106ed04e56a9e25350fa73c393912",
+      "available_case_count": 100,
+      "extracted_case_count": 3,
+      "sample_directory": "corpus-samples/ahc072"
+    },
+    {
+      "contest_id": "ahc073",
+      "task_url": "https://atcoder.jp/contests/ahc073/tasks/ahc073_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:45:44.291018+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc073",
+      "source_url": "https://img.atcoder.jp/ahc073/A21qfZSs.zip",
+      "archive_sha256": null,
+      "provenance_path": "data/ahc073/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    },
+    {
+      "contest_id": "ahc074",
+      "task_url": "https://atcoder.jp/contests/ahc074/tasks/ahc074_a?lang=en",
+      "checked_at_utc": "2026-11-21T09:46:40.458548+00:00",
+      "requested_case_limit": 3,
+      "archives": [],
+      "extracted": [],
+      "status": "reused_existing_data",
+      "available_case_count": 100,
+      "existing_data_directory": "data/ahc074",
+      "source_url": "https://img.atcoder.jp/ahc074/YAAu43G9.zip",
+      "archive_sha256": "ddd4c54f24cc393cf20d90cdac3fd0cadad91daa29320c032c40f9b9ead6a780",
+      "provenance_path": "data/ahc074/provenance.json",
+      "note": "Existing data bytes and metadata were left unchanged; no archive downloaded."
+    }
+  ]
+}

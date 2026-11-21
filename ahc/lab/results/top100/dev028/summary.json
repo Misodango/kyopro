@@ -1,0 +1,26 @@
+{
+  "cases": 30,
+  "solver_seed": 0,
+  "seconds": 1.8,
+  "input_scope": "official local0000-0029 only; no original contest inputs",
+  "valid": 60,
+  "runs": 60,
+  "source_sha256": {
+    "adapters/ahc028_v2.hpp": "51ab227fc47c3fc1cab84f7768bbb38014ca37c3f4e1a89ffac87b2fe4d862d3",
+    "specialized/ahc028.cpp": "a0f8bbfd85d3c0a6a9341e89788da7c021d575ecb1f4e867e056b6c8ce5710c8",
+    "include/search.hpp": "87e5b374613032d14ed4312a28836a997f8da93773206485553a294808d65592",
+    "include/problem.hpp": "d803685c99449f1d451ee2305063aa24936a153493485fe04c445436cf5810d4"
+  },
+  "baseline": {
+    "mean_score": 7118.766666666666,
+    "mean_cost": 2881.233333333333,
+    "mean_decoder_cost": 2897.3,
+    "max_process_seconds": 0.016723521001040353
+  },
+  "portfolio": {
+    "mean_score": 7212.0,
+    "mean_cost": 2788.0,
+    "mean_decoder_cost": 2796.9333333333334,
+    "max_process_seconds": 1.807544285999029
+  }
+}

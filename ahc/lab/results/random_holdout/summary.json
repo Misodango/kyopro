@@ -1,0 +1,368 @@
+{
+  "status": "ok",
+  "created_utc": "2026-11-21T10:41:39.965772+00:00",
+  "selection": {
+    "created_utc": "2026-11-21T10:13:19.555493+00:00",
+    "seed": 20261121,
+    "sampling": "random.Random(seed).sample(pool, 3)",
+    "excluded_previously_implemented": [
+      1,
+      4,
+      6,
+      9,
+      12,
+      41,
+      73,
+      74
+    ],
+    "pool": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "selected": [
+      28,
+      42,
+      51
+    ],
+    "engine_files": {
+      "include/search.hpp": "87e5b374613032d14ed4312a28836a997f8da93773206485553a294808d65592",
+      "include/problem.hpp": "d803685c99449f1d451ee2305063aa24936a153493485fe04c445436cf5810d4"
+    },
+    "protocol": {
+      "engine": "frozen existing include/search.hpp and include/problem.hpp",
+      "method": "portfolio",
+      "method_parameters": "unchanged defaults; time set from each official limit with margin",
+      "adapter_design": "one simple initial solution and one representation, no problem-specific search operators",
+      "development_inputs": "official 0000-0002 only",
+      "evaluation_inputs": "remaining official bundled inputs, target 100 unseen cases when available",
+      "score_tuning": "none after evaluation begins; correctness repairs recorded",
+      "ranking": "use published official standings with scoring-aware calibration; estimates explicitly distinguished from official rank"
+    }
+  },
+  "protocol": {
+    "method": "portfolio",
+    "seconds": 1.8,
+    "official_limit_seconds": 2,
+    "solver_seed": 0,
+    "workers": 1,
+    "adapter_and_engine_tuning_after_holdout": false
+  },
+  "validation": {
+    "runs": 1188,
+    "invalid": 0,
+    "official_wasm_scoring_agreements": 1188,
+    "local_processes_over2seconds": 0,
+    "max_process_seconds": 1.8262123260001317,
+    "frozen_source_files": 28,
+    "engine_unchanged": true
+  },
+  "original_contest": {
+    "ahc028": {
+      "problem": "ahc028",
+      "comparison": "original150_exact_score_mapping",
+      "field": {
+        "positive_score_entrants": 893,
+        "rated_entries": 918,
+        "unique_score_groups": 819,
+        "source": "standings/ahc028-ale-bench-standings_scores.csv"
+      },
+      "baseline": {
+        "cases": 150,
+        "total_score": 1041087,
+        "mean_score": 6940.58,
+        "mean_process_seconds": 0.003495294053360946,
+        "max_process_seconds": 0.005839235000166809,
+        "mean_cost": 3059.42,
+        "mean_operations": 891.7733333333333,
+        "comparison_score": 1041087,
+        "rank": 327,
+        "historical_performance_at_rank": 1523
+      },
+      "portfolio": {
+        "cases": 150,
+        "total_score": 1055202,
+        "mean_score": 7034.68,
+        "mean_process_seconds": 1.802801851306655,
+        "max_process_seconds": 1.8058431130002646,
+        "mean_cost": 2965.32,
+        "mean_operations": 870.6933333333334,
+        "comparison_score": 1055202,
+        "rank": 250,
+        "historical_performance_at_rank": 1671
+      },
+      "score_gain_percent": 1.355794472508065
+    },
+    "ahc042": {
+      "problem": "ahc042",
+      "comparison": "original150_exact_score_mapping",
+      "field": {
+        "positive_score_entrants": 982,
+        "rated_entries": 1027,
+        "unique_score_groups": 871,
+        "source": "standings/ahc042-ale-standings_scores.csv"
+      },
+      "baseline": {
+        "cases": 150,
+        "total_score": 433585,
+        "mean_score": 2890.5666666666666,
+        "mean_process_seconds": 0.002438936886610463,
+        "max_process_seconds": 0.005541202000131307,
+        "mean_operations": 309.43333333333334,
+        "mean_remaining_oni": 0.0,
+        "mean_removed_fuku": 0.0,
+        "comparison_score": 433585,
+        "rank": 635,
+        "historical_performance_at_rank": 1105
+      },
+      "portfolio": {
+        "cases": 150,
+        "total_score": 443895,
+        "mean_score": 2959.3,
+        "mean_process_seconds": 1.8027575317400077,
+        "max_process_seconds": 1.8262123260001317,
+        "mean_operations": 240.7,
+        "mean_remaining_oni": 0.0,
+        "mean_removed_fuku": 0.0,
+        "comparison_score": 443895,
+        "rank": 497,
+        "historical_performance_at_rank": 1293
+      },
+      "score_gain_percent": 2.3778497872389392
+    }
+  },
+  "local_holdout": {
+    "ahc028": {
+      "problem": "ahc028",
+      "comparison": "97_local_cases_projected_to150",
+      "field": {
+        "positive_score_entrants": 893,
+        "rated_entries": 918,
+        "unique_score_groups": 819,
+        "source": "standings/ahc028-ale-bench-standings_scores.csv"
+      },
+      "baseline": {
+        "cases": 97,
+        "total_score": 673514,
+        "mean_score": 6943.443298969072,
+        "mean_process_seconds": 0.003815911927865938,
+        "max_process_seconds": 0.010156977999940864,
+        "mean_cost": 3056.556701030928,
+        "mean_operations": 891.4123711340206,
+        "comparison_score": 1041516.4948453609,
+        "rank": 325,
+        "historical_performance_at_rank": 1528
+      },
+      "portfolio": {
+        "cases": 97,
+        "total_score": 682774,
+        "mean_score": 7038.907216494846,
+        "mean_process_seconds": 1.8031474273711114,
+        "max_process_seconds": 1.814401956000438,
+        "mean_cost": 2961.092783505155,
+        "mean_operations": 870.0721649484536,
+        "comparison_score": 1055836.0824742268,
+        "rank": 244,
+        "historical_performance_at_rank": 1683
+      },
+      "score_gain_percent": 1.3748786216767561
+    },
+    "ahc042": {
+      "problem": "ahc042",
+      "comparison": "97_local_cases_projected_to150",
+      "field": {
+        "positive_score_entrants": 982,
+        "rated_entries": 1027,
+        "unique_score_groups": 871,
+        "source": "standings/ahc042-ale-standings_scores.csv"
+      },
+      "baseline": {
+        "cases": 97,
+        "total_score": 279827,
+        "mean_score": 2884.814432989691,
+        "mean_process_seconds": 0.002462923041234389,
+        "max_process_seconds": 0.005877416000657831,
+        "mean_operations": 315.1855670103093,
+        "mean_remaining_oni": 0.0,
+        "mean_removed_fuku": 0.0,
+        "comparison_score": 432722.16494845366,
+        "rank": 645,
+        "historical_performance_at_rank": 1091
+      },
+      "portfolio": {
+        "cases": 97,
+        "total_score": 286802,
+        "mean_score": 2956.721649484536,
+        "mean_process_seconds": 1.8027833840927734,
+        "max_process_seconds": 1.8072905560002255,
+        "mean_operations": 243.27835051546393,
+        "mean_remaining_oni": 0.0,
+        "mean_removed_fuku": 0.0,
+        "comparison_score": 443508.24742268043,
+        "rank": 504,
+        "historical_performance_at_rank": 1283
+      },
+      "score_gain_percent": 2.492611506395015
+    }
+  },
+  "ahc051_system_sample": {
+    "problem": "ahc051",
+    "cases": 100,
+    "system_population_cases": 2000,
+    "reference_rows": 1183,
+    "positive_score_entrants": 1102,
+    "all_failed_entrants": 81,
+    "official_rank_matches": 1158,
+    "official_rank_mismatches": 0,
+    "control_variate": {
+      "beta": 1,
+      "field": "all1183historicalrows; invalidcasecontributes0",
+      "formula": "2000 * (mean_sample(ours_relative - field_mean) + mean_population(field_mean))",
+      "bootstrap": "10000 paired resamples of100casecolumns, ordinary bootstrap without finite-population correction",
+      "selection_seed": 20261121
+    },
+    "baseline": {
+      "cases": 100,
+      "total_score": 74950600008,
+      "mean_score": 749506000.08,
+      "mean_process_seconds": 0.004858507600047233,
+      "max_process_seconds": 0.012725057000352535,
+      "mean_mean_correct_probability": 0.2504939998730239,
+      "mean_installed_sorters": 11.12,
+      "mean_reachable_processors": 12.12,
+      "raw_error_mean": 0.74950600008,
+      "correct_sorting_probability_mean": 0.25049399992,
+      "subset_relative_total": 11049737319,
+      "subset_rank": 492,
+      "beats_historical_case_minimum": false,
+      "projected_full_relative_total": 237726382095.2443,
+      "projected_full_rank": 497,
+      "subset_rank_bootstrap95": [
+        476.0,
+        504.0
+      ],
+      "projected_full_rank_bootstrap95": [
+        479.0,
+        512.0
+      ],
+      "projected_full_relative_total_bootstrap95": [
+        234425736117.2578,
+        241060893942.07355
+      ]
+    },
+    "portfolio": {
+      "cases": 100,
+      "total_score": 67825516658,
+      "mean_score": 678255166.58,
+      "mean_process_seconds": 1.8025559952599906,
+      "max_process_seconds": 1.807245359999797,
+      "mean_mean_correct_probability": 0.3217448334506632,
+      "mean_installed_sorters": 11.12,
+      "mean_reachable_processors": 12.12,
+      "raw_error_mean": 0.6782551665800001,
+      "correct_sorting_probability_mean": 0.32174483341999993,
+      "subset_relative_total": 12183147917,
+      "subset_rank": 377,
+      "beats_historical_case_minimum": false,
+      "projected_full_relative_total": 260394594055.2443,
+      "projected_full_rank": 384,
+      "subset_rank_bootstrap95": [
+        367.0,
+        387.0
+      ],
+      "projected_full_rank_bootstrap95": [
+        378.0,
+        398.0
+      ],
+      "projected_full_relative_total_bootstrap95": [
+        256474346934.43997,
+        264319133563.96365
+      ]
+    },
+    "relative_score_gain_percent": 10.257353322337392,
+    "absolute_error_reduction_percent": 9.506372663113428
+  },
+  "effort": {
+    "ahc028": {
+      "adapter_lines": 100,
+      "implementation_and_development_seconds": 240
+    },
+    "ahc042": {
+      "adapter_lines": 114,
+      "implementation_and_development_seconds": 212
+    },
+    "ahc051": {
+      "adapter_lines": 195,
+      "implementation_and_development_seconds": 408
+    }
+  },
+  "limitations": [
+    "The CPU and sandbox are not the AtCoder judge; ranks map observed scores, not an actual submission.",
+    "AHC051 uses only100of2000originalcases; full-rank projection and intervals are estimates.",
+    "The three adapters were created by parallel AI workers; elapsed authoring time is not a measured human effort.",
+    "Problem-specific constructive decoders still provide substantial domain knowledge."
+  ]
+}

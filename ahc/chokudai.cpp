@@ -100,26 +100,69 @@ vi restore(int id) {
   return acts;
 }
 
+// 問題ごと: 探索時間が残っていなくても返せる、合法な完成解を作る。
+vi greedyComplete() {
+  vi acts;
+  State s = initState();
+  rep(t, T) {
+    int best = -1;
+    ll gain = -1;
+    rep(d, 4) {
+      int np = nextPos(s, d);
+      if (np >= 0) {
+        ll value = s.vis[np] ? 0 : cell[np];
+        if (best < 0 || value > gain)
+          best = d, gain = value;
+      }
+    }
+    if (best < 0)
+      return {}; // 移植先に袋小路があるなら、別の確実な初期解が必要
+    acts.pb(best);
+    applyAction(s, best);
+  }
+  return acts;
+}
+
+ll replay(const vi &acts);
+
 // limitMs: 探索を打ち切る時刻。ノードが増えると探索後の解放に時間がかかるので
 // TL より余裕を持たせる (例題の 250 万ノードで 100ms 強、メモリ 300MB)
 vi chokudaiSearch(int width, double limitMs) {
+  vi fallback = greedyComplete();
+  assert((int)fallback.size() == T);
+  if (width <= 0 || timer.ms() >= limitMs)
+    return fallback;
   hist = {{-1, -1}};
   vector<priority_queue<Node>> que(T + 1); // que[t]: t 手後の状態
   que[0].push({initState().score, 0, initState()});
   unordered_set<ull> done; // 展開済みの hash
   ll rounds = 0;
+  ll bestScore = replay(fallback);
+  int bestId = -1;
   while (timer.ms() < limitMs) {
     rounds++;
+    bool timedOut = false, expanded = false;
     rep(t, T) {
       rep(k, width) {
+        if (timer.ms() >= limitMs) {
+          timedOut = true;
+          break;
+        }
         // 展開済みの局面は捨てて次を見る
-        while (!que[t].empty() && done.count(que[t].top().s.hash))
+        int discarded = 0;
+        while (!que[t].empty() && done.count(que[t].top().s.hash)) {
           que[t].pop();
-        if (que[t].empty())
+          if ((++discarded & 63) == 0 && timer.ms() >= limitMs) {
+            timedOut = true;
+            break;
+          }
+        }
+        if (timedOut || que[t].empty())
           break;
         Node cur = que[t].top(); // 子を作る前に取り出しておく
         que[t].pop();
         done.insert(cur.s.hash);
+        expanded = true;
         // 子を列挙する (問題ごと)
         rep(d, 4) {
           if (nextPos(cur.s, d) < 0)
@@ -129,17 +172,23 @@ vi chokudaiSearch(int width, double limitMs) {
           if (done.count(s.hash))
             continue;
           hist.pb({cur.id, d});
+          if (s.turn == T) {
+            if (s.score > bestScore)
+              bestScore = s.score, bestId = (int)hist.size() - 1;
+            continue; // 完成解は再展開しないのでキューへ積まない
+          }
           que[t + 1].push({s.score, (int)hist.size() - 1, s});
         }
       }
+      if (timedOut)
+        break;
     }
+    if (timedOut || !expanded)
+      break;
   }
   cerr << "rounds=" << rounds << " nodes=" << hist.size() << endl;
-  // 一番深いところまで進んだ候補のうち最良のもの
-  for (int t = T; t >= 0; t--)
-    if (!que[t].empty())
-      return restore(que[t].top().id);
-  return {};
+  // 途中状態ではなく、確認済みの最良完成解を返す。
+  return bestId >= 0 ? restore(bestId) : fallback;
 }
 
 ll replay(const vi &acts) {

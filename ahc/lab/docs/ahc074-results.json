@@ -1,0 +1,2027 @@
+{
+  "problem": "ahc074",
+  "data": "official tools archive bundled input files",
+  "archive": "https://img.atcoder.jp/ahc074/YAAu43G9.zip",
+  "archive_sha256": "ddd4c54f24cc393cf20d90cdac3fd0cadad91daa29320c032c40f9b9ead6a780",
+  "note": "Causal rule-based policy comparison; no generic optimization and no rank claims.",
+  "methods": {
+    "sample": {
+      "cases": 100,
+      "mean_score": 171595.5,
+      "mean_mistakes": 255.5,
+      "mean_operations": 73483.5,
+      "mean_seconds": 0.01676070651000373,
+      "all_valid": true
+    },
+    "bitflip": {
+      "cases": 100,
+      "mean_score": 32770,
+      "mean_mistakes": 0,
+      "mean_operations": 32770,
+      "mean_seconds": 0.010181450180001548,
+      "all_valid": true
+    }
+  },
+  "records": [
+    {
+      "instance": "0000",
+      "method": "sample",
+      "seconds": 0.031795461000001524,
+      "valid": true,
+      "score": 172919,
+      "mistakes": 258,
+      "operations": 73847,
+      "requests": 1024
+    },
+    {
+      "instance": "0000",
+      "method": "bitflip",
+      "seconds": 0.010020336000025054,
+      "valid": true,
+      "score": 32716,
+      "mistakes": 0,
+      "operations": 32716,
+      "requests": 1024
+    },
+    {
+      "instance": "0001",
+      "method": "sample",
+      "seconds": 0.016194469999959438,
+      "valid": true,
+      "score": 173958,
+      "mistakes": 265,
+      "operations": 72198,
+      "requests": 1024
+    },
+    {
+      "instance": "0001",
+      "method": "bitflip",
+      "seconds": 0.010234975999992457,
+      "valid": true,
+      "score": 33010,
+      "mistakes": 0,
+      "operations": 33010,
+      "requests": 1024
+    },
+    {
+      "instance": "0002",
+      "method": "sample",
+      "seconds": 0.016323951000003945,
+      "valid": true,
+      "score": 174918,
+      "mistakes": 263,
+      "operations": 73926,
+      "requests": 1024
+    },
+    {
+      "instance": "0002",
+      "method": "bitflip",
+      "seconds": 0.009982660999980908,
+      "valid": true,
+      "score": 32602,
+      "mistakes": 0,
+      "operations": 32602,
+      "requests": 1024
+    },
+    {
+      "instance": "0003",
+      "method": "sample",
+      "seconds": 0.017232659999990574,
+      "valid": true,
+      "score": 159027,
+      "mistakes": 213,
+      "operations": 77235,
+      "requests": 1024
+    },
+    {
+      "instance": "0003",
+      "method": "bitflip",
+      "seconds": 0.010052455000050031,
+      "valid": true,
+      "score": 32890,
+      "mistakes": 0,
+      "operations": 32890,
+      "requests": 1024
+    },
+    {
+      "instance": "0004",
+      "method": "sample",
+      "seconds": 0.016729003000023113,
+      "valid": true,
+      "score": 172526,
+      "mistakes": 253,
+      "operations": 75374,
+      "requests": 1024
+    },
+    {
+      "instance": "0004",
+      "method": "bitflip",
+      "seconds": 0.01005014999998366,
+      "valid": true,
+      "score": 32846,
+      "mistakes": 0,
+      "operations": 32846,
+      "requests": 1024
+    },
+    {
+      "instance": "0005",
+      "method": "sample",
+      "seconds": 0.016390750999903503,
+      "valid": true,
+      "score": 168930,
+      "mistakes": 248,
+      "operations": 73698,
+      "requests": 1024
+    },
+    {
+      "instance": "0005",
+      "method": "bitflip",
+      "seconds": 0.01012544100001378,
+      "valid": true,
+      "score": 32796,
+      "mistakes": 0,
+      "operations": 32796,
+      "requests": 1024
+    },
+    {
+      "instance": "0006",
+      "method": "sample",
+      "seconds": 0.01709290200005853,
+      "valid": true,
+      "score": 166789,
+      "mistakes": 241,
+      "operations": 74245,
+      "requests": 1024
+    },
+    {
+      "instance": "0006",
+      "method": "bitflip",
+      "seconds": 0.009941410000010364,
+      "valid": true,
+      "score": 32668,
+      "mistakes": 0,
+      "operations": 32668,
+      "requests": 1024
+    },
+    {
+      "instance": "0007",
+      "method": "sample",
+      "seconds": 0.015683413000033397,
+      "valid": true,
+      "score": 170515,
+      "mistakes": 258,
+      "operations": 71443,
+      "requests": 1024
+    },
+    {
+      "instance": "0007",
+      "method": "bitflip",
+      "seconds": 0.01014576299996861,
+      "valid": true,
+      "score": 32852,
+      "mistakes": 0,
+      "operations": 32852,
+      "requests": 1024
+    },
+    {
+      "instance": "0008",
+      "method": "sample",
+      "seconds": 0.016018929999972897,
+      "valid": true,
+      "score": 175589,
+      "mistakes": 272,
+      "operations": 71141,
+      "requests": 1024
+    },
+    {
+      "instance": "0008",
+      "method": "bitflip",
+      "seconds": 0.010194053000077474,
+      "valid": true,
+      "score": 32994,
+      "mistakes": 0,
+      "operations": 32994,
+      "requests": 1024
+    },
+    {
+      "instance": "0009",
+      "method": "sample",
+      "seconds": 0.01646934899997632,
+      "valid": true,
+      "score": 176970,
+      "mistakes": 267,
+      "operations": 74442,
+      "requests": 1024
+    },
+    {
+      "instance": "0009",
+      "method": "bitflip",
+      "seconds": 0.009997923000014453,
+      "valid": true,
+      "score": 32856,
+      "mistakes": 0,
+      "operations": 32856,
+      "requests": 1024
+    },
+    {
+      "instance": "0010",
+      "method": "sample",
+      "seconds": 0.01731906700001673,
+      "valid": true,
+      "score": 167464,
+      "mistakes": 245,
+      "operations": 73384,
+      "requests": 1024
+    },
+    {
+      "instance": "0010",
+      "method": "bitflip",
+      "seconds": 0.010300230999973792,
+      "valid": true,
+      "score": 32622,
+      "mistakes": 0,
+      "operations": 32622,
+      "requests": 1024
+    },
+    {
+      "instance": "0011",
+      "method": "sample",
+      "seconds": 0.030541307000021334,
+      "valid": true,
+      "score": 169522,
+      "mistakes": 252,
+      "operations": 72754,
+      "requests": 1024
+    },
+    {
+      "instance": "0011",
+      "method": "bitflip",
+      "seconds": 0.012377776999983325,
+      "valid": true,
+      "score": 32850,
+      "mistakes": 0,
+      "operations": 32850,
+      "requests": 1024
+    },
+    {
+      "instance": "0012",
+      "method": "sample",
+      "seconds": 0.01748537399998895,
+      "valid": true,
+      "score": 167835,
+      "mistakes": 244,
+      "operations": 74139,
+      "requests": 1024
+    },
+    {
+      "instance": "0012",
+      "method": "bitflip",
+      "seconds": 0.01035528299996713,
+      "valid": true,
+      "score": 32646,
+      "mistakes": 0,
+      "operations": 32646,
+      "requests": 1024
+    },
+    {
+      "instance": "0013",
+      "method": "sample",
+      "seconds": 0.017622157000005245,
+      "valid": true,
+      "score": 167945,
+      "mistakes": 249,
+      "operations": 72329,
+      "requests": 1024
+    },
+    {
+      "instance": "0013",
+      "method": "bitflip",
+      "seconds": 0.011115510999957223,
+      "valid": true,
+      "score": 32862,
+      "mistakes": 0,
+      "operations": 32862,
+      "requests": 1024
+    },
+    {
+      "instance": "0014",
+      "method": "sample",
+      "seconds": 0.01736521600003016,
+      "valid": true,
+      "score": 178029,
+      "mistakes": 274,
+      "operations": 72813,
+      "requests": 1024
+    },
+    {
+      "instance": "0014",
+      "method": "bitflip",
+      "seconds": 0.010531313000001319,
+      "valid": true,
+      "score": 32412,
+      "mistakes": 0,
+      "operations": 32412,
+      "requests": 1024
+    },
+    {
+      "instance": "0015",
+      "method": "sample",
+      "seconds": 0.01755656000000272,
+      "valid": true,
+      "score": 172068,
+      "mistakes": 256,
+      "operations": 73764,
+      "requests": 1024
+    },
+    {
+      "instance": "0015",
+      "method": "bitflip",
+      "seconds": 0.010351958000001105,
+      "valid": true,
+      "score": 32794,
+      "mistakes": 0,
+      "operations": 32794,
+      "requests": 1024
+    },
+    {
+      "instance": "0016",
+      "method": "sample",
+      "seconds": 0.018166222999980164,
+      "valid": true,
+      "score": 176342,
+      "mistakes": 272,
+      "operations": 71894,
+      "requests": 1024
+    },
+    {
+      "instance": "0016",
+      "method": "bitflip",
+      "seconds": 0.010956695999993826,
+      "valid": true,
+      "score": 32472,
+      "mistakes": 0,
+      "operations": 32472,
+      "requests": 1024
+    },
+    {
+      "instance": "0017",
+      "method": "sample",
+      "seconds": 0.016219536999983575,
+      "valid": true,
+      "score": 176779,
+      "mistakes": 270,
+      "operations": 73099,
+      "requests": 1024
+    },
+    {
+      "instance": "0017",
+      "method": "bitflip",
+      "seconds": 0.010012294000034672,
+      "valid": true,
+      "score": 32786,
+      "mistakes": 0,
+      "operations": 32786,
+      "requests": 1024
+    },
+    {
+      "instance": "0018",
+      "method": "sample",
+      "seconds": 0.015942266000024574,
+      "valid": true,
+      "score": 171761,
+      "mistakes": 259,
+      "operations": 72305,
+      "requests": 1024
+    },
+    {
+      "instance": "0018",
+      "method": "bitflip",
+      "seconds": 0.010005232999901637,
+      "valid": true,
+      "score": 32758,
+      "mistakes": 0,
+      "operations": 32758,
+      "requests": 1024
+    },
+    {
+      "instance": "0019",
+      "method": "sample",
+      "seconds": 0.017063379000092027,
+      "valid": true,
+      "score": 173251,
+      "mistakes": 250,
+      "operations": 77251,
+      "requests": 1024
+    },
+    {
+      "instance": "0019",
+      "method": "bitflip",
+      "seconds": 0.01059251399999539,
+      "valid": true,
+      "score": 32686,
+      "mistakes": 0,
+      "operations": 32686,
+      "requests": 1024
+    },
+    {
+      "instance": "0020",
+      "method": "sample",
+      "seconds": 0.015967334000038136,
+      "valid": true,
+      "score": 172533,
+      "mistakes": 263,
+      "operations": 71541,
+      "requests": 1024
+    },
+    {
+      "instance": "0020",
+      "method": "bitflip",
+      "seconds": 0.010196317000009003,
+      "valid": true,
+      "score": 32830,
+      "mistakes": 0,
+      "operations": 32830,
+      "requests": 1024
+    },
+    {
+      "instance": "0021",
+      "method": "sample",
+      "seconds": 0.01684747799993147,
+      "valid": true,
+      "score": 166403,
+      "mistakes": 241,
+      "operations": 73859,
+      "requests": 1024
+    },
+    {
+      "instance": "0021",
+      "method": "bitflip",
+      "seconds": 0.009934477999991032,
+      "valid": true,
+      "score": 32596,
+      "mistakes": 0,
+      "operations": 32596,
+      "requests": 1024
+    },
+    {
+      "instance": "0022",
+      "method": "sample",
+      "seconds": 0.01637556899993342,
+      "valid": true,
+      "score": 164099,
+      "mistakes": 234,
+      "operations": 74243,
+      "requests": 1024
+    },
+    {
+      "instance": "0022",
+      "method": "bitflip",
+      "seconds": 0.009922091000021283,
+      "valid": true,
+      "score": 32682,
+      "mistakes": 0,
+      "operations": 32682,
+      "requests": 1024
+    },
+    {
+      "instance": "0023",
+      "method": "sample",
+      "seconds": 0.015670493000015995,
+      "valid": true,
+      "score": 168752,
+      "mistakes": 255,
+      "operations": 70832,
+      "requests": 1024
+    },
+    {
+      "instance": "0023",
+      "method": "bitflip",
+      "seconds": 0.010076498999978867,
+      "valid": true,
+      "score": 32768,
+      "mistakes": 0,
+      "operations": 32768,
+      "requests": 1024
+    },
+    {
+      "instance": "0024",
+      "method": "sample",
+      "seconds": 0.016439062000017657,
+      "valid": true,
+      "score": 169646,
+      "mistakes": 248,
+      "operations": 74414,
+      "requests": 1024
+    },
+    {
+      "instance": "0024",
+      "method": "bitflip",
+      "seconds": 0.009971633999953156,
+      "valid": true,
+      "score": 32590,
+      "mistakes": 0,
+      "operations": 32590,
+      "requests": 1024
+    },
+    {
+      "instance": "0025",
+      "method": "sample",
+      "seconds": 0.01583306400004858,
+      "valid": true,
+      "score": 170117,
+      "mistakes": 255,
+      "operations": 72197,
+      "requests": 1024
+    },
+    {
+      "instance": "0025",
+      "method": "bitflip",
+      "seconds": 0.010006326000052468,
+      "valid": true,
+      "score": 32720,
+      "mistakes": 0,
+      "operations": 32720,
+      "requests": 1024
+    },
+    {
+      "instance": "0026",
+      "method": "sample",
+      "seconds": 0.01639162200001465,
+      "valid": true,
+      "score": 166904,
+      "mistakes": 244,
+      "operations": 73208,
+      "requests": 1024
+    },
+    {
+      "instance": "0026",
+      "method": "bitflip",
+      "seconds": 0.010001627999940865,
+      "valid": true,
+      "score": 32628,
+      "mistakes": 0,
+      "operations": 32628,
+      "requests": 1024
+    },
+    {
+      "instance": "0027",
+      "method": "sample",
+      "seconds": 0.016148872999906416,
+      "valid": true,
+      "score": 172335,
+      "mistakes": 258,
+      "operations": 73263,
+      "requests": 1024
+    },
+    {
+      "instance": "0027",
+      "method": "bitflip",
+      "seconds": 0.009884605000024749,
+      "valid": true,
+      "score": 32796,
+      "mistakes": 0,
+      "operations": 32796,
+      "requests": 1024
+    },
+    {
+      "instance": "0028",
+      "method": "sample",
+      "seconds": 0.015727948000062497,
+      "valid": true,
+      "score": 176828,
+      "mistakes": 273,
+      "operations": 71996,
+      "requests": 1024
+    },
+    {
+      "instance": "0028",
+      "method": "bitflip",
+      "seconds": 0.009877455000037116,
+      "valid": true,
+      "score": 32796,
+      "mistakes": 0,
+      "operations": 32796,
+      "requests": 1024
+    },
+    {
+      "instance": "0029",
+      "method": "sample",
+      "seconds": 0.016635944999961794,
+      "valid": true,
+      "score": 172769,
+      "mistakes": 254,
+      "operations": 75233,
+      "requests": 1024
+    },
+    {
+      "instance": "0029",
+      "method": "bitflip",
+      "seconds": 0.00998587599997336,
+      "valid": true,
+      "score": 32608,
+      "mistakes": 0,
+      "operations": 32608,
+      "requests": 1024
+    },
+    {
+      "instance": "0030",
+      "method": "sample",
+      "seconds": 0.015670452999984263,
+      "valid": true,
+      "score": 169755,
+      "mistakes": 255,
+      "operations": 71835,
+      "requests": 1024
+    },
+    {
+      "instance": "0030",
+      "method": "bitflip",
+      "seconds": 0.009882470999968973,
+      "valid": true,
+      "score": 33030,
+      "mistakes": 0,
+      "operations": 33030,
+      "requests": 1024
+    },
+    {
+      "instance": "0031",
+      "method": "sample",
+      "seconds": 0.01595799500000794,
+      "valid": true,
+      "score": 175941,
+      "mistakes": 267,
+      "operations": 73413,
+      "requests": 1024
+    },
+    {
+      "instance": "0031",
+      "method": "bitflip",
+      "seconds": 0.01007072300001255,
+      "valid": true,
+      "score": 32704,
+      "mistakes": 0,
+      "operations": 32704,
+      "requests": 1024
+    },
+    {
+      "instance": "0032",
+      "method": "sample",
+      "seconds": 0.01580873000000338,
+      "valid": true,
+      "score": 174665,
+      "mistakes": 267,
+      "operations": 72137,
+      "requests": 1024
+    },
+    {
+      "instance": "0032",
+      "method": "bitflip",
+      "seconds": 0.01070064399993953,
+      "valid": true,
+      "score": 32752,
+      "mistakes": 0,
+      "operations": 32752,
+      "requests": 1024
+    },
+    {
+      "instance": "0033",
+      "method": "sample",
+      "seconds": 0.017100398000025052,
+      "valid": true,
+      "score": 166538,
+      "mistakes": 241,
+      "operations": 73994,
+      "requests": 1024
+    },
+    {
+      "instance": "0033",
+      "method": "bitflip",
+      "seconds": 0.009782868999991479,
+      "valid": true,
+      "score": 32674,
+      "mistakes": 0,
+      "operations": 32674,
+      "requests": 1024
+    },
+    {
+      "instance": "0034",
+      "method": "sample",
+      "seconds": 0.015555908999999701,
+      "valid": true,
+      "score": 178106,
+      "mistakes": 278,
+      "operations": 71354,
+      "requests": 1024
+    },
+    {
+      "instance": "0034",
+      "method": "bitflip",
+      "seconds": 0.01001633100008803,
+      "valid": true,
+      "score": 32906,
+      "mistakes": 0,
+      "operations": 32906,
+      "requests": 1024
+    },
+    {
+      "instance": "0035",
+      "method": "sample",
+      "seconds": 0.015773976999980732,
+      "valid": true,
+      "score": 174771,
+      "mistakes": 268,
+      "operations": 71859,
+      "requests": 1024
+    },
+    {
+      "instance": "0035",
+      "method": "bitflip",
+      "seconds": 0.009983311000041795,
+      "valid": true,
+      "score": 33008,
+      "mistakes": 0,
+      "operations": 33008,
+      "requests": 1024
+    },
+    {
+      "instance": "0036",
+      "method": "sample",
+      "seconds": 0.015898945999992975,
+      "valid": true,
+      "score": 172322,
+      "mistakes": 259,
+      "operations": 72866,
+      "requests": 1024
+    },
+    {
+      "instance": "0036",
+      "method": "bitflip",
+      "seconds": 0.009940045999996983,
+      "valid": true,
+      "score": 32724,
+      "mistakes": 0,
+      "operations": 32724,
+      "requests": 1024
+    },
+    {
+      "instance": "0037",
+      "method": "sample",
+      "seconds": 0.015557000000057997,
+      "valid": true,
+      "score": 178234,
+      "mistakes": 282,
+      "operations": 69946,
+      "requests": 1024
+    },
+    {
+      "instance": "0037",
+      "method": "bitflip",
+      "seconds": 0.009895919000086906,
+      "valid": true,
+      "score": 32766,
+      "mistakes": 0,
+      "operations": 32766,
+      "requests": 1024
+    },
+    {
+      "instance": "0038",
+      "method": "sample",
+      "seconds": 0.015653326000006018,
+      "valid": true,
+      "score": 174291,
+      "mistakes": 267,
+      "operations": 71763,
+      "requests": 1024
+    },
+    {
+      "instance": "0038",
+      "method": "bitflip",
+      "seconds": 0.009930200999974659,
+      "valid": true,
+      "score": 32814,
+      "mistakes": 0,
+      "operations": 32814,
+      "requests": 1024
+    },
+    {
+      "instance": "0039",
+      "method": "sample",
+      "seconds": 0.016857291000064833,
+      "valid": true,
+      "score": 170917,
+      "mistakes": 246,
+      "operations": 76453,
+      "requests": 1024
+    },
+    {
+      "instance": "0039",
+      "method": "bitflip",
+      "seconds": 0.010016230999895015,
+      "valid": true,
+      "score": 33044,
+      "mistakes": 0,
+      "operations": 33044,
+      "requests": 1024
+    },
+    {
+      "instance": "0040",
+      "method": "sample",
+      "seconds": 0.016255905000093662,
+      "valid": true,
+      "score": 169598,
+      "mistakes": 251,
+      "operations": 73214,
+      "requests": 1024
+    },
+    {
+      "instance": "0040",
+      "method": "bitflip",
+      "seconds": 0.009952836000024945,
+      "valid": true,
+      "score": 32878,
+      "mistakes": 0,
+      "operations": 32878,
+      "requests": 1024
+    },
+    {
+      "instance": "0041",
+      "method": "sample",
+      "seconds": 0.01600233199997092,
+      "valid": true,
+      "score": 169163,
+      "mistakes": 255,
+      "operations": 71243,
+      "requests": 1024
+    },
+    {
+      "instance": "0041",
+      "method": "bitflip",
+      "seconds": 0.011641668999914145,
+      "valid": true,
+      "score": 32926,
+      "mistakes": 0,
+      "operations": 32926,
+      "requests": 1024
+    },
+    {
+      "instance": "0042",
+      "method": "sample",
+      "seconds": 0.01721657400003096,
+      "valid": true,
+      "score": 176274,
+      "mistakes": 262,
+      "operations": 75666,
+      "requests": 1024
+    },
+    {
+      "instance": "0042",
+      "method": "bitflip",
+      "seconds": 0.009892374000060045,
+      "valid": true,
+      "score": 32712,
+      "mistakes": 0,
+      "operations": 32712,
+      "requests": 1024
+    },
+    {
+      "instance": "0043",
+      "method": "sample",
+      "seconds": 0.016561134999960814,
+      "valid": true,
+      "score": 171297,
+      "mistakes": 252,
+      "operations": 74529,
+      "requests": 1024
+    },
+    {
+      "instance": "0043",
+      "method": "bitflip",
+      "seconds": 0.010003963000031035,
+      "valid": true,
+      "score": 32634,
+      "mistakes": 0,
+      "operations": 32634,
+      "requests": 1024
+    },
+    {
+      "instance": "0044",
+      "method": "sample",
+      "seconds": 0.01642681199996332,
+      "valid": true,
+      "score": 167777,
+      "mistakes": 243,
+      "operations": 74465,
+      "requests": 1024
+    },
+    {
+      "instance": "0044",
+      "method": "bitflip",
+      "seconds": 0.010069811999983358,
+      "valid": true,
+      "score": 32694,
+      "mistakes": 0,
+      "operations": 32694,
+      "requests": 1024
+    },
+    {
+      "instance": "0045",
+      "method": "sample",
+      "seconds": 0.016777271000023575,
+      "valid": true,
+      "score": 168260,
+      "mistakes": 242,
+      "operations": 75332,
+      "requests": 1024
+    },
+    {
+      "instance": "0045",
+      "method": "bitflip",
+      "seconds": 0.009879443999921023,
+      "valid": true,
+      "score": 32706,
+      "mistakes": 0,
+      "operations": 32706,
+      "requests": 1024
+    },
+    {
+      "instance": "0046",
+      "method": "sample",
+      "seconds": 0.01655254199999945,
+      "valid": true,
+      "score": 178528,
+      "mistakes": 269,
+      "operations": 75232,
+      "requests": 1024
+    },
+    {
+      "instance": "0046",
+      "method": "bitflip",
+      "seconds": 0.00985260400000243,
+      "valid": true,
+      "score": 33058,
+      "mistakes": 0,
+      "operations": 33058,
+      "requests": 1024
+    },
+    {
+      "instance": "0047",
+      "method": "sample",
+      "seconds": 0.01663953299998866,
+      "valid": true,
+      "score": 169102,
+      "mistakes": 247,
+      "operations": 74254,
+      "requests": 1024
+    },
+    {
+      "instance": "0047",
+      "method": "bitflip",
+      "seconds": 0.009893425999962346,
+      "valid": true,
+      "score": 32718,
+      "mistakes": 0,
+      "operations": 32718,
+      "requests": 1024
+    },
+    {
+      "instance": "0048",
+      "method": "sample",
+      "seconds": 0.015928860999906647,
+      "valid": true,
+      "score": 173421,
+      "mistakes": 267,
+      "operations": 70893,
+      "requests": 1024
+    },
+    {
+      "instance": "0048",
+      "method": "bitflip",
+      "seconds": 0.00994900000000598,
+      "valid": true,
+      "score": 32758,
+      "mistakes": 0,
+      "operations": 32758,
+      "requests": 1024
+    },
+    {
+      "instance": "0049",
+      "method": "sample",
+      "seconds": 0.016536717999997563,
+      "valid": true,
+      "score": 178661,
+      "mistakes": 270,
+      "operations": 74981,
+      "requests": 1024
+    },
+    {
+      "instance": "0049",
+      "method": "bitflip",
+      "seconds": 0.010188240999923437,
+      "valid": true,
+      "score": 33168,
+      "mistakes": 0,
+      "operations": 33168,
+      "requests": 1024
+    },
+    {
+      "instance": "0050",
+      "method": "sample",
+      "seconds": 0.017643111000097633,
+      "valid": true,
+      "score": 170341,
+      "mistakes": 243,
+      "operations": 77029,
+      "requests": 1024
+    },
+    {
+      "instance": "0050",
+      "method": "bitflip",
+      "seconds": 0.014108328000020265,
+      "valid": true,
+      "score": 33120,
+      "mistakes": 0,
+      "operations": 33120,
+      "requests": 1024
+    },
+    {
+      "instance": "0051",
+      "method": "sample",
+      "seconds": 0.017783652999924016,
+      "valid": true,
+      "score": 172801,
+      "mistakes": 259,
+      "operations": 73345,
+      "requests": 1024
+    },
+    {
+      "instance": "0051",
+      "method": "bitflip",
+      "seconds": 0.009804132999988724,
+      "valid": true,
+      "score": 32786,
+      "mistakes": 0,
+      "operations": 32786,
+      "requests": 1024
+    },
+    {
+      "instance": "0052",
+      "method": "sample",
+      "seconds": 0.015821876000018165,
+      "valid": true,
+      "score": 177623,
+      "mistakes": 273,
+      "operations": 72791,
+      "requests": 1024
+    },
+    {
+      "instance": "0052",
+      "method": "bitflip",
+      "seconds": 0.010163505000036821,
+      "valid": true,
+      "score": 32746,
+      "mistakes": 0,
+      "operations": 32746,
+      "requests": 1024
+    },
+    {
+      "instance": "0053",
+      "method": "sample",
+      "seconds": 0.015932442999996965,
+      "valid": true,
+      "score": 175375,
+      "mistakes": 266,
+      "operations": 73231,
+      "requests": 1024
+    },
+    {
+      "instance": "0053",
+      "method": "bitflip",
+      "seconds": 0.009848609999949076,
+      "valid": true,
+      "score": 32946,
+      "mistakes": 0,
+      "operations": 32946,
+      "requests": 1024
+    },
+    {
+      "instance": "0054",
+      "method": "sample",
+      "seconds": 0.016395869000007224,
+      "valid": true,
+      "score": 173551,
+      "mistakes": 258,
+      "operations": 74479,
+      "requests": 1024
+    },
+    {
+      "instance": "0054",
+      "method": "bitflip",
+      "seconds": 0.009757995999962077,
+      "valid": true,
+      "score": 32666,
+      "mistakes": 0,
+      "operations": 32666,
+      "requests": 1024
+    },
+    {
+      "instance": "0055",
+      "method": "sample",
+      "seconds": 0.017109225000012884,
+      "valid": true,
+      "score": 172255,
+      "mistakes": 253,
+      "operations": 75103,
+      "requests": 1024
+    },
+    {
+      "instance": "0055",
+      "method": "bitflip",
+      "seconds": 0.009792525999955615,
+      "valid": true,
+      "score": 32754,
+      "mistakes": 0,
+      "operations": 32754,
+      "requests": 1024
+    },
+    {
+      "instance": "0056",
+      "method": "sample",
+      "seconds": 0.017438663000007182,
+      "valid": true,
+      "score": 172099,
+      "mistakes": 249,
+      "operations": 76483,
+      "requests": 1024
+    },
+    {
+      "instance": "0056",
+      "method": "bitflip",
+      "seconds": 0.010463299999969422,
+      "valid": true,
+      "score": 32928,
+      "mistakes": 0,
+      "operations": 32928,
+      "requests": 1024
+    },
+    {
+      "instance": "0057",
+      "method": "sample",
+      "seconds": 0.01690345100007562,
+      "valid": true,
+      "score": 177298,
+      "mistakes": 263,
+      "operations": 76306,
+      "requests": 1024
+    },
+    {
+      "instance": "0057",
+      "method": "bitflip",
+      "seconds": 0.01060283700007858,
+      "valid": true,
+      "score": 32726,
+      "mistakes": 0,
+      "operations": 32726,
+      "requests": 1024
+    },
+    {
+      "instance": "0058",
+      "method": "sample",
+      "seconds": 0.017514115000039965,
+      "valid": true,
+      "score": 172025,
+      "mistakes": 258,
+      "operations": 72953,
+      "requests": 1024
+    },
+    {
+      "instance": "0058",
+      "method": "bitflip",
+      "seconds": 0.011973968999996032,
+      "valid": true,
+      "score": 33072,
+      "mistakes": 0,
+      "operations": 33072,
+      "requests": 1024
+    },
+    {
+      "instance": "0059",
+      "method": "sample",
+      "seconds": 0.01563222700008282,
+      "valid": true,
+      "score": 175070,
+      "mistakes": 270,
+      "operations": 71390,
+      "requests": 1024
+    },
+    {
+      "instance": "0059",
+      "method": "bitflip",
+      "seconds": 0.011231809000037174,
+      "valid": true,
+      "score": 32808,
+      "mistakes": 0,
+      "operations": 32808,
+      "requests": 1024
+    },
+    {
+      "instance": "0060",
+      "method": "sample",
+      "seconds": 0.015712685999915266,
+      "valid": true,
+      "score": 175277,
+      "mistakes": 263,
+      "operations": 74285,
+      "requests": 1024
+    },
+    {
+      "instance": "0060",
+      "method": "bitflip",
+      "seconds": 0.009894207999991522,
+      "valid": true,
+      "score": 32864,
+      "mistakes": 0,
+      "operations": 32864,
+      "requests": 1024
+    },
+    {
+      "instance": "0061",
+      "method": "sample",
+      "seconds": 0.017726188999972692,
+      "valid": true,
+      "score": 172949,
+      "mistakes": 253,
+      "operations": 75797,
+      "requests": 1024
+    },
+    {
+      "instance": "0061",
+      "method": "bitflip",
+      "seconds": 0.010261011000011422,
+      "valid": true,
+      "score": 32602,
+      "mistakes": 0,
+      "operations": 32602,
+      "requests": 1024
+    },
+    {
+      "instance": "0062",
+      "method": "sample",
+      "seconds": 0.0175935129999516,
+      "valid": true,
+      "score": 172064,
+      "mistakes": 259,
+      "operations": 72608,
+      "requests": 1024
+    },
+    {
+      "instance": "0062",
+      "method": "bitflip",
+      "seconds": 0.01008088300000054,
+      "valid": true,
+      "score": 32680,
+      "mistakes": 0,
+      "operations": 32680,
+      "requests": 1024
+    },
+    {
+      "instance": "0063",
+      "method": "sample",
+      "seconds": 0.017177977000073952,
+      "valid": true,
+      "score": 169450,
+      "mistakes": 243,
+      "operations": 76138,
+      "requests": 1024
+    },
+    {
+      "instance": "0063",
+      "method": "bitflip",
+      "seconds": 0.010076607999963016,
+      "valid": true,
+      "score": 32864,
+      "mistakes": 0,
+      "operations": 32864,
+      "requests": 1024
+    },
+    {
+      "instance": "0064",
+      "method": "sample",
+      "seconds": 0.01678065900000547,
+      "valid": true,
+      "score": 167803,
+      "mistakes": 248,
+      "operations": 72571,
+      "requests": 1024
+    },
+    {
+      "instance": "0064",
+      "method": "bitflip",
+      "seconds": 0.010163165999983903,
+      "valid": true,
+      "score": 32818,
+      "mistakes": 0,
+      "operations": 32818,
+      "requests": 1024
+    },
+    {
+      "instance": "0065",
+      "method": "sample",
+      "seconds": 0.01703322000003027,
+      "valid": true,
+      "score": 170883,
+      "mistakes": 255,
+      "operations": 72963,
+      "requests": 1024
+    },
+    {
+      "instance": "0065",
+      "method": "bitflip",
+      "seconds": 0.010309433999964313,
+      "valid": true,
+      "score": 32766,
+      "mistakes": 0,
+      "operations": 32766,
+      "requests": 1024
+    },
+    {
+      "instance": "0066",
+      "method": "sample",
+      "seconds": 0.017017613999996684,
+      "valid": true,
+      "score": 167301,
+      "mistakes": 238,
+      "operations": 75909,
+      "requests": 1024
+    },
+    {
+      "instance": "0066",
+      "method": "bitflip",
+      "seconds": 0.010024637000014991,
+      "valid": true,
+      "score": 32726,
+      "mistakes": 0,
+      "operations": 32726,
+      "requests": 1024
+    },
+    {
+      "instance": "0067",
+      "method": "sample",
+      "seconds": 0.016228787999921224,
+      "valid": true,
+      "score": 171583,
+      "mistakes": 254,
+      "operations": 74047,
+      "requests": 1024
+    },
+    {
+      "instance": "0067",
+      "method": "bitflip",
+      "seconds": 0.010106046999908358,
+      "valid": true,
+      "score": 32786,
+      "mistakes": 0,
+      "operations": 32786,
+      "requests": 1024
+    },
+    {
+      "instance": "0068",
+      "method": "sample",
+      "seconds": 0.01549892599996383,
+      "valid": true,
+      "score": 175948,
+      "mistakes": 278,
+      "operations": 69196,
+      "requests": 1024
+    },
+    {
+      "instance": "0068",
+      "method": "bitflip",
+      "seconds": 0.009925967999947716,
+      "valid": true,
+      "score": 32594,
+      "mistakes": 0,
+      "operations": 32594,
+      "requests": 1024
+    },
+    {
+      "instance": "0069",
+      "method": "sample",
+      "seconds": 0.01681198400001449,
+      "valid": true,
+      "score": 172390,
+      "mistakes": 264,
+      "operations": 71014,
+      "requests": 1024
+    },
+    {
+      "instance": "0069",
+      "method": "bitflip",
+      "seconds": 0.009960333000094579,
+      "valid": true,
+      "score": 32736,
+      "mistakes": 0,
+      "operations": 32736,
+      "requests": 1024
+    },
+    {
+      "instance": "0070",
+      "method": "sample",
+      "seconds": 0.015948749000017415,
+      "valid": true,
+      "score": 170626,
+      "mistakes": 250,
+      "operations": 74626,
+      "requests": 1024
+    },
+    {
+      "instance": "0070",
+      "method": "bitflip",
+      "seconds": 0.00988797100001193,
+      "valid": true,
+      "score": 32802,
+      "mistakes": 0,
+      "operations": 32802,
+      "requests": 1024
+    },
+    {
+      "instance": "0071",
+      "method": "sample",
+      "seconds": 0.014382814000100552,
+      "valid": true,
+      "score": 178171,
+      "mistakes": 284,
+      "operations": 69115,
+      "requests": 1024
+    },
+    {
+      "instance": "0071",
+      "method": "bitflip",
+      "seconds": 0.009829634000084297,
+      "valid": true,
+      "score": 32590,
+      "mistakes": 0,
+      "operations": 32590,
+      "requests": 1024
+    },
+    {
+      "instance": "0072",
+      "method": "sample",
+      "seconds": 0.018603591000101005,
+      "valid": true,
+      "score": 164558,
+      "mistakes": 229,
+      "operations": 76622,
+      "requests": 1024
+    },
+    {
+      "instance": "0072",
+      "method": "bitflip",
+      "seconds": 0.010181545000023107,
+      "valid": true,
+      "score": 32806,
+      "mistakes": 0,
+      "operations": 32806,
+      "requests": 1024
+    },
+    {
+      "instance": "0073",
+      "method": "sample",
+      "seconds": 0.014808134999952927,
+      "valid": true,
+      "score": 176783,
+      "mistakes": 277,
+      "operations": 70415,
+      "requests": 1024
+    },
+    {
+      "instance": "0073",
+      "method": "bitflip",
+      "seconds": 0.009855011000013292,
+      "valid": true,
+      "score": 32922,
+      "mistakes": 0,
+      "operations": 32922,
+      "requests": 1024
+    },
+    {
+      "instance": "0074",
+      "method": "sample",
+      "seconds": 0.01687246899996353,
+      "valid": true,
+      "score": 170435,
+      "mistakes": 243,
+      "operations": 77123,
+      "requests": 1024
+    },
+    {
+      "instance": "0074",
+      "method": "bitflip",
+      "seconds": 0.01110047100007705,
+      "valid": true,
+      "score": 32870,
+      "mistakes": 0,
+      "operations": 32870,
+      "requests": 1024
+    },
+    {
+      "instance": "0075",
+      "method": "sample",
+      "seconds": 0.0160240900000872,
+      "valid": true,
+      "score": 165495,
+      "mistakes": 234,
+      "operations": 75639,
+      "requests": 1024
+    },
+    {
+      "instance": "0075",
+      "method": "bitflip",
+      "seconds": 0.00992593700004818,
+      "valid": true,
+      "score": 32830,
+      "mistakes": 0,
+      "operations": 32830,
+      "requests": 1024
+    },
+    {
+      "instance": "0076",
+      "method": "sample",
+      "seconds": 0.016000015000031453,
+      "valid": true,
+      "score": 168713,
+      "mistakes": 250,
+      "operations": 72713,
+      "requests": 1024
+    },
+    {
+      "instance": "0076",
+      "method": "bitflip",
+      "seconds": 0.010072104000073523,
+      "valid": true,
+      "score": 32676,
+      "mistakes": 0,
+      "operations": 32676,
+      "requests": 1024
+    },
+    {
+      "instance": "0077",
+      "method": "sample",
+      "seconds": 0.015692718000082095,
+      "valid": true,
+      "score": 170657,
+      "mistakes": 252,
+      "operations": 73889,
+      "requests": 1024
+    },
+    {
+      "instance": "0077",
+      "method": "bitflip",
+      "seconds": 0.009839628000008815,
+      "valid": true,
+      "score": 32966,
+      "mistakes": 0,
+      "operations": 32966,
+      "requests": 1024
+    },
+    {
+      "instance": "0078",
+      "method": "sample",
+      "seconds": 0.016392455999948652,
+      "valid": true,
+      "score": 165257,
+      "mistakes": 234,
+      "operations": 75401,
+      "requests": 1024
+    },
+    {
+      "instance": "0078",
+      "method": "bitflip",
+      "seconds": 0.010352420000003804,
+      "valid": true,
+      "score": 32858,
+      "mistakes": 0,
+      "operations": 32858,
+      "requests": 1024
+    },
+    {
+      "instance": "0079",
+      "method": "sample",
+      "seconds": 0.015285013000038816,
+      "valid": true,
+      "score": 171931,
+      "mistakes": 260,
+      "operations": 72091,
+      "requests": 1024
+    },
+    {
+      "instance": "0079",
+      "method": "bitflip",
+      "seconds": 0.009800601000051756,
+      "valid": true,
+      "score": 32718,
+      "mistakes": 0,
+      "operations": 32718,
+      "requests": 1024
+    },
+    {
+      "instance": "0080",
+      "method": "sample",
+      "seconds": 0.015976580000028662,
+      "valid": true,
+      "score": 171058,
+      "mistakes": 250,
+      "operations": 75058,
+      "requests": 1024
+    },
+    {
+      "instance": "0080",
+      "method": "bitflip",
+      "seconds": 0.009969150999950216,
+      "valid": true,
+      "score": 32498,
+      "mistakes": 0,
+      "operations": 32498,
+      "requests": 1024
+    },
+    {
+      "instance": "0081",
+      "method": "sample",
+      "seconds": 0.01601968400007081,
+      "valid": true,
+      "score": 172885,
+      "mistakes": 262,
+      "operations": 72277,
+      "requests": 1024
+    },
+    {
+      "instance": "0081",
+      "method": "bitflip",
+      "seconds": 0.009881470999971498,
+      "valid": true,
+      "score": 32892,
+      "mistakes": 0,
+      "operations": 32892,
+      "requests": 1024
+    },
+    {
+      "instance": "0082",
+      "method": "sample",
+      "seconds": 0.014432768000006035,
+      "valid": true,
+      "score": 175330,
+      "mistakes": 278,
+      "operations": 68578,
+      "requests": 1024
+    },
+    {
+      "instance": "0082",
+      "method": "bitflip",
+      "seconds": 0.011046931000009863,
+      "valid": true,
+      "score": 32614,
+      "mistakes": 0,
+      "operations": 32614,
+      "requests": 1024
+    },
+    {
+      "instance": "0083",
+      "method": "sample",
+      "seconds": 0.017482005000033496,
+      "valid": true,
+      "score": 172288,
+      "mistakes": 251,
+      "operations": 75904,
+      "requests": 1024
+    },
+    {
+      "instance": "0083",
+      "method": "bitflip",
+      "seconds": 0.010080915999992612,
+      "valid": true,
+      "score": 32794,
+      "mistakes": 0,
+      "operations": 32794,
+      "requests": 1024
+    },
+    {
+      "instance": "0084",
+      "method": "sample",
+      "seconds": 0.015630215999976826,
+      "valid": true,
+      "score": 172555,
+      "mistakes": 261,
+      "operations": 72331,
+      "requests": 1024
+    },
+    {
+      "instance": "0084",
+      "method": "bitflip",
+      "seconds": 0.01034361799997896,
+      "valid": true,
+      "score": 32494,
+      "mistakes": 0,
+      "operations": 32494,
+      "requests": 1024
+    },
+    {
+      "instance": "0085",
+      "method": "sample",
+      "seconds": 0.01783983600000738,
+      "valid": true,
+      "score": 163577,
+      "mistakes": 233,
+      "operations": 74105,
+      "requests": 1024
+    },
+    {
+      "instance": "0085",
+      "method": "bitflip",
+      "seconds": 0.010012506000066423,
+      "valid": true,
+      "score": 32890,
+      "mistakes": 0,
+      "operations": 32890,
+      "requests": 1024
+    },
+    {
+      "instance": "0086",
+      "method": "sample",
+      "seconds": 0.015434844999958841,
+      "valid": true,
+      "score": 172847,
+      "mistakes": 258,
+      "operations": 73775,
+      "requests": 1024
+    },
+    {
+      "instance": "0086",
+      "method": "bitflip",
+      "seconds": 0.00991776499995467,
+      "valid": true,
+      "score": 32770,
+      "mistakes": 0,
+      "operations": 32770,
+      "requests": 1024
+    },
+    {
+      "instance": "0087",
+      "method": "sample",
+      "seconds": 0.02127157100005661,
+      "valid": true,
+      "score": 165516,
+      "mistakes": 230,
+      "operations": 77196,
+      "requests": 1024
+    },
+    {
+      "instance": "0087",
+      "method": "bitflip",
+      "seconds": 0.00975378099997215,
+      "valid": true,
+      "score": 32570,
+      "mistakes": 0,
+      "operations": 32570,
+      "requests": 1024
+    },
+    {
+      "instance": "0088",
+      "method": "sample",
+      "seconds": 0.01411578699992333,
+      "valid": true,
+      "score": 178676,
+      "mistakes": 290,
+      "operations": 67316,
+      "requests": 1024
+    },
+    {
+      "instance": "0088",
+      "method": "bitflip",
+      "seconds": 0.009895171000039227,
+      "valid": true,
+      "score": 32858,
+      "mistakes": 0,
+      "operations": 32858,
+      "requests": 1024
+    },
+    {
+      "instance": "0089",
+      "method": "sample",
+      "seconds": 0.01575451000007888,
+      "valid": true,
+      "score": 170399,
+      "mistakes": 252,
+      "operations": 73631,
+      "requests": 1024
+    },
+    {
+      "instance": "0089",
+      "method": "bitflip",
+      "seconds": 0.009734772999991037,
+      "valid": true,
+      "score": 32622,
+      "mistakes": 0,
+      "operations": 32622,
+      "requests": 1024
+    },
+    {
+      "instance": "0090",
+      "method": "sample",
+      "seconds": 0.015242479999983516,
+      "valid": true,
+      "score": 171226,
+      "mistakes": 256,
+      "operations": 72922,
+      "requests": 1024
+    },
+    {
+      "instance": "0090",
+      "method": "bitflip",
+      "seconds": 0.009779359000049226,
+      "valid": true,
+      "score": 32736,
+      "mistakes": 0,
+      "operations": 32736,
+      "requests": 1024
+    },
+    {
+      "instance": "0091",
+      "method": "sample",
+      "seconds": 0.01498947400000361,
+      "valid": true,
+      "score": 170893,
+      "mistakes": 257,
+      "operations": 72205,
+      "requests": 1024
+    },
+    {
+      "instance": "0091",
+      "method": "bitflip",
+      "seconds": 0.010078764000013507,
+      "valid": true,
+      "score": 32700,
+      "mistakes": 0,
+      "operations": 32700,
+      "requests": 1024
+    },
+    {
+      "instance": "0092",
+      "method": "sample",
+      "seconds": 0.01540030499995737,
+      "valid": true,
+      "score": 171439,
+      "mistakes": 258,
+      "operations": 72367,
+      "requests": 1024
+    },
+    {
+      "instance": "0092",
+      "method": "bitflip",
+      "seconds": 0.010471056000028511,
+      "valid": true,
+      "score": 32568,
+      "mistakes": 0,
+      "operations": 32568,
+      "requests": 1024
+    },
+    {
+      "instance": "0093",
+      "method": "sample",
+      "seconds": 0.015187878999995519,
+      "valid": true,
+      "score": 173263,
+      "mistakes": 267,
+      "operations": 70735,
+      "requests": 1024
+    },
+    {
+      "instance": "0093",
+      "method": "bitflip",
+      "seconds": 0.009720211000058043,
+      "valid": true,
+      "score": 32608,
+      "mistakes": 0,
+      "operations": 32608,
+      "requests": 1024
+    },
+    {
+      "instance": "0094",
+      "method": "sample",
+      "seconds": 0.020601936999923964,
+      "valid": true,
+      "score": 168002,
+      "mistakes": 243,
+      "operations": 74690,
+      "requests": 1024
+    },
+    {
+      "instance": "0094",
+      "method": "bitflip",
+      "seconds": 0.009773751000011544,
+      "valid": true,
+      "score": 32540,
+      "mistakes": 0,
+      "operations": 32540,
+      "requests": 1024
+    },
+    {
+      "instance": "0095",
+      "method": "sample",
+      "seconds": 0.017044093999970755,
+      "valid": true,
+      "score": 165652,
+      "mistakes": 230,
+      "operations": 77332,
+      "requests": 1024
+    },
+    {
+      "instance": "0095",
+      "method": "bitflip",
+      "seconds": 0.00978351499998098,
+      "valid": true,
+      "score": 32690,
+      "mistakes": 0,
+      "operations": 32690,
+      "requests": 1024
+    },
+    {
+      "instance": "0096",
+      "method": "sample",
+      "seconds": 0.017753858999981276,
+      "valid": true,
+      "score": 162185,
+      "mistakes": 225,
+      "operations": 75785,
+      "requests": 1024
+    },
+    {
+      "instance": "0096",
+      "method": "bitflip",
+      "seconds": 0.009850873999994292,
+      "valid": true,
+      "score": 32972,
+      "mistakes": 0,
+      "operations": 32972,
+      "requests": 1024
+    },
+    {
+      "instance": "0097",
+      "method": "sample",
+      "seconds": 0.015729031999967447,
+      "valid": true,
+      "score": 169449,
+      "mistakes": 252,
+      "operations": 72681,
+      "requests": 1024
+    },
+    {
+      "instance": "0097",
+      "method": "bitflip",
+      "seconds": 0.010055029000000104,
+      "valid": true,
+      "score": 32798,
+      "mistakes": 0,
+      "operations": 32798,
+      "requests": 1024
+    },
+    {
+      "instance": "0098",
+      "method": "sample",
+      "seconds": 0.016155475000005026,
+      "valid": true,
+      "score": 171928,
+      "mistakes": 257,
+      "operations": 73240,
+      "requests": 1024
+    },
+    {
+      "instance": "0098",
+      "method": "bitflip",
+      "seconds": 0.0099293520000856,
+      "valid": true,
+      "score": 32672,
+      "mistakes": 0,
+      "operations": 32672,
+      "requests": 1024
+    },
+    {
+      "instance": "0099",
+      "method": "sample",
+      "seconds": 0.016261002999954144,
+      "valid": true,
+      "score": 172526,
+      "mistakes": 258,
+      "operations": 73454,
+      "requests": 1024
+    },
+    {
+      "instance": "0099",
+      "method": "bitflip",
+      "seconds": 0.009929392000003645,
+      "valid": true,
+      "score": 32882,
+      "mistakes": 0,
+      "operations": 32882,
+      "requests": 1024
+    }
+  ]
+}

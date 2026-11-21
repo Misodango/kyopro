@@ -1,0 +1,2190 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-11-21T10:14:29.404646+00:00",
+  "catalog_scope": "AHC001--AHC074",
+  "purpose": "Official local-test input availability; acquisition is not solver implementation or benchmark coverage.",
+  "latest_requested_problems": [
+    "ahc028",
+    "ahc042",
+    "ahc051"
+  ],
+  "latest_limit": 100,
+  "max_archive_bytes": 31457280,
+  "status_counts": {
+    "sampled_official_inputs": 3
+  },
+  "contests": [
+    {
+      "contest_id": "ahc028",
+      "task_url": "https://atcoder.jp/contests/ahc028/tasks/ahc028_a?lang=en",
+      "checked_at_utc": "2026-11-21T10:14:29.354554+00:00",
+      "requested_case_limit": 100,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc028/fWRno7xB.zip",
+          "archive_sha256": "16fda683fa619a2082686403ddfd8a54817d5f73d0bc0244babf577aba0d51e0",
+          "archive_size_bytes": 118442,
+          "used_cached_archive": true,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "108910a6e24cc5386810bc84ad0620a34462860394e185f04285f71377de071a",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "b36b06ba9882ded855f948b0c45d8de31359f07101f86521a0b4eba12c7b4ee7",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "71cebfb9611e2a1e86ec25260fd78229c6b9bc1f0b4f18c38a7bb2c420ab123d",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0003.txt",
+          "archive_member": "tools/in/0003.txt",
+          "sha256": "ad50b94c75603ffa9c81191d05414a17e5c29dfc22690ab6963edf91a48c086c",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0004.txt",
+          "archive_member": "tools/in/0004.txt",
+          "sha256": "c619fe731d029057383aa3760e53cc59f9b2695f6efabe0b52f77a21501028e4",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0005.txt",
+          "archive_member": "tools/in/0005.txt",
+          "sha256": "3c7794c6eedabebe2d3c82d9f0c00e0fe10ed944437a784e7829eb6513cd6ee9",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0006.txt",
+          "archive_member": "tools/in/0006.txt",
+          "sha256": "d476e9daa6e2c3cbbd301e6d0adfdfc832b1823783dff1ebad65ec6803c30623",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0007.txt",
+          "archive_member": "tools/in/0007.txt",
+          "sha256": "489860d39c6c7983eb9548797096ba656238c0ce7a42cf66a6817511cb747403",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0008.txt",
+          "archive_member": "tools/in/0008.txt",
+          "sha256": "6b1f1381a36692c620e293c26d6822ad3e025d8265839e4e305d65353056b3b6",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0009.txt",
+          "archive_member": "tools/in/0009.txt",
+          "sha256": "d7a475137985295e1289206e7b66e12cef06308b8f39c6619e56c4178e837459",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0010.txt",
+          "archive_member": "tools/in/0010.txt",
+          "sha256": "d4fab25d79794e192bce7e03e81e7deab45cbc91b7b0464bb4a1919d7c9a8b3d",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0011.txt",
+          "archive_member": "tools/in/0011.txt",
+          "sha256": "2a7d2f807361f592b8101cafd7299e516dfbd48ca47063d839bc19d67500bd46",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0012.txt",
+          "archive_member": "tools/in/0012.txt",
+          "sha256": "e1888d35117f9b25f1b90c69fce237acf53f228e47ec8a49da43fe8909155651",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0013.txt",
+          "archive_member": "tools/in/0013.txt",
+          "sha256": "fcb401f23955750639a75a0e6a8c75e0bc9c5ade2d2f442a7822291fedf9c8b5",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0014.txt",
+          "archive_member": "tools/in/0014.txt",
+          "sha256": "99f7418d09c40d87f24358645957d15fe87103d132ce163179f136b0bf68ca7e",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0015.txt",
+          "archive_member": "tools/in/0015.txt",
+          "sha256": "677eb4928caf049bddd1d530764e114269c4be32de51d418967f93230f95d13c",
+          "size_bytes": 1453,
+          "already_present": false
+        },
+        {
+          "filename": "0016.txt",
+          "archive_member": "tools/in/0016.txt",
+          "sha256": "d3616391c969d6d4fcc30ecd22e24b98168d325439c819ab034ec81b3b8d539c",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0017.txt",
+          "archive_member": "tools/in/0017.txt",
+          "sha256": "6085204024efb0f3f75dcd21050893ba9745b06559dd49ab483f19a8ced72d34",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0018.txt",
+          "archive_member": "tools/in/0018.txt",
+          "sha256": "5fb5dfaa66d00dda903a741d902b7b7b70247b6b3e5a7df0e742f00dc61eb146",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0019.txt",
+          "archive_member": "tools/in/0019.txt",
+          "sha256": "435aec2876827cc1534ea79aed0b8459a3c9108b169e8429b9f96b4c2ba210a2",
+          "size_bytes": 1453,
+          "already_present": false
+        },
+        {
+          "filename": "0020.txt",
+          "archive_member": "tools/in/0020.txt",
+          "sha256": "c93ff959447f96fffe8c649872c1457548c10ad048bae222603c6b6f2097f2e6",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0021.txt",
+          "archive_member": "tools/in/0021.txt",
+          "sha256": "f897c562b46c5676253410838af48a5c072895f2f3b4184b57da17d0043c4f81",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0022.txt",
+          "archive_member": "tools/in/0022.txt",
+          "sha256": "5d7a5569f001d2398043682f1a781ea06802f87ac20801737689839273101b2a",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0023.txt",
+          "archive_member": "tools/in/0023.txt",
+          "sha256": "31fbe69d02b516d3d7362087312f9d94fbd23bb4b35d882f6ef565364e4f74aa",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0024.txt",
+          "archive_member": "tools/in/0024.txt",
+          "sha256": "056cafa241d3226b66b39f365bb29f18d63fb3c99bce6e80f2d20cf90de06790",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0025.txt",
+          "archive_member": "tools/in/0025.txt",
+          "sha256": "d7f5269a85661d9ffad2ceae2c4b4704098b2af6ff2fe00230afbed1868d313a",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0026.txt",
+          "archive_member": "tools/in/0026.txt",
+          "sha256": "4af48b29f9cfdb291b24494282f989bd6728d098f0e5d797270c28210241db3f",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0027.txt",
+          "archive_member": "tools/in/0027.txt",
+          "sha256": "65f5acae2a269b8cf619201ec37ae17595a47a3b28c3221556377eedb631423f",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0028.txt",
+          "archive_member": "tools/in/0028.txt",
+          "sha256": "78f99c1f3cda313cc76203b15c6bfefca1fd7872e19d00ca9055ef372aabbe6d",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0029.txt",
+          "archive_member": "tools/in/0029.txt",
+          "sha256": "3911331b64fa6870bea08a049659a061c4420c9a5df8bd7f502efc1fe3a3c1e2",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0030.txt",
+          "archive_member": "tools/in/0030.txt",
+          "sha256": "9c92594631390f1fc38ec519429ffa9ba37a05eaba76e833d33596fea8e9d1f2",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0031.txt",
+          "archive_member": "tools/in/0031.txt",
+          "sha256": "d055389ef88d35f27198cf8010fe2b2cd91ba3b220a45412726f73703c1109f5",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0032.txt",
+          "archive_member": "tools/in/0032.txt",
+          "sha256": "2a0fff085dca11b869089fecca1c3e1bb4ae56b46f2a0bf497c6e13dbae6aad9",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0033.txt",
+          "archive_member": "tools/in/0033.txt",
+          "sha256": "48f974b253adbe0e555e796f55f2736b2b6b80f82eafe20e0f8219b53c0a9664",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0034.txt",
+          "archive_member": "tools/in/0034.txt",
+          "sha256": "bded4b7f1cd3f7c2509f8e6033e3bdb724152e4490062c38387600da82f215a6",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0035.txt",
+          "archive_member": "tools/in/0035.txt",
+          "sha256": "e9b4583eb5fa9cffab85667448d6e320d836b3d514b751612a40fa83f52edbbb",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0036.txt",
+          "archive_member": "tools/in/0036.txt",
+          "sha256": "3dc5fc415611e1693cae8aa9daf206afbc0c4034f45d2fc24b1d37872dbd5b0d",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0037.txt",
+          "archive_member": "tools/in/0037.txt",
+          "sha256": "b4930ea1756527810ba5d115d40187d057a1527d139bf6a720015883d84d2a1b",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0038.txt",
+          "archive_member": "tools/in/0038.txt",
+          "sha256": "f96348c4972c94f1aee267fa59bc4cd0a4c68028e7f55ce2f89ce62bc00a80de",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0039.txt",
+          "archive_member": "tools/in/0039.txt",
+          "sha256": "21c632864e5ec734f0fe929ea5e3dce44dff73c0c31a75756407585dfeabfc50",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0040.txt",
+          "archive_member": "tools/in/0040.txt",
+          "sha256": "ac98f81b4231f40f1cdae4212646399894ee598432e5afc2e89c8364f43e440b",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0041.txt",
+          "archive_member": "tools/in/0041.txt",
+          "sha256": "2a4b1cdb69211e49affbcfe6e8bce40ee7b982b9ec566d2c5a32dbc1d9fc5520",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0042.txt",
+          "archive_member": "tools/in/0042.txt",
+          "sha256": "ae74f20aaeb85bfef000a24a2840835b986e2998cde01733e72e8c398f01f9cf",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0043.txt",
+          "archive_member": "tools/in/0043.txt",
+          "sha256": "cd7d16aedbf89921c96fc04f440e61a2e5ffcc37b7ade574b01216a340d8e1b4",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0044.txt",
+          "archive_member": "tools/in/0044.txt",
+          "sha256": "11136305e3afe8b1ea513dea89e91e5b636fd3758e9f1af680ed06ba84fbc029",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0045.txt",
+          "archive_member": "tools/in/0045.txt",
+          "sha256": "c5c36ca03dd128f72ad9fd037af66e3040ae1bc29508c1db780052300e8d7b02",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0046.txt",
+          "archive_member": "tools/in/0046.txt",
+          "sha256": "474f4791faace07a62477d46af0df37ee82b829556305b8cda168a21f829cd44",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0047.txt",
+          "archive_member": "tools/in/0047.txt",
+          "sha256": "1b7f23222b347f2f729af48457ef319357391630061bdbb340bd41a7f1e5422e",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0048.txt",
+          "archive_member": "tools/in/0048.txt",
+          "sha256": "f7d3734f9d6dd6e0f8513bbfe474b6a6f85aa81c16ddc49a36364df378045e4c",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0049.txt",
+          "archive_member": "tools/in/0049.txt",
+          "sha256": "1c7f3a6f34c4406cd16d8911101ebfa507fe7496d83fc2cb6a9459112cca7cc4",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0050.txt",
+          "archive_member": "tools/in/0050.txt",
+          "sha256": "3a363b03766d108704740881587b9880acd84b2bfe1dbfe3b22747f4e902b911",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0051.txt",
+          "archive_member": "tools/in/0051.txt",
+          "sha256": "e8bc5765c5bc8d47a61adefa76cd6d4df66490e80b22b307187233d37b465716",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0052.txt",
+          "archive_member": "tools/in/0052.txt",
+          "sha256": "2ca06e18072e9fe427c16d816668c2fe0d408cc42734bf3289aadf7f3cfdc374",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0053.txt",
+          "archive_member": "tools/in/0053.txt",
+          "sha256": "c6805b250205023d2a33d6787d55ac279ea67a40646676a8dbb9d6fa4d9feff0",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0054.txt",
+          "archive_member": "tools/in/0054.txt",
+          "sha256": "5e2c7c372bfccb6cc2f75ce2e4561ac9e6fe6d490e6cc23ba0b0e1ca7c6a1fbd",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0055.txt",
+          "archive_member": "tools/in/0055.txt",
+          "sha256": "5d5b9d2cb3afa7b1d3836413d5fdbad3be3af3d8ee543e8298efeb4d07c28bcf",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0056.txt",
+          "archive_member": "tools/in/0056.txt",
+          "sha256": "021bc2f3b1bc7bda6da4bca13ab916dc5598d05291a2c3523bd614034c0dbf6a",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0057.txt",
+          "archive_member": "tools/in/0057.txt",
+          "sha256": "71dd5755643f5d6425ca7932302dd211ab7afd9106d092b3e0c6c8ce656263c6",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0058.txt",
+          "archive_member": "tools/in/0058.txt",
+          "sha256": "b73888a95ac012dafa94b6f018bf9fb9d15b98f9372354a1f87de40321fc326f",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0059.txt",
+          "archive_member": "tools/in/0059.txt",
+          "sha256": "76ac2d0e503eb80ff4f27cbf4224da5c58b7e0d347863056688005282564afd2",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0060.txt",
+          "archive_member": "tools/in/0060.txt",
+          "sha256": "4378d7cc8a45d670260542f53ddffeee433988d062e12dc3279bbd52b9fe1907",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0061.txt",
+          "archive_member": "tools/in/0061.txt",
+          "sha256": "6bfe46ee2f77d9c509530ae6ef38b131ba10ca545d74a41a9431f053d0321145",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0062.txt",
+          "archive_member": "tools/in/0062.txt",
+          "sha256": "d3cb9d61bfe76aa209c420b6d773ab0f817b1884b9333d123aab4d1ac1a722f6",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0063.txt",
+          "archive_member": "tools/in/0063.txt",
+          "sha256": "c73fd5a7f67c8063a1f45e3654a30e2fef3438957c580ef0a7dd09cac469fa19",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0064.txt",
+          "archive_member": "tools/in/0064.txt",
+          "sha256": "2d21d01218f2e058e339db864b721c494bc3c196b9429b0bbced5d2def9ddfa7",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0065.txt",
+          "archive_member": "tools/in/0065.txt",
+          "sha256": "8e66ea7023420765e79cf48db6c144ef534105e58263bba9a71b47198925d03c",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0066.txt",
+          "archive_member": "tools/in/0066.txt",
+          "sha256": "34cc15ddb244279d047d3d71d44a8baeb09b0c791f083e4c0ac53f684f793122",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0067.txt",
+          "archive_member": "tools/in/0067.txt",
+          "sha256": "98db3fc0a06df2ca29b4b1fa46476958a644e6bf1d32979d0882a010441d49d6",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0068.txt",
+          "archive_member": "tools/in/0068.txt",
+          "sha256": "e480759410e6d7dad6605086412462717ed07922c60203c79808bd026b200033",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0069.txt",
+          "archive_member": "tools/in/0069.txt",
+          "sha256": "64136dcbd806e4faa0fc690cb1b1823d563c61b9598df2eda6d6bb775cc8a825",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0070.txt",
+          "archive_member": "tools/in/0070.txt",
+          "sha256": "3551eaf84a688d4e8c40863a0673ab4460b637564cf905900f56680c54b041be",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0071.txt",
+          "archive_member": "tools/in/0071.txt",
+          "sha256": "c1e5d0084c627df502fc5888978e253acf56718d7ef869285e4dbab33cdff898",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0072.txt",
+          "archive_member": "tools/in/0072.txt",
+          "sha256": "04e0c6766a24df6e44cec5e5550c579f857ef56ec5ae07b0aec752694c8c80b6",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0073.txt",
+          "archive_member": "tools/in/0073.txt",
+          "sha256": "150306584a5dd514d502b107d8f4fb955f6ac29a7ff75fd323e1489b50335610",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0074.txt",
+          "archive_member": "tools/in/0074.txt",
+          "sha256": "a57c5fa35f4eac3d683387143c59fde92ad52b8166c9a5f6e7dc162e1a6c340c",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0075.txt",
+          "archive_member": "tools/in/0075.txt",
+          "sha256": "18c9c021d84df9514db041572a48f45e3929acc2ea292cc25bfc5f097996bda8",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0076.txt",
+          "archive_member": "tools/in/0076.txt",
+          "sha256": "9b22d768518dfd3b153630eada21fbe696fedbba7af3dc0a38eb0365ced891f0",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0077.txt",
+          "archive_member": "tools/in/0077.txt",
+          "sha256": "ded6640f1359e15668e40341de35fdbb355daa2b4db0610ab4dd5f2efe722d74",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0078.txt",
+          "archive_member": "tools/in/0078.txt",
+          "sha256": "afe006bd9aeb958ebe7c435f079d0c824df1d82b64917c02c6a35ce89d43b224",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0079.txt",
+          "archive_member": "tools/in/0079.txt",
+          "sha256": "575cee19d562be85a6ed5ff4c1b5a00a7feb584c5e2daa4f19b0647833dbba6b",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0080.txt",
+          "archive_member": "tools/in/0080.txt",
+          "sha256": "0b7ad8f9b5c9f51cd54c3bf3cbb5288c18038f9ef4144e55cb9fb984d8758fd4",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0081.txt",
+          "archive_member": "tools/in/0081.txt",
+          "sha256": "e6f6b7c887db22ded7784b39d86708ffe1730af83aef0643f2a5e5bf03c20bcc",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0082.txt",
+          "archive_member": "tools/in/0082.txt",
+          "sha256": "f58885ad2e1b619c711fcf54093d5903ca077999b0b451e67aa50a002bfe54a8",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0083.txt",
+          "archive_member": "tools/in/0083.txt",
+          "sha256": "d9b3f4a2786e16e973001c05e69a9b876784d37ce7d9611aac1405f954034e57",
+          "size_bytes": 1453,
+          "already_present": false
+        },
+        {
+          "filename": "0084.txt",
+          "archive_member": "tools/in/0084.txt",
+          "sha256": "13620e3a43925f905f93540cdc3e761acad3d6cbc327659f2940457a2f688a0a",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0085.txt",
+          "archive_member": "tools/in/0085.txt",
+          "sha256": "6f6655f52d4d8b0c116019bf74b6feee7ebc1e66f21e8d208419ca7ebf395912",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0086.txt",
+          "archive_member": "tools/in/0086.txt",
+          "sha256": "514425e9ab17ab3eb9a453cc43ed1a3df556e8a9cca7e7e0b6c95b158a519532",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0087.txt",
+          "archive_member": "tools/in/0087.txt",
+          "sha256": "e42c7db18335bc74fdefa8ac8b28a9abfb9e2d9259180e92f5ac2bc031ec4d6b",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0088.txt",
+          "archive_member": "tools/in/0088.txt",
+          "sha256": "da70185ffb4ca821a25768e466bf60c3a0a1b1a838b0a27bf0d3ce7ab969ba14",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0089.txt",
+          "archive_member": "tools/in/0089.txt",
+          "sha256": "8a62651e81c961aa8a0cd1f05a7cabd47576e21b3d523da2bc77a3165c71b041",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0090.txt",
+          "archive_member": "tools/in/0090.txt",
+          "sha256": "3fc77ec4762a074fbc77f4fb9041995012200a044f0585dc26816b0f0d68c6d6",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0091.txt",
+          "archive_member": "tools/in/0091.txt",
+          "sha256": "104161cb87c145853c9e4010ff5c2ec1360685d8f8b3fb77202f6809c6d4f9b7",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0092.txt",
+          "archive_member": "tools/in/0092.txt",
+          "sha256": "cc67a3e00302340141d118be607f0c18d199c465ce38a4f438a83a4a98865955",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0093.txt",
+          "archive_member": "tools/in/0093.txt",
+          "sha256": "07cac39f912c67de60b20d699761900606161ef83df22fa4f89e5be7f55e867f",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0094.txt",
+          "archive_member": "tools/in/0094.txt",
+          "sha256": "4abe421f4fb0775c623772161ba925a62889347935ecc9f5191ffc87243f5b02",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0095.txt",
+          "archive_member": "tools/in/0095.txt",
+          "sha256": "3d024ed5adcf8f651da78349e0d2799cd52d752fc5d5e05d78241a382250f6a8",
+          "size_bytes": 1452,
+          "already_present": false
+        },
+        {
+          "filename": "0096.txt",
+          "archive_member": "tools/in/0096.txt",
+          "sha256": "f95c027b275e5ef62a412d9aa7c4ebd2387f9c5cf3c566452b3fe045f378a89e",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0097.txt",
+          "archive_member": "tools/in/0097.txt",
+          "sha256": "ff84681e0a8a2abc2eb00db567bac7c46db2bac5e603a60da2dd85613a0e91fc",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0098.txt",
+          "archive_member": "tools/in/0098.txt",
+          "sha256": "65d110564df9fac1035ed012ad79238d8295ccdb0786d951794575cea5c411dc",
+          "size_bytes": 1451,
+          "already_present": false
+        },
+        {
+          "filename": "0099.txt",
+          "archive_member": "tools/in/0099.txt",
+          "sha256": "06868272be745a6d3bdac329c3440862e220ba786a2f44bd52385065467c7f3a",
+          "size_bytes": 1451,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc028/fWRno7xB.zip",
+      "archive_sha256": "16fda683fa619a2082686403ddfd8a54817d5f73d0bc0244babf577aba0d51e0",
+      "available_case_count": 100,
+      "extracted_case_count": 100,
+      "sample_directory": "data/ahc028"
+    },
+    {
+      "contest_id": "ahc042",
+      "task_url": "https://atcoder.jp/contests/ahc042/tasks/ahc042_a?lang=en",
+      "checked_at_utc": "2026-11-21T10:14:29.355280+00:00",
+      "requested_case_limit": 100,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc042/cnhLtdRT.zip",
+          "archive_sha256": "9435144959a13c67a4b9428ceb474057de86ecb331a3b3c1ad98cc74031dbb69",
+          "archive_size_bytes": 43261,
+          "used_cached_archive": true,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "5cb9db3b200b430b873f19b7d46ee8d18d14cfdce6e8557282206b814abfbc97",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "621d57d56accd783635edd6dfb82e331348d9b395207e8d43bddd5a0129adec2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "01e2ebdf80d2f156ee63f97251f5090faf9966b8185e4f5a6276d346b8e2f66e",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0003.txt",
+          "archive_member": "tools/in/0003.txt",
+          "sha256": "add838d897b2817cf8e582f12410eefbca7147696c544f8e5871aaf456ef4682",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0004.txt",
+          "archive_member": "tools/in/0004.txt",
+          "sha256": "ec7c2018ca251fb6a8d3fc1647aa88d4b81775c3c4f19750a37522cbba8c18e5",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0005.txt",
+          "archive_member": "tools/in/0005.txt",
+          "sha256": "6dc38dd086ae9a0b55f14d9c294886e9750313778531f10aa96f8dcdefe7fa98",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0006.txt",
+          "archive_member": "tools/in/0006.txt",
+          "sha256": "05f8286415e1c8dc26a8b91a4b277fe30fd95ae99fa9b53075889252c98f1850",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0007.txt",
+          "archive_member": "tools/in/0007.txt",
+          "sha256": "b464fd7c513b300f780f8bb8b5263ab7012340c2bbc80bd5b507581ee77d7ee6",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0008.txt",
+          "archive_member": "tools/in/0008.txt",
+          "sha256": "9abd33d988d20a94c40ae6d00230bce0cba9d8a76dc827b310c32f21e393d7e9",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0009.txt",
+          "archive_member": "tools/in/0009.txt",
+          "sha256": "d543198ba25eeb66ce7ccf2b0f2f4639ab623674e06e8e984921132f0eda4d17",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0010.txt",
+          "archive_member": "tools/in/0010.txt",
+          "sha256": "2038813d9d8c5dfa56d4feac90922da44737bd79a6336f8587cae2b774da13f2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0011.txt",
+          "archive_member": "tools/in/0011.txt",
+          "sha256": "a0015f41b1c4d4d65c8f1af20236bbffb59a15198eb8d93857ec8012b741da74",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0012.txt",
+          "archive_member": "tools/in/0012.txt",
+          "sha256": "f33397fc0e5d59ec785512a4dc06db1dbefd7bedbfa17019503e72574ae98e8c",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0013.txt",
+          "archive_member": "tools/in/0013.txt",
+          "sha256": "9ff993404bbba39c00f5cebec5c1b8ee42bb25adfb7dbe958c2b9ab6feeef7c2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0014.txt",
+          "archive_member": "tools/in/0014.txt",
+          "sha256": "beba8769b086c01f0d017466cc107c8b73ad58c79150187f2272523d73884d6a",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0015.txt",
+          "archive_member": "tools/in/0015.txt",
+          "sha256": "52148660c77f976b519c8a29a7ecdd16a42883cc2e942d70a3837adb25e0d782",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0016.txt",
+          "archive_member": "tools/in/0016.txt",
+          "sha256": "32ae0c9f9a88aaf0c16dbcb2eb12955f9dbf4e5c69ec86e5fe8e84220d96c85a",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0017.txt",
+          "archive_member": "tools/in/0017.txt",
+          "sha256": "2415b117832ecddf169a094451ca7f94c0efdf5633a75466c57b29b8cf49d204",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0018.txt",
+          "archive_member": "tools/in/0018.txt",
+          "sha256": "48cab2e613729ab5f28517edd933eb76245e730b0efb4e3887c7bd0e8d1d1cac",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0019.txt",
+          "archive_member": "tools/in/0019.txt",
+          "sha256": "4d9f346ef9f585317b788f509a12b635a6a7a7bdb03610a07342d5c6548aab29",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0020.txt",
+          "archive_member": "tools/in/0020.txt",
+          "sha256": "a8b7c4ad177c0b075c541b363a4a34d938e8f0cab480bcf0c902f22857e8634b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0021.txt",
+          "archive_member": "tools/in/0021.txt",
+          "sha256": "00f11def67b0a6ab7d3ff11c901822143540a4a35195951a5a2b489a83d8e379",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0022.txt",
+          "archive_member": "tools/in/0022.txt",
+          "sha256": "12cd5e6ae5b7d7910e582a794540f6c5005521a34c1d84c2061f3cde6cf6b6d6",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0023.txt",
+          "archive_member": "tools/in/0023.txt",
+          "sha256": "8ec66c972e6994472110581e1c641092d4a3290f43fef9ceefa31c389b3cfa36",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0024.txt",
+          "archive_member": "tools/in/0024.txt",
+          "sha256": "81b0a57f884dd799737d9d21487c971ca62477882f70a19ced2767e6ac87d69b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0025.txt",
+          "archive_member": "tools/in/0025.txt",
+          "sha256": "27279f845edc6f8a36e937716794695a4437686ac329e268012ae898e18a8504",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0026.txt",
+          "archive_member": "tools/in/0026.txt",
+          "sha256": "6afcae9fb5a2a5c3b1484a79685aeded692101d1d7d28780ced8fd7219fe04f9",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0027.txt",
+          "archive_member": "tools/in/0027.txt",
+          "sha256": "7b2fc93215ad18bb8663f6d03dd3f53315021cd46edf5215c381abfa85d1429d",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0028.txt",
+          "archive_member": "tools/in/0028.txt",
+          "sha256": "c206cf1e0c3ba97b60b7831c00d6133b4e45f0b8673bcd4642952dffc3fd49e9",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0029.txt",
+          "archive_member": "tools/in/0029.txt",
+          "sha256": "63f5f7c3ec97d799482026dbdfd425568b7a05ff6ba70235b4cf7f33ee4a359d",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0030.txt",
+          "archive_member": "tools/in/0030.txt",
+          "sha256": "2d99749d05b0c834f0ba770351722acca2ed1f82b7dfde0818f4546bb4e63b8f",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0031.txt",
+          "archive_member": "tools/in/0031.txt",
+          "sha256": "2d4c3043184c3c2340d4a7b0a01b6e6a6629c92c69a1dc2ccb64a6cad1a26527",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0032.txt",
+          "archive_member": "tools/in/0032.txt",
+          "sha256": "737ed5aae6c228268bd3bd8444e2bed0163f698eb562cf79e0a4604899093898",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0033.txt",
+          "archive_member": "tools/in/0033.txt",
+          "sha256": "c06ecd3752673317b2e4bbfd9fd54ec52d85f26bc45ccc1c8d5091cc84912584",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0034.txt",
+          "archive_member": "tools/in/0034.txt",
+          "sha256": "124ab2a5f9153832401afe219f61835767b9db9612594a993e68223f27585497",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0035.txt",
+          "archive_member": "tools/in/0035.txt",
+          "sha256": "ec1fa1a28d32e9801966554a2b5775e4c373d909e3b366d0c00a295c846e3038",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0036.txt",
+          "archive_member": "tools/in/0036.txt",
+          "sha256": "c6e02d9110e54e8f198b32e66d25aaad42c1895324415b67ba20c045c8050fda",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0037.txt",
+          "archive_member": "tools/in/0037.txt",
+          "sha256": "93757281ac396c20a21291ddc9497e4f397df3b56ad3013fdd5b9f81fcf1a0d4",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0038.txt",
+          "archive_member": "tools/in/0038.txt",
+          "sha256": "41de40730f9de667aac5fb4498acabab920f26cedfa3ba6bc75279a7f4f8e132",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0039.txt",
+          "archive_member": "tools/in/0039.txt",
+          "sha256": "3681a2d22527b9200156905779124605f490700ed28765d8efe860769bf64e6c",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0040.txt",
+          "archive_member": "tools/in/0040.txt",
+          "sha256": "c56f5be8d7ca7e76d3b6615a7bb2eba301c12206c75315d98a9ee2cd8ac904f7",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0041.txt",
+          "archive_member": "tools/in/0041.txt",
+          "sha256": "4653b2abc82750f94e96334c629a84a3dba1773e4e654bbbb71abd8c77febfbd",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0042.txt",
+          "archive_member": "tools/in/0042.txt",
+          "sha256": "d77879396eeca4cd952e9e022767c880f83442979e4118f1db7e3d39e5e3aea3",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0043.txt",
+          "archive_member": "tools/in/0043.txt",
+          "sha256": "c2720abd811bc99ac148fb87e8737145ff35a14dce0d6ec89b72ce90387afdbe",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0044.txt",
+          "archive_member": "tools/in/0044.txt",
+          "sha256": "0d33cad387a21fcb3c7299060a8c0a8dde85a14a07affa3506a293e6dea93a77",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0045.txt",
+          "archive_member": "tools/in/0045.txt",
+          "sha256": "d855eb23bdd9c7b7ba6b48dc49c6d106792369c6e41bc38eecaf170bce73ea9b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0046.txt",
+          "archive_member": "tools/in/0046.txt",
+          "sha256": "346588909ef0c161709a4191f48bb354b66f96641f2d295e6e7c8b4c3b0e0ff5",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0047.txt",
+          "archive_member": "tools/in/0047.txt",
+          "sha256": "cb84ac00a5efd29f0368bbbad221d331f27785ec2cdf2003632a759d58d34abc",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0048.txt",
+          "archive_member": "tools/in/0048.txt",
+          "sha256": "1b7f257d1106285492307f1ce5ceae379007678943aeebdfea97ef686c3c7576",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0049.txt",
+          "archive_member": "tools/in/0049.txt",
+          "sha256": "77a14cb23d21cedc8ec26274dcc77c22f47d086bd261fb715dc329d428779569",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0050.txt",
+          "archive_member": "tools/in/0050.txt",
+          "sha256": "8b13e5a547649fc9419999c2dcc5b4104b27f1a7d3b4739badd0ea009e6b5c3a",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0051.txt",
+          "archive_member": "tools/in/0051.txt",
+          "sha256": "23ff08e4643a76ea5aed49a57bc87d3a52b48bcf9652e4f820098c9c6c0b3367",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0052.txt",
+          "archive_member": "tools/in/0052.txt",
+          "sha256": "b53afbb0f3c04802c0106280b8bac411326056ff42f0bd875f9348b0fab2e4cd",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0053.txt",
+          "archive_member": "tools/in/0053.txt",
+          "sha256": "c1d9439c8774a6b68b1574a0ed391b9291ac9319751a4a3c592be562e64aeaf5",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0054.txt",
+          "archive_member": "tools/in/0054.txt",
+          "sha256": "fca2e962f07dbc16661267d55d31b469205466e26ac462934deffe5a1eacbf28",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0055.txt",
+          "archive_member": "tools/in/0055.txt",
+          "sha256": "9fcf70f98dc425bf49bff82656ed6ec4d264cba2e84a8094cf6682271ed1e142",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0056.txt",
+          "archive_member": "tools/in/0056.txt",
+          "sha256": "a335fe97cc6a912128d34bfcc6d6221b1e4458e50855ea2760daaa755df380b0",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0057.txt",
+          "archive_member": "tools/in/0057.txt",
+          "sha256": "d3726c6c491997a3200e3ae269c27df706d60c03e1995a5ab00f3489782604b2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0058.txt",
+          "archive_member": "tools/in/0058.txt",
+          "sha256": "beda6377f9b3a902ac8dbc4133a4a9ba13bb75285acc5b7a9ca5e9188912672b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0059.txt",
+          "archive_member": "tools/in/0059.txt",
+          "sha256": "3b5456854ca93f1fc75b06a03e5917ab1ad57af8e0fee736d563203ade7f560b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0060.txt",
+          "archive_member": "tools/in/0060.txt",
+          "sha256": "f8253f105ccdb44119b5be2c0b36c0324bba14f47e80b0dba09044d77f99394d",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0061.txt",
+          "archive_member": "tools/in/0061.txt",
+          "sha256": "f486b546cdf32441f83486c46191e676bf00e6cffc042f588f6eb116db2d97bd",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0062.txt",
+          "archive_member": "tools/in/0062.txt",
+          "sha256": "07ea2ae9090341affebc8343bab64d0f45b6a12addaf1b4b3eeca6a57c7bed76",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0063.txt",
+          "archive_member": "tools/in/0063.txt",
+          "sha256": "d9879a79551011b901ef09951258a4472d511fae29cf38e6bc95029807a4a4fc",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0064.txt",
+          "archive_member": "tools/in/0064.txt",
+          "sha256": "71ebfb65c10bb090adc8fa34b10cacb10af49b08f3ced857f70b345298ab61da",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0065.txt",
+          "archive_member": "tools/in/0065.txt",
+          "sha256": "911b1a6fcfbe138d234f568cfeeb4e09a29e4e4d9d8416f97741f481c75002ff",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0066.txt",
+          "archive_member": "tools/in/0066.txt",
+          "sha256": "4f26374e61037f1fb015d7037f72f4aa1d96c84411197da58f0a3335f05617a1",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0067.txt",
+          "archive_member": "tools/in/0067.txt",
+          "sha256": "10a2e91d89ffb781731ee8dee5a3c4051f7432b633165131dc548e08fcaaa861",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0068.txt",
+          "archive_member": "tools/in/0068.txt",
+          "sha256": "cdd036b325a4b5176771d39a1468ba4f7c7aeff853d310f38e8859f8ab9a7a67",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0069.txt",
+          "archive_member": "tools/in/0069.txt",
+          "sha256": "85f1b477422efb021bb335aa6dc36549d09e1050678cd7e3368e8db9a7618a43",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0070.txt",
+          "archive_member": "tools/in/0070.txt",
+          "sha256": "a62dce5665c676fe4636a274844c84ec78d4f3d2429fc74868be3db0a3eb37b2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0071.txt",
+          "archive_member": "tools/in/0071.txt",
+          "sha256": "e0ef89ee4da77c55167b8f0f46add76355819bff29343c04198df68d24a8099e",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0072.txt",
+          "archive_member": "tools/in/0072.txt",
+          "sha256": "e77cf8053a054830e9d2f1a6dd832c82924c2cefbf3b03a2d9ee10d08f9e34b7",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0073.txt",
+          "archive_member": "tools/in/0073.txt",
+          "sha256": "5349d08efe809f682b20137b240eb0570baa7183dbf5fea84368b69bb7d7a0e6",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0074.txt",
+          "archive_member": "tools/in/0074.txt",
+          "sha256": "4b53ff3e2dbe2df339e7f58be7034806d85138f6dc90bd4784e9fc77110c727e",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0075.txt",
+          "archive_member": "tools/in/0075.txt",
+          "sha256": "e0dba34a75e93e99facf224e480ef759ad58710730f9ad050a69cb2d0e9de6be",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0076.txt",
+          "archive_member": "tools/in/0076.txt",
+          "sha256": "a2ebe833c22e71a04489a6d3c69b2983aa9846b2b02cab938c4ca3df12b184b8",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0077.txt",
+          "archive_member": "tools/in/0077.txt",
+          "sha256": "32a41ec84e80565f86c321046fc5877498fa60f024383b1f8a834dc396a2ea98",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0078.txt",
+          "archive_member": "tools/in/0078.txt",
+          "sha256": "0d1faa1b6521a7cb2d4dfdf743424265fe15e5ff5b422cf3cf92f8860957268b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0079.txt",
+          "archive_member": "tools/in/0079.txt",
+          "sha256": "39c8a0e319e446cb05c79ddf5f1b48dfedb3a199b28994d14931df1dc750e4c2",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0080.txt",
+          "archive_member": "tools/in/0080.txt",
+          "sha256": "753cad2293320bf260431eefbee1140f2c334c68cc0b9ed17192df07d231c1e8",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0081.txt",
+          "archive_member": "tools/in/0081.txt",
+          "sha256": "a5d065ede59baca85acb2f1b2fd9b2acad95913c36ff95ee6ad749fdbb56bd89",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0082.txt",
+          "archive_member": "tools/in/0082.txt",
+          "sha256": "14c4b6a07c36024a7780b1a5a3448a8700f993ab09f6d40b2a3ce3a2ae6f2a68",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0083.txt",
+          "archive_member": "tools/in/0083.txt",
+          "sha256": "ce558c6714a6e8137882b937bdcc5b7561574894d2d4830a1be2bebf28316e05",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0084.txt",
+          "archive_member": "tools/in/0084.txt",
+          "sha256": "0e4ba5adaa36c626e57fb7751a2f31b79c4e76ab3101e16fd3e0119ca0a42656",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0085.txt",
+          "archive_member": "tools/in/0085.txt",
+          "sha256": "d96f3841534ac21e2fff46fcd63f8c0c00b1ac93ed6969163d61e9f61910b72b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0086.txt",
+          "archive_member": "tools/in/0086.txt",
+          "sha256": "efcd78b453e02b23ccfff8c709718b45460ccfa9e3b32dec3f235dafe5b06705",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0087.txt",
+          "archive_member": "tools/in/0087.txt",
+          "sha256": "4297ca9f21e23cf5af57bc3c31664f74cfbbcc069efcb3614f65dd0f49b2e07b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0088.txt",
+          "archive_member": "tools/in/0088.txt",
+          "sha256": "b244da930c94003fc91c01c6cd575759f2171aa4313819d18a639e375e12f29e",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0089.txt",
+          "archive_member": "tools/in/0089.txt",
+          "sha256": "123b51436d9821def9ca244823cba11f8ef816d5f7cfb1c89f2334bb66da8aaa",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0090.txt",
+          "archive_member": "tools/in/0090.txt",
+          "sha256": "67485d6b8f8558383b73546b3c526f320a21a7546128bb6bd244f0597d77307a",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0091.txt",
+          "archive_member": "tools/in/0091.txt",
+          "sha256": "8851bcb5a6c51e9a3390bfe339f00c67cc6d5b4d549f55efad308552feac818a",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0092.txt",
+          "archive_member": "tools/in/0092.txt",
+          "sha256": "bf7e51a9dcb63eebac2de4827c4f87c1eb9ea42f0a47f20726763f4aadf50d9e",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0093.txt",
+          "archive_member": "tools/in/0093.txt",
+          "sha256": "d1c6003e20fbb042c4be21d3cdd10190a944ce6f5b044577cc6b92e40435dff5",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0094.txt",
+          "archive_member": "tools/in/0094.txt",
+          "sha256": "d15b7c6fa666c447601858de7f6e43890c26def2b04686149bddccd50d5ac783",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0095.txt",
+          "archive_member": "tools/in/0095.txt",
+          "sha256": "0b34761a0ad4a63816dd8f14256079306a3dc67443ef6f86b67516d678919b0b",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0096.txt",
+          "archive_member": "tools/in/0096.txt",
+          "sha256": "1a5820b9668a5c5d76f2128c15606456dad0b524dcbc1463737bffa03f99b728",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0097.txt",
+          "archive_member": "tools/in/0097.txt",
+          "sha256": "bc3c0bf6a877bce06b8976d404de73a93f12fea67b693300dc14e44dc1368cef",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0098.txt",
+          "archive_member": "tools/in/0098.txt",
+          "sha256": "4fe061f150ffc70c680b0af66f154a2f4ec68c4c412d92f03692a63e9b780ff5",
+          "size_bytes": 423,
+          "already_present": false
+        },
+        {
+          "filename": "0099.txt",
+          "archive_member": "tools/in/0099.txt",
+          "sha256": "5e143ed3d16620c5af44f5176c3d04a2dd5487a15860aab1758eb2f915dd56e4",
+          "size_bytes": 423,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc042/cnhLtdRT.zip",
+      "archive_sha256": "9435144959a13c67a4b9428ceb474057de86ecb331a3b3c1ad98cc74031dbb69",
+      "available_case_count": 100,
+      "extracted_case_count": 100,
+      "sample_directory": "data/ahc042"
+    },
+    {
+      "contest_id": "ahc051",
+      "task_url": "https://atcoder.jp/contests/ahc051/tasks/ahc051_a?lang=en",
+      "checked_at_utc": "2026-11-21T10:14:29.356196+00:00",
+      "requested_case_limit": 100,
+      "archives": [
+        {
+          "url": "https://img.atcoder.jp/ahc051/jdd9gfQC.zip",
+          "archive_sha256": "7b6401fb897b9f6909934ebf41a802600c73c74c2cb8999d417fa00701daa054",
+          "archive_size_bytes": 313801,
+          "used_cached_archive": true,
+          "available_case_count": 100,
+          "status": "inputs_available"
+        }
+      ],
+      "extracted": [
+        {
+          "filename": "0000.txt",
+          "archive_member": "tools/in/0000.txt",
+          "sha256": "bac0269e615cc7784c406c2d0466238348c50202988a60f08a350271d21c6c08",
+          "size_bytes": 5713,
+          "already_present": false
+        },
+        {
+          "filename": "0001.txt",
+          "archive_member": "tools/in/0001.txt",
+          "sha256": "8e5f0c0fe80edb813dc742cafa7abac3a0614bcc0f0adae67e0bc3e6a7213ad3",
+          "size_bytes": 5526,
+          "already_present": false
+        },
+        {
+          "filename": "0002.txt",
+          "archive_member": "tools/in/0002.txt",
+          "sha256": "73ab01e680e9733fbf7dadb8435af352100059617eef0f25df4903194f8b69f5",
+          "size_bytes": 4161,
+          "already_present": false
+        },
+        {
+          "filename": "0003.txt",
+          "archive_member": "tools/in/0003.txt",
+          "sha256": "97014dedd642501009c52b99b28343719c9b0bc7fddc2b64e0cbc0d8d3df38ad",
+          "size_bytes": 1786,
+          "already_present": false
+        },
+        {
+          "filename": "0004.txt",
+          "archive_member": "tools/in/0004.txt",
+          "sha256": "cd9008bd70703d273a59cb1be54cb4dad0236c61eb2f2f992d058d980b5f26f5",
+          "size_bytes": 8513,
+          "already_present": false
+        },
+        {
+          "filename": "0005.txt",
+          "archive_member": "tools/in/0005.txt",
+          "sha256": "32a29991f3387fab9998cfabb8b2dd2f1420fb1fda3173da0cfd01904de87b19",
+          "size_bytes": 9085,
+          "already_present": false
+        },
+        {
+          "filename": "0006.txt",
+          "archive_member": "tools/in/0006.txt",
+          "sha256": "5362f83cdc2b991818be4f3017faad53026733f6b65c81b33976b23d864d5124",
+          "size_bytes": 1960,
+          "already_present": false
+        },
+        {
+          "filename": "0007.txt",
+          "archive_member": "tools/in/0007.txt",
+          "sha256": "7d769a600dc5c198780f430ebfd6b72a419d9cc36ec28f973241c9b221735b57",
+          "size_bytes": 2864,
+          "already_present": false
+        },
+        {
+          "filename": "0008.txt",
+          "archive_member": "tools/in/0008.txt",
+          "sha256": "fc991a016ec3c77925c6774ca9c30f28468ad498ddb06b1d68863d55102e33d5",
+          "size_bytes": 2212,
+          "already_present": false
+        },
+        {
+          "filename": "0009.txt",
+          "archive_member": "tools/in/0009.txt",
+          "sha256": "608c30de2a4fecdfa74579eaa2072e959041783ff95e57ba2ae9da74928e9aa0",
+          "size_bytes": 2687,
+          "already_present": false
+        },
+        {
+          "filename": "0010.txt",
+          "archive_member": "tools/in/0010.txt",
+          "sha256": "8a42869e72c2e8e0acbf37fed4a4b5532a8175172531e6aa5d712bfb4bfb0c8f",
+          "size_bytes": 7646,
+          "already_present": false
+        },
+        {
+          "filename": "0011.txt",
+          "archive_member": "tools/in/0011.txt",
+          "sha256": "0edc75b8dcdb0f1b6dbc8faa76e31f48c389b238232fe20d0a1e59f103e8f191",
+          "size_bytes": 13138,
+          "already_present": false
+        },
+        {
+          "filename": "0012.txt",
+          "archive_member": "tools/in/0012.txt",
+          "sha256": "c2d09149e0c86f75bfb8c89de0682fa5723ca45f88e47c112416bd6481eeec7e",
+          "size_bytes": 9513,
+          "already_present": false
+        },
+        {
+          "filename": "0013.txt",
+          "archive_member": "tools/in/0013.txt",
+          "sha256": "934fcf6a534aeb23613953c2ae01bafb73de4437ba929c926ee64f05dd1f6689",
+          "size_bytes": 6782,
+          "already_present": false
+        },
+        {
+          "filename": "0014.txt",
+          "archive_member": "tools/in/0014.txt",
+          "sha256": "7e2bbbe53040a8b51fb43e9c6a21c2811e53b645dc0056aa92fbc3ec972d699b",
+          "size_bytes": 8122,
+          "already_present": false
+        },
+        {
+          "filename": "0015.txt",
+          "archive_member": "tools/in/0015.txt",
+          "sha256": "8ee147a2ac578a5b2695e4c8f6eb37ccf9e9b81305cad836a56ff502b3070fac",
+          "size_bytes": 9704,
+          "already_present": false
+        },
+        {
+          "filename": "0016.txt",
+          "archive_member": "tools/in/0016.txt",
+          "sha256": "142abaa88c7be0f789fd7c41d867be01998f96403f92411fd22a20367a36fc84",
+          "size_bytes": 4434,
+          "already_present": false
+        },
+        {
+          "filename": "0017.txt",
+          "archive_member": "tools/in/0017.txt",
+          "sha256": "44ff8a112801a413d5d16714f2096299d41af89b3df539ba513b653c94d36d8a",
+          "size_bytes": 6097,
+          "already_present": false
+        },
+        {
+          "filename": "0018.txt",
+          "archive_member": "tools/in/0018.txt",
+          "sha256": "bdb6c08d22e530b6717a7ecf777bf6e3c02742dfb5eb1c59ae451bbaf94eea00",
+          "size_bytes": 2673,
+          "already_present": false
+        },
+        {
+          "filename": "0019.txt",
+          "archive_member": "tools/in/0019.txt",
+          "sha256": "ac3cca9b37cca80bf693617d8c4d0ad82469b77be4d4136e4c9b9d89f11d11d6",
+          "size_bytes": 18805,
+          "already_present": false
+        },
+        {
+          "filename": "0020.txt",
+          "archive_member": "tools/in/0020.txt",
+          "sha256": "087433b7d985f87bc55418affffa27b18ed0332b8c0fef79232f029f3c5ac55c",
+          "size_bytes": 4144,
+          "already_present": false
+        },
+        {
+          "filename": "0021.txt",
+          "archive_member": "tools/in/0021.txt",
+          "sha256": "c72ca57d0ee5cd8159192148e48ec77c4441a906959edcd2c42aee55eabe1cab",
+          "size_bytes": 2658,
+          "already_present": false
+        },
+        {
+          "filename": "0022.txt",
+          "archive_member": "tools/in/0022.txt",
+          "sha256": "efa7e9a74b8aa545605c7c3b5913346238dbeed2c53297eb34583ee2afd99bee",
+          "size_bytes": 6300,
+          "already_present": false
+        },
+        {
+          "filename": "0023.txt",
+          "archive_member": "tools/in/0023.txt",
+          "sha256": "ce236d4f15b75b841c62fd7deab1e5da1548a0b40ee357223ab6ea66bb8a878d",
+          "size_bytes": 2802,
+          "already_present": false
+        },
+        {
+          "filename": "0024.txt",
+          "archive_member": "tools/in/0024.txt",
+          "sha256": "41f3ac00e8ea4fffd8ef3b18be44978e6750cd3a45c716f144c04a689ef682eb",
+          "size_bytes": 2976,
+          "already_present": false
+        },
+        {
+          "filename": "0025.txt",
+          "archive_member": "tools/in/0025.txt",
+          "sha256": "2dfd8473b34ed6e8e0c84021a208559ace38965fea6706be74ea607ad7bce1aa",
+          "size_bytes": 3849,
+          "already_present": false
+        },
+        {
+          "filename": "0026.txt",
+          "archive_member": "tools/in/0026.txt",
+          "sha256": "539084840521d5ac6fd1c4f63552791abb77f028c51ae4c28e6f525eba774fe5",
+          "size_bytes": 7364,
+          "already_present": false
+        },
+        {
+          "filename": "0027.txt",
+          "archive_member": "tools/in/0027.txt",
+          "sha256": "138bc0bc8646bdef59b214cdd759b56fbc7e94a0aaf5a9a0f38609c42779ee69",
+          "size_bytes": 3434,
+          "already_present": false
+        },
+        {
+          "filename": "0028.txt",
+          "archive_member": "tools/in/0028.txt",
+          "sha256": "d27891f1b98b5e1fa60778456aabad6296be1e6b366c297906bdc973ada5c365",
+          "size_bytes": 8818,
+          "already_present": false
+        },
+        {
+          "filename": "0029.txt",
+          "archive_member": "tools/in/0029.txt",
+          "sha256": "84f96e701e96c7ce3ef5a7ec3b07c084321841bf3dbdd89ef8242cc623136f59",
+          "size_bytes": 9341,
+          "already_present": false
+        },
+        {
+          "filename": "0030.txt",
+          "archive_member": "tools/in/0030.txt",
+          "sha256": "feb4152a6718eb0fe6cd1dc2f9c34c4f4a93c738785ce448c5add49eb169184e",
+          "size_bytes": 2747,
+          "already_present": false
+        },
+        {
+          "filename": "0031.txt",
+          "archive_member": "tools/in/0031.txt",
+          "sha256": "1ee1255d7efd6d642a7d3191d2be7b190a097eef87d8267b360dfdc9173cbaf0",
+          "size_bytes": 4070,
+          "already_present": false
+        },
+        {
+          "filename": "0032.txt",
+          "archive_member": "tools/in/0032.txt",
+          "sha256": "8dcc10660cd991a0aeb3834c7dd5ea70ee1a661dcded6b8e8529d285993ba533",
+          "size_bytes": 7016,
+          "already_present": false
+        },
+        {
+          "filename": "0033.txt",
+          "archive_member": "tools/in/0033.txt",
+          "sha256": "ec2a498bef7a897f2e4373c1770eefe8d4357811b7f9cc707f7751d149e8bc2e",
+          "size_bytes": 3741,
+          "already_present": false
+        },
+        {
+          "filename": "0034.txt",
+          "archive_member": "tools/in/0034.txt",
+          "sha256": "93e971760a642a0014abacd388826ed905c7112dfcb257ce408c4d7f6cd48bbe",
+          "size_bytes": 2612,
+          "already_present": false
+        },
+        {
+          "filename": "0035.txt",
+          "archive_member": "tools/in/0035.txt",
+          "sha256": "2037e1f4b42cbe49cf1db363ff22e2d8a37bd268db68dbc0df8c86a18cc3ccf1",
+          "size_bytes": 1298,
+          "already_present": false
+        },
+        {
+          "filename": "0036.txt",
+          "archive_member": "tools/in/0036.txt",
+          "sha256": "ceae1ec8bf4852ae2bbf53e5712974a3c56f0b2c7057c6bea2ffadea2ecabb9e",
+          "size_bytes": 3402,
+          "already_present": false
+        },
+        {
+          "filename": "0037.txt",
+          "archive_member": "tools/in/0037.txt",
+          "sha256": "66dd08ee482f29d1071d926033b138206dec144b7c5744dee8b4ea34b6fc3ac6",
+          "size_bytes": 1705,
+          "already_present": false
+        },
+        {
+          "filename": "0038.txt",
+          "archive_member": "tools/in/0038.txt",
+          "sha256": "a0da012d26d6b17b763d5b7f348a41ef0eb41b4eaa91a47b074c4f287c47c031",
+          "size_bytes": 2575,
+          "already_present": false
+        },
+        {
+          "filename": "0039.txt",
+          "archive_member": "tools/in/0039.txt",
+          "sha256": "5e4b1381a9ac0369157e8918968fe6d5978d5200193ae7ffbaf3c09a3b706334",
+          "size_bytes": 2065,
+          "already_present": false
+        },
+        {
+          "filename": "0040.txt",
+          "archive_member": "tools/in/0040.txt",
+          "sha256": "a820add17eae2b1310b04a1f37588d301f854df6d148610e64867aedeb0f79e9",
+          "size_bytes": 9318,
+          "already_present": false
+        },
+        {
+          "filename": "0041.txt",
+          "archive_member": "tools/in/0041.txt",
+          "sha256": "095cdc99bc2b95d06e08262e4d615070272a870c0129daebebfa37fdf56f8aa7",
+          "size_bytes": 7581,
+          "already_present": false
+        },
+        {
+          "filename": "0042.txt",
+          "archive_member": "tools/in/0042.txt",
+          "sha256": "6463300aa75b2bcaf3d48f5be70cc5d44c3481076e655c88502a94b0703a28b4",
+          "size_bytes": 12242,
+          "already_present": false
+        },
+        {
+          "filename": "0043.txt",
+          "archive_member": "tools/in/0043.txt",
+          "sha256": "18e3984aa8a3e799296286b05859f5dff9aa001b72e88a44069e01dd4c061e2a",
+          "size_bytes": 7846,
+          "already_present": false
+        },
+        {
+          "filename": "0044.txt",
+          "archive_member": "tools/in/0044.txt",
+          "sha256": "b5dfcc4ff1602acd1667f823b7164a5ee2f597a28008fb178b6deef44be8163f",
+          "size_bytes": 7246,
+          "already_present": false
+        },
+        {
+          "filename": "0045.txt",
+          "archive_member": "tools/in/0045.txt",
+          "sha256": "74591225b733436b4602b9e7105e896f76b53ca52dd78a78634532e5b15e8d0c",
+          "size_bytes": 3382,
+          "already_present": false
+        },
+        {
+          "filename": "0046.txt",
+          "archive_member": "tools/in/0046.txt",
+          "sha256": "ae55cc383a1bf2d5c6e3728c8088e812dcec124f5846f7586218317807bba130",
+          "size_bytes": 2712,
+          "already_present": false
+        },
+        {
+          "filename": "0047.txt",
+          "archive_member": "tools/in/0047.txt",
+          "sha256": "53b8e0622823a325c855229826ffaec7f2a18e7739b7d5e60b20e7c21d2e6f71",
+          "size_bytes": 5141,
+          "already_present": false
+        },
+        {
+          "filename": "0048.txt",
+          "archive_member": "tools/in/0048.txt",
+          "sha256": "b8b9f433251adfcc85a7bbb4af1597ce3af6ddf29410e72a7c2f84eebbe9cc4b",
+          "size_bytes": 3694,
+          "already_present": false
+        },
+        {
+          "filename": "0049.txt",
+          "archive_member": "tools/in/0049.txt",
+          "sha256": "5960ac6643ef24d2afb1e358e238a3c289a04d8641343f0158c09ac3c46f7955",
+          "size_bytes": 6156,
+          "already_present": false
+        },
+        {
+          "filename": "0050.txt",
+          "archive_member": "tools/in/0050.txt",
+          "sha256": "7ab8688d85106cb3d376b29a2fc3389bbd13aa846ecfbf5d604ef565a87dbb12",
+          "size_bytes": 2760,
+          "already_present": false
+        },
+        {
+          "filename": "0051.txt",
+          "archive_member": "tools/in/0051.txt",
+          "sha256": "930337fe07a06cbd5f99e9bf8ed7b661dbe8420c20bebea1ba62919c45280544",
+          "size_bytes": 4298,
+          "already_present": false
+        },
+        {
+          "filename": "0052.txt",
+          "archive_member": "tools/in/0052.txt",
+          "sha256": "6d1e7d92d90513d3930378de53d0891ce53cb7caa1b96781bcedcae8d464bd8d",
+          "size_bytes": 9983,
+          "already_present": false
+        },
+        {
+          "filename": "0053.txt",
+          "archive_member": "tools/in/0053.txt",
+          "sha256": "5d5a32f4ce1798e810df568259269e510b6e49ab7953e4f885a075b3faeb871a",
+          "size_bytes": 13951,
+          "already_present": false
+        },
+        {
+          "filename": "0054.txt",
+          "archive_member": "tools/in/0054.txt",
+          "sha256": "1f6f13318a6bccd21f553d0b44d9d319c6879e656ed7ad98046c3b71bc0f5ba7",
+          "size_bytes": 12307,
+          "already_present": false
+        },
+        {
+          "filename": "0055.txt",
+          "archive_member": "tools/in/0055.txt",
+          "sha256": "a9dcea21ab11444b7d43d636a17a3c2a1654e1aa373b4394da3cec3e047a79b1",
+          "size_bytes": 7710,
+          "already_present": false
+        },
+        {
+          "filename": "0056.txt",
+          "archive_member": "tools/in/0056.txt",
+          "sha256": "75b620a3a7870645aea141b48698ce8a25552b7c004c3c49ca44e74394215b72",
+          "size_bytes": 4373,
+          "already_present": false
+        },
+        {
+          "filename": "0057.txt",
+          "archive_member": "tools/in/0057.txt",
+          "sha256": "afa9d6827f02ff74bda4e6cdf7ce7d807599aa11e45da8419e46ee3e5c7ca3e6",
+          "size_bytes": 2606,
+          "already_present": false
+        },
+        {
+          "filename": "0058.txt",
+          "archive_member": "tools/in/0058.txt",
+          "sha256": "7f3743b5a3a08b9ca72cb53db4fb29524858ecbb0b797243e9f2d126b96db78a",
+          "size_bytes": 8493,
+          "already_present": false
+        },
+        {
+          "filename": "0059.txt",
+          "archive_member": "tools/in/0059.txt",
+          "sha256": "15a138d065b46d78d92dca5268f1ed8d3769c89842b6870c09f9d55e89f17a43",
+          "size_bytes": 2095,
+          "already_present": false
+        },
+        {
+          "filename": "0060.txt",
+          "archive_member": "tools/in/0060.txt",
+          "sha256": "3726adb33eb421f66ee994ffa7586e0e3618744d2c591fa931842c1b5f251e55",
+          "size_bytes": 8893,
+          "already_present": false
+        },
+        {
+          "filename": "0061.txt",
+          "archive_member": "tools/in/0061.txt",
+          "sha256": "11791907d42761a955704769637cf43a8ebc208e0e6b384cf5ee7d7e3af85e14",
+          "size_bytes": 1739,
+          "already_present": false
+        },
+        {
+          "filename": "0062.txt",
+          "archive_member": "tools/in/0062.txt",
+          "sha256": "3606097e22f787f085de65dea96c40a6f4f3b497e583cd31db164c7d16ec2f46",
+          "size_bytes": 14011,
+          "already_present": false
+        },
+        {
+          "filename": "0063.txt",
+          "archive_member": "tools/in/0063.txt",
+          "sha256": "47f0b3d67d03e5f83f607bc5ceb335bf693a18f3846454e75d209c7f483d1091",
+          "size_bytes": 10019,
+          "already_present": false
+        },
+        {
+          "filename": "0064.txt",
+          "archive_member": "tools/in/0064.txt",
+          "sha256": "12702b249915c0f095ef45f933beb5e3489454c6900d52f92fd6e562b3e1ca5b",
+          "size_bytes": 2371,
+          "already_present": false
+        },
+        {
+          "filename": "0065.txt",
+          "archive_member": "tools/in/0065.txt",
+          "sha256": "3317ee7984898d52ad62664408b34475f5802a08f98474b755e33dc8bd8a9a5c",
+          "size_bytes": 4780,
+          "already_present": false
+        },
+        {
+          "filename": "0066.txt",
+          "archive_member": "tools/in/0066.txt",
+          "sha256": "139bb27e2c3abfcb69f566712db6af6e6f876b56802a873073b0f04f7d13fef6",
+          "size_bytes": 9058,
+          "already_present": false
+        },
+        {
+          "filename": "0067.txt",
+          "archive_member": "tools/in/0067.txt",
+          "sha256": "965ac9ff61e6017151f6d6a8877c3aaaf2eb90eb4dc5851a925fe3becf207d50",
+          "size_bytes": 7240,
+          "already_present": false
+        },
+        {
+          "filename": "0068.txt",
+          "archive_member": "tools/in/0068.txt",
+          "sha256": "9799e24c5d6d47805d0875eba2282f9adaeba26abbca29354ee59aa920b9de3e",
+          "size_bytes": 2910,
+          "already_present": false
+        },
+        {
+          "filename": "0069.txt",
+          "archive_member": "tools/in/0069.txt",
+          "sha256": "62e4758d5c11880c88ec4f820b87f3d02b63577afb6aca228df4816f9f0b46a7",
+          "size_bytes": 2283,
+          "already_present": false
+        },
+        {
+          "filename": "0070.txt",
+          "archive_member": "tools/in/0070.txt",
+          "sha256": "bb6c64b2871cb70227ea48f73e8c5153e883dd5a9f89bd3c2a23467f6467811c",
+          "size_bytes": 10155,
+          "already_present": false
+        },
+        {
+          "filename": "0071.txt",
+          "archive_member": "tools/in/0071.txt",
+          "sha256": "d44f0423faf6ec658f1c5aaed3164622a7bb0f432c6ba2569eb11bf201eff3da",
+          "size_bytes": 8537,
+          "already_present": false
+        },
+        {
+          "filename": "0072.txt",
+          "archive_member": "tools/in/0072.txt",
+          "sha256": "0c166b42f80008e2065f9b3441555b1c032ff67c1f8fec8dc2e74a13f6e10625",
+          "size_bytes": 4156,
+          "already_present": false
+        },
+        {
+          "filename": "0073.txt",
+          "archive_member": "tools/in/0073.txt",
+          "sha256": "0b87c7e197f9bbee361ce0ff7770a10acf4fbd169e43949f0317aa8cd43742c3",
+          "size_bytes": 10510,
+          "already_present": false
+        },
+        {
+          "filename": "0074.txt",
+          "archive_member": "tools/in/0074.txt",
+          "sha256": "2a58715cbb4c06af84dd68366b78286fca86081f1614a358cefb2d967df0572f",
+          "size_bytes": 1736,
+          "already_present": false
+        },
+        {
+          "filename": "0075.txt",
+          "archive_member": "tools/in/0075.txt",
+          "sha256": "7fe2de9f9889152ecf658681f6c9d2cfe68b495dabcfba8d0caa7cd239d3607b",
+          "size_bytes": 10713,
+          "already_present": false
+        },
+        {
+          "filename": "0076.txt",
+          "archive_member": "tools/in/0076.txt",
+          "sha256": "f5ec48480745b1b43026b7adcb03b97cf9479a8a2e1efd720fc033c28873d82c",
+          "size_bytes": 5733,
+          "already_present": false
+        },
+        {
+          "filename": "0077.txt",
+          "archive_member": "tools/in/0077.txt",
+          "sha256": "00f4f31b7bc36e63df1355b98acf605a7d308c41ccafce596ca65c9247f72f5f",
+          "size_bytes": 2570,
+          "already_present": false
+        },
+        {
+          "filename": "0078.txt",
+          "archive_member": "tools/in/0078.txt",
+          "sha256": "3e0215d51c09554d902fb9d95d387f0c8a210d9d4489cc60a90fa72e443d6c66",
+          "size_bytes": 3458,
+          "already_present": false
+        },
+        {
+          "filename": "0079.txt",
+          "archive_member": "tools/in/0079.txt",
+          "sha256": "f3233fa5135f8a8ed017e782dba5baeba299c5e9509eb77e957146527bca1f63",
+          "size_bytes": 3090,
+          "already_present": false
+        },
+        {
+          "filename": "0080.txt",
+          "archive_member": "tools/in/0080.txt",
+          "sha256": "48ec5ad6683554c43c8df264750676e8ef0ba733a3c40454324be47b79a0d9ec",
+          "size_bytes": 11498,
+          "already_present": false
+        },
+        {
+          "filename": "0081.txt",
+          "archive_member": "tools/in/0081.txt",
+          "sha256": "cca74b49e51b3b75be931bc51990f9178a261a916012c93a81880af2653315e7",
+          "size_bytes": 8825,
+          "already_present": false
+        },
+        {
+          "filename": "0082.txt",
+          "archive_member": "tools/in/0082.txt",
+          "sha256": "75772a18f8006f429452fd75e2fc4f939e49022619776027166b62021a42aaff",
+          "size_bytes": 8700,
+          "already_present": false
+        },
+        {
+          "filename": "0083.txt",
+          "archive_member": "tools/in/0083.txt",
+          "sha256": "649b85256f2663ac540381a92fbe291609ca2018235f57be12aa1fdf80029622",
+          "size_bytes": 3554,
+          "already_present": false
+        },
+        {
+          "filename": "0084.txt",
+          "archive_member": "tools/in/0084.txt",
+          "sha256": "87f7674d74012f3f03b48699696bd973991681f4ce3d610132b3fdf7548cd4d6",
+          "size_bytes": 9615,
+          "already_present": false
+        },
+        {
+          "filename": "0085.txt",
+          "archive_member": "tools/in/0085.txt",
+          "sha256": "812df9f6228caf62c856a07c0ed6320e5b3e38d520f5b8802a294145aa699c54",
+          "size_bytes": 8388,
+          "already_present": false
+        },
+        {
+          "filename": "0086.txt",
+          "archive_member": "tools/in/0086.txt",
+          "sha256": "267d373c7b6853320b2daeda9bbb50b5dc855d05a10abcbdafe4e1e385dac5a8",
+          "size_bytes": 2395,
+          "already_present": false
+        },
+        {
+          "filename": "0087.txt",
+          "archive_member": "tools/in/0087.txt",
+          "sha256": "fa5718b088b752d6df5109932383a84853dd79679450014457f06d6a39ec0d61",
+          "size_bytes": 3055,
+          "already_present": false
+        },
+        {
+          "filename": "0088.txt",
+          "archive_member": "tools/in/0088.txt",
+          "sha256": "f5728063ff69cd4f0728ea4600575d2dd2c5b233d60459f2bb5bb528f9fcda07",
+          "size_bytes": 1236,
+          "already_present": false
+        },
+        {
+          "filename": "0089.txt",
+          "archive_member": "tools/in/0089.txt",
+          "sha256": "ec0ac3ca9742115b60d331656ee32467a8207c6a67ae9ea0adf13502af123b31",
+          "size_bytes": 12237,
+          "already_present": false
+        },
+        {
+          "filename": "0090.txt",
+          "archive_member": "tools/in/0090.txt",
+          "sha256": "6d0c2f20f0228f14397024fbe7653fc6ce016bfa894468dad5e01ba85a00e53b",
+          "size_bytes": 7635,
+          "already_present": false
+        },
+        {
+          "filename": "0091.txt",
+          "archive_member": "tools/in/0091.txt",
+          "sha256": "cefd7df2d9f0b4526b0c8e2c1b3d0513dca425bf8384a75e587f96304063b5f8",
+          "size_bytes": 5035,
+          "already_present": false
+        },
+        {
+          "filename": "0092.txt",
+          "archive_member": "tools/in/0092.txt",
+          "sha256": "79cb7aa231bd5b492432e5c098c906a897cbf6b802212d7266805d13153f8af0",
+          "size_bytes": 3757,
+          "already_present": false
+        },
+        {
+          "filename": "0093.txt",
+          "archive_member": "tools/in/0093.txt",
+          "sha256": "bb14190602cd9d4050e8aa5f760cacafb571491b33e083ea867989a461fde9d5",
+          "size_bytes": 9002,
+          "already_present": false
+        },
+        {
+          "filename": "0094.txt",
+          "archive_member": "tools/in/0094.txt",
+          "sha256": "b8c923b5a0b4829743efacc5f9ee94ffd9d20a554ca5957d8d4dab56ba64f599",
+          "size_bytes": 3482,
+          "already_present": false
+        },
+        {
+          "filename": "0095.txt",
+          "archive_member": "tools/in/0095.txt",
+          "sha256": "6d22c24bc7125ab0d8edfe3d1d58eff294d607641521c8b19950563665bb32ae",
+          "size_bytes": 4428,
+          "already_present": false
+        },
+        {
+          "filename": "0096.txt",
+          "archive_member": "tools/in/0096.txt",
+          "sha256": "65c2fc4f9b8a8c78303ae2257473848e28af32f1cb77c8510fdf8a98d100896f",
+          "size_bytes": 2286,
+          "already_present": false
+        },
+        {
+          "filename": "0097.txt",
+          "archive_member": "tools/in/0097.txt",
+          "sha256": "98925d3b5411f35c4de34bf0a3dcf9c1739651d2cc2acabf5ea57ec94fd0a89f",
+          "size_bytes": 10002,
+          "already_present": false
+        },
+        {
+          "filename": "0098.txt",
+          "archive_member": "tools/in/0098.txt",
+          "sha256": "1ca29e016da0f2f6b489c103378b95502094f605b1aa5804e5321a20aa0c6e10",
+          "size_bytes": 3394,
+          "already_present": false
+        },
+        {
+          "filename": "0099.txt",
+          "archive_member": "tools/in/0099.txt",
+          "sha256": "73376ff6e4d87df03e58452934db03b12d43c276b44a883433c7cdea9feada02",
+          "size_bytes": 6056,
+          "already_present": false
+        }
+      ],
+      "status": "sampled_official_inputs",
+      "source_url": "https://img.atcoder.jp/ahc051/jdd9gfQC.zip",
+      "archive_sha256": "7b6401fb897b9f6909934ebf41a802600c73c74c2cb8999d417fa00701daa054",
+      "available_case_count": 100,
+      "extracted_case_count": 100,
+      "sample_directory": "data/ahc051"
+    }
+  ]
+}

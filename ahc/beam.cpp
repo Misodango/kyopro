@@ -104,13 +104,58 @@ vi restore(int id) {
   return acts;
 }
 
+// 問題ごと: 途中解を合法な完成解へ補完する。この例では未訪問得点が
+// 最大の隣接マスへ進む。固定長出力が必要なら、時間切れでも補完を行う。
+vi greedyComplete(vi acts) {
+  State s = initState();
+  if ((int)acts.size() > T)
+    return {};
+  for (int d : acts) {
+    if (d < 0 || d >= 4 || nextPos(s, d) < 0)
+      return {};
+    applyAction(s, d);
+  }
+  while ((int)acts.size() < T) {
+    int best = -1;
+    ll gain = -1;
+    rep(d, 4) {
+      int np = nextPos(s, d);
+      if (np >= 0) {
+        ll value = s.vis[np] ? 0 : cell[np];
+        if (best < 0 || value > gain)
+          best = d, gain = value;
+      }
+    }
+    if (best < 0)
+      return {}; // 補完不能。探索側は保存済みの完成解へ戻す
+    acts.pb(best);
+    applyAction(s, best);
+  }
+  return acts;
+}
+
+ll replay(const vi &acts);
+
 vi beamSearch(int width) {
+  vi fallback = greedyComplete({});
+  // 例題では必ず完成できる。移植先では別の確実な初期解を用意する。
+  assert((int)fallback.size() == T);
+  const double limitMs = TL - 20; // 補完・復元・出力用の余裕
+  if (width <= 0 || timer.ms() >= limitMs)
+    return fallback;
   hist = {{-1, -1}};
   vector<pair<State, int>> cur = {{initState(), 0}}; // (状態, hist の id)
   rep(turn, T) {
+    if (timer.ms() >= limitMs)
+      break;
     // 候補を列挙する (問題ごと)。状態はまだ作らない
     vector<Cand> cand;
+    bool timedOut = false;
     rep(i, cur.size()) {
+      if ((i & 63) == 0 && timer.ms() >= limitMs) {
+        timedOut = true;
+        break;
+      }
       const State &s = cur[i].fi;
       rep(d, 4) {
         int np = nextPos(s, d);
@@ -131,12 +176,14 @@ vi beamSearch(int width) {
         cand.pb({score + W1 * f1, hash, (int)i, (int)d});
       }
     }
-    if (cand.empty())
+    if (timedOut || cand.empty())
       break;
 
     // 評価値の降順に、同じ hash を除きながら width 個まで残す
     sort(all(cand),
          [](const Cand &a, const Cand &b) { return a.eval > b.eval; });
+    if (timer.ms() >= limitMs)
+      break;
     unordered_set<ull> seen;
     vector<pair<State, int>> nxt;
     for (const Cand &c : cand) {
@@ -149,13 +196,18 @@ vi beamSearch(int width) {
       hist.pb({cur[c.parent].se, c.act});
       nxt.pb({s, (int)hist.size() - 1});
     }
+    if (nxt.empty())
+      break;
     cur.swap(nxt);
-    if (timer.ms() > TL) // 時間切れならこの層の最良を返す
+    if (timer.ms() >= limitMs)
       break;
   }
   int best = 0;
   rep(i, cur.size()) if (cur[i].fi.score > cur[best].fi.score) best = i;
-  return restore(cur[best].se);
+  vi candidate = greedyComplete(restore(cur[best].se));
+  if ((int)candidate.size() == T && replay(candidate) > replay(fallback))
+    return candidate;
+  return fallback;
 }
 
 // 行動列を最初からなぞってスコアを出す (探索とは別に検証する)

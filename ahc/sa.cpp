@@ -74,14 +74,19 @@ State solve() {
   // 開始/終了温度。典型的な delta の大きさで決める。tune.py で調整できる
   const double T0 = param("T0", 100), T1 = param("T1", 1);
   const double start = timer.ms();
+  // 初期化だけで予算を使った場合も、完成した初期解を返す。
+  // TL - start <= 0 のまま進捗率を割ると、停止できなくなる。
+  if (start >= TL || n < 3)
+    return best;
   double T = T0;
   ll iter = 0, accepted = 0;
   for (;; iter++) {
     // 時計を読むのと温度の更新は 256 回に 1 回にする
     if ((iter & 255) == 0) {
-      double t = (timer.ms() - start) / (TL - start);
-      if (t >= 1)
+      const double now = timer.ms();
+      if (now >= TL)
         break;
+      double t = (now - start) / (TL - start);
       T = T0 * pow(T1 / T0, t); // 幾何冷却
     }
 
@@ -118,6 +123,6 @@ int main() {
   double score = calcScore(best);
   cerr << "init=" << initScore << " score=" << score << " (sa=" << best.score
        << ") time=" << timer.ms() << "ms" << endl;
-  assert(abs(score - best.score) < 1e-6 * abs(initScore));
+  assert(abs(score - best.score) <= 1e-6 * max(1.0, abs(initScore)));
   rep(i, n) cout << best.ord[i] << '\n';
 }

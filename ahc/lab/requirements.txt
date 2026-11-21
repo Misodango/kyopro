@@ -1,0 +1,10 @@
+# C++ solver and validators use only the standard libraries.
+# These optional dependencies are for MILP and analysis/figures.
+numpy>=2.0
+scipy>=1.11
+matplotlib>=3.8
+# Optional MIP-start experiment; independent of the C++ solver.
+highspy>=1.16
+# Optional PDF report generation.
+reportlab>=4.0
+pypdf>=5.0

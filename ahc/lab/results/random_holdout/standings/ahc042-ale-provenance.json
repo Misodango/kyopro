@@ -1,0 +1,88 @@
+{
+  "archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+  "archive_bytes": 170883,
+  "archive_sha256": "cff8191b01d93c1790597f50ed8359c15ad172b52d82253b74d857b319d6f6ae",
+  "dataset_card": "https://huggingface.co/datasets/SakanaAI/ALE-Bench",
+  "dataset_license": "CC-BY-ND-4.0",
+  "provider": "SakanaAI/ALE-Bench; dataset card states officially provided by AtCoder Inc.",
+  "members_extracted": [
+    "standings_scores.csv",
+    "standings_scores_lite.csv",
+    "performance.csv",
+    "data.json"
+  ],
+  "code_and_solutions_accessed": false,
+  "retrieved_utc": "2026-11-21T10:22:29.133775+00:00",
+  "score_table_rows": 871,
+  "performance_table_rows": 871,
+  "score_min": 0,
+  "score_max": 468807,
+  "score_order_nonincreasing": true,
+  "performance_rank_groups_matching_official_results": 871,
+  "performance_rank_group_conflicts": [],
+  "blog_anchor_matches": [
+    {
+      "user": "yoto1980yen",
+      "score": 433853,
+      "final_rank": 631,
+      "matched": true
+    },
+    {
+      "user": "takabsk55",
+      "score": 440768,
+      "final_rank": 543,
+      "matched": true
+    },
+    {
+      "user": "poka",
+      "score": 456411,
+      "final_rank": 389,
+      "matched": true
+    },
+    {
+      "user": "kaede2020",
+      "score": 460419,
+      "final_rank": 314,
+      "matched": true
+    }
+  ],
+  "member_hashes": {
+    "ahc042-ale-standings_scores.csv": "d5eae9f930a4cfa4b692a40d7d00cf679e6a217fb3ecb4959ae43bd0f4e69396",
+    "ahc042-ale-performance.csv": "15d7594eaf28310d9d924aade8e2e4fd893530fa97bfc64b1014caf8ba1615e5",
+    "ahc042-ale-standings_scores_lite.csv": "d5eae9f930a4cfa4b692a40d7d00cf679e6a217fb3ecb4959ae43bd0f4e69396",
+    "ahc042-ale-data.json": "6b736236f49af51dfb290e946fb165a84eb548f22b62cb276a9f5e14b97e3ea0"
+  },
+  "score_table_structure": "One row per distinct score / tied rank group, not one row per participant.",
+  "official_results_comparison_filter": "IsRated == true; 1,027 records. Unrated/no-submission records at Place 983 have Performance 0 and are excluded from the performance-table check.",
+  "official_rated_results_count": 1027,
+  "official_rated_results_rank_groups": 871,
+  "all_rank_groups_covered": true,
+  "all_rank_group_performances_match": true,
+  "all_tie_multiplicities_match_rank_gaps": true,
+  "positive_score_contestants": 982,
+  "zero_score_rated_contestants": 45,
+  "rank_lookup": "For S in [0, top score], choose the first row in descending score order with row.score <= S, and use its row.rank. If S > top score, rank is 1. Below 0 is outside the calibrated score range. Never count CSV rows as contestants.",
+  "private_test_identity": {
+    "verified": true,
+    "primary_source_url": "https://arxiv.org/html/2506.09050v2",
+    "primary_source_section": "Appendix A.2.2, action 4. Submission",
+    "primary_source_ref": "turn484932899view1",
+    "source_summary": "The paper states the full version uses the identical set of test cases from the original contest private leaderboard; lite uses the same set for short contests.",
+    "private_count": 150,
+    "private_lite_count": 150,
+    "private_equals_private_lite": true,
+    "public_count": 50,
+    "metadata_file": "results/random_holdout/standings/ahc042-ale-data.json",
+    "private_seed_strings_file": "results/random_holdout/standings/ahc042-ale-private-seeds-strings.json",
+    "uint64_precision_note": "Parse with Python arbitrary-precision integers, or pass decimal strings to JavaScript BigInt. Do not parse these seed integers into JavaScript Number.",
+    "no_overlap_with_original_tool_inputs_0000_0099": true,
+    "evaluation_caveat": "Input identity is distinct from complete execution-environment identity. The paper A.2.2 also says its sandbox cannot guarantee exact replication of every AtCoder judging detail. Our generic solver remains frozen before private-data access.",
+    "framework_source_url": "https://github.com/SakanaAI/ALE-Bench/blob/main/src/ale_bench/session.py",
+    "framework_source_observation": "Session initialization calls generate_inputs(private_seeds, {}, tool_dir); the same source also uses public_seeds for public inputs.",
+    "input_identity_claim": "The private seed list represents the original contest private tests according to the benchmark authors. The stored unchanged data.json was checked to have 150 unique private seeds, identical to private_lite and disjoint from public seeds 0..99."
+  },
+  "test_metadata_read_utc": "2026-11-21T10:25:22.917370+00:00",
+  "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+  "dataset_card_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench",
+  "attribution": "ALE-Bench dataset, officially provided by AtCoder Inc., published by SakanaAI on Hugging Face. Imajuku et al., ALE-Bench: A Benchmark for Long-Horizon Objective-Driven Algorithm Engineering (2025), https://arxiv.org/abs/2506.09050."
+}

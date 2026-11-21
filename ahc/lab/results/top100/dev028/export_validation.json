@@ -1,0 +1,14 @@
+{
+  "case": "local0001",
+  "iterations": 10000,
+  "output_identical": true,
+  "check": {
+    "valid": true,
+    "score": 7085,
+    "cost": 2915,
+    "covered": 200,
+    "total_words": 200,
+    "operations": 880
+  },
+  "submission_sha256": "1367bc393dbfeac896f1959ccfc653979bf1522ecd251e4578009c7dc32fc423"
+}

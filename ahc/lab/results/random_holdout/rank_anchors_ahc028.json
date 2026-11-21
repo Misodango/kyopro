@@ -1,0 +1,280 @@
+{
+  "problem": "ahc028",
+  "created_at_utc": "2026-11-21T10:27:54.913310+00:00",
+  "purpose": "Historical score-to-final-rank calibration; no solution algorithm research or tuning.",
+  "complete_ranking_curve": {
+    "path": "results/random_holdout/standings/ahc028-ale-bench-standings_scores.csv",
+    "sha256": "0943118c22cc77ecdbf1923a95f980845899ab3c7f95bb9a64db59798c08ee5c",
+    "source_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc028.zip",
+    "license": "CC BY-ND 4.0",
+    "distinct_score_rows": 819,
+    "maximum_score": 1105471,
+    "top_rank": 1,
+    "last_row": {
+      "rank": 894,
+      "score": 0
+    },
+    "score_type": "Sum of absolute per-case scores over original contest 150 cases",
+    "lookup_for_nonnegative_score": "Rows are ordered by decreasing score. Find the first row whose score is <= the evaluated aggregate; its rank is the hypothetical contest rank, including ties. A score above the maximum is rank 1. Avoid linear interpolation of rank.",
+    "scope_note": "Rank lookup is exact for an aggregate obtained on the original 150-case set; extrapolating a different local sample produces an estimate with sampling uncertainty. Runtime/hardware differences remain in either evaluation."
+  },
+  "data_provenance_file": "results/random_holdout/standings/ahc028-ale-bench-provenance.json",
+  "anchors": [
+    {
+      "user": "wanui",
+      "final_rank": 16,
+      "official_150_case_aggregate_score": 1095650,
+      "official_result_performance": 2681,
+      "participant_source_url": "https://zenn.dev/gmeriaog/articles/1cb38bdf6d5fe5",
+      "participant_source_ref": "turn856693525search1",
+      "participant_reported_rank": 16,
+      "participant_reported_official_score": 1095650,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Own report states the contest score. Its separate post-contest score 1,099,617 is excluded."
+    },
+    {
+      "user": "Gobi",
+      "final_rank": 93,
+      "official_150_case_aggregate_score": 1074370,
+      "official_result_performance": 2102,
+      "participant_source_url": "https://gobi-tk.hatenablog.com/entry/2024/01/13/231839",
+      "participant_source_ref": "turn389681853view0",
+      "participant_reported_rank": 93,
+      "participant_reported_official_score": null,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Own report establishes rank; exact aggregate comes from the original-score dataset."
+    },
+    {
+      "user": "uta_ccc",
+      "final_rank": 97,
+      "official_150_case_aggregate_score": 1073830,
+      "official_result_performance": 2086,
+      "participant_source_url": "https://utac.hateblo.jp/entry/2024/01/14/011603",
+      "participant_source_ref": "turn315443891view3",
+      "participant_reported_rank": 97,
+      "participant_reported_official_score": null,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Own report establishes rank. A single-case score of 7,289 in this article is not an aggregate."
+    },
+    {
+      "user": "poka",
+      "final_rank": 130,
+      "official_150_case_aggregate_score": 1069157,
+      "official_result_performance": 1970,
+      "participant_source_url": "https://atcoder.jp/contests/ahc028/editorial/9088",
+      "participant_source_ref": "turn315443891view2",
+      "participant_reported_rank": 130,
+      "participant_reported_official_score": 1069157,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Participant editorial explicitly states the final submitted score and rank."
+    },
+    {
+      "user": "scat_neko",
+      "final_rank": 171,
+      "official_150_case_aggregate_score": 1064768,
+      "official_result_performance": 1852,
+      "participant_source_url": "https://atcoder.jp/contests/ahc028/editorial/9082",
+      "participant_source_ref": "turn315443891view1",
+      "participant_reported_rank": 171,
+      "participant_reported_official_score": null,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Rank is identified on the official editorial index and corroborated by official results; aggregate comes from the original-score dataset."
+    },
+    {
+      "user": "tsutaj",
+      "final_rank": 188,
+      "official_150_case_aggregate_score": 1063922,
+      "official_result_performance": 1809,
+      "participant_source_url": "https://tsutaj.hatenablog.com/entry/2024/02/01/235402",
+      "participant_source_ref": "turn881415775view0",
+      "participant_reported_rank": 185,
+      "participant_reported_official_score": 1063922,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "The embedded contemporaneous tweet says currently 185th; final official rank is 188. Keep the score and correct the provisional rank."
+    },
+    {
+      "user": "kaede2020",
+      "final_rank": 324,
+      "official_150_case_aggregate_score": 1041739,
+      "official_result_performance": 1530,
+      "participant_source_url": "https://kaede2020.hatenablog.com/entry/2024/01/14/141500",
+      "participant_source_ref": "turn831622069view0",
+      "participant_reported_rank": 324,
+      "participant_reported_official_score": 1041739,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Own report explicitly states the score and final rank."
+    },
+    {
+      "user": "blue_jam",
+      "final_rank": 342,
+      "official_150_case_aggregate_score": 1039354,
+      "official_result_performance": 1498,
+      "participant_source_url": "https://blue-jam.hatenablog.com/entry/2024/01/16/215906",
+      "participant_source_ref": "turn856693525search0",
+      "participant_reported_rank": 340,
+      "participant_reported_official_score": null,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Blog rank 340 is provisional relative to official final rank 342. Blog score 693,984 is a local 100-case sum and must not be used as the official 150-case score. Exact aggregate here comes from original-score dataset."
+    },
+    {
+      "user": "marble72",
+      "final_rank": 405,
+      "official_150_case_aggregate_score": 1025217,
+      "official_result_performance": 1393,
+      "participant_source_url": "https://marble72.hatenadiary.jp/entry/2024/01/13/213956",
+      "participant_source_ref": "turn760812079view0",
+      "participant_reported_rank": 405,
+      "participant_reported_official_score": 1025217,
+      "score_source": "ALE-Bench ahc028/standings_scores.csv",
+      "score_and_rank_verified_against_curve": true,
+      "final_rank_verified_against_official_results_json": true,
+      "notes": "Own report identifies its best submitted score and final rank."
+    }
+  ],
+  "useful_rank_cutoffs": [
+    {
+      "rank": 16,
+      "official_150_case_aggregate_score": 1095650
+    },
+    {
+      "rank": 93,
+      "official_150_case_aggregate_score": 1074370
+    },
+    {
+      "rank": 97,
+      "official_150_case_aggregate_score": 1073830
+    },
+    {
+      "rank": 130,
+      "official_150_case_aggregate_score": 1069157
+    },
+    {
+      "rank": 149,
+      "official_150_case_aggregate_score": 1066919
+    },
+    {
+      "rank": 171,
+      "official_150_case_aggregate_score": 1064768
+    },
+    {
+      "rank": 185,
+      "official_150_case_aggregate_score": 1064078
+    },
+    {
+      "rank": 188,
+      "official_150_case_aggregate_score": 1063922
+    },
+    {
+      "rank": 232,
+      "official_150_case_aggregate_score": 1058048
+    },
+    {
+      "rank": 324,
+      "official_150_case_aggregate_score": 1041739
+    },
+    {
+      "rank": 340,
+      "official_150_case_aggregate_score": 1039828
+    },
+    {
+      "rank": 342,
+      "official_150_case_aggregate_score": 1039354
+    },
+    {
+      "rank": 405,
+      "official_150_case_aggregate_score": 1025217
+    },
+    {
+      "rank": 500,
+      "official_150_case_aggregate_score": 996603
+    },
+    {
+      "rank": 679,
+      "official_150_case_aggregate_score": 917315
+    }
+  ],
+  "excluded_or_distinguished_records": [
+    {
+      "user": "blue_jam",
+      "reported_score": 693984,
+      "case_count": 100,
+      "classification": "local sample aggregate; not official final aggregate",
+      "source_url": "https://blue-jam.hatenablog.com/entry/2024/01/16/215906",
+      "action": "Excluded as an official score anchor."
+    },
+    {
+      "user": "wanui",
+      "reported_score": 1099617,
+      "reported_equivalent_rank": 8,
+      "classification": "post-contest improved solution",
+      "source_url": "https://zenn.dev/gmeriaog/articles/1cb38bdf6d5fe5",
+      "action": "Excluded as the participant final contest score."
+    },
+    {
+      "user": "poka",
+      "reported_intermediate_scores": [
+        {
+          "score": 917644,
+          "rank_equivalent": 679
+        },
+        {
+          "score": 1058058,
+          "rank_equivalent": 232
+        },
+        {
+          "score": 1067000,
+          "rank_equivalent": 149
+        }
+      ],
+      "classification": "Intermediate submissions and hypothetical insertion ranks, not exact historical score rows at those final ranks",
+      "source_url": "https://atcoder.jp/contests/ahc028/editorial/9088",
+      "action": "Not represented as exact participant final-score anchors."
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench",
+      "ref": "turn672832041view0",
+      "supports": "Dataset officially provided by AtCoder; CC BY-ND 4.0 license."
+    },
+    {
+      "url": "https://arxiv.org/html/2506.09050v2",
+      "ref": "turn736757895view0",
+      "section": "Appendix A.2.2",
+      "supports": "Private full evaluation uses identical original contest cases; aggregate scores map to original leaderboard."
+    },
+    {
+      "url": "https://atcoder.jp/contests/ahc028/results/json",
+      "local_file": "results/random_holdout/standings/ahc028-results.json",
+      "supports": "Final participant ranks; no scores."
+    },
+    {
+      "url": "https://atcoder.jp/contests/ahc028/editorial?lang=ja",
+      "ref": "turn215131413view0",
+      "supports": "Participant identities and editorial rank labels."
+    }
+  ],
+  "corroboration_summary": {
+    "anchors": 9,
+    "participant_report_exact_official_score_matches": 5,
+    "all_anchors_match_curve": true,
+    "all_anchor_final_ranks_match_official_results": true,
+    "all_curve_ranks_present_in_official_results": true
+  }
+}

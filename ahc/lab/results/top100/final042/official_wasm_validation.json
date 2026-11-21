@@ -1,0 +1,1365 @@
+{
+  "created_utc": "2026-11-21T11:53:47.539Z",
+  "runs": 150,
+  "errors": 0,
+  "sources": {
+    "ahc042": {
+      "js_url": "https://img.atcoder.jp/ahc042/cnhLtdRT.js",
+      "wasm_url": "https://img.atcoder.jp/ahc042/cnhLtdRT_bg.wasm",
+      "js_sha256": "7a290f461c642a7f544a970001e7f1478cd74281e8543f12ea4ef7cd32e74c49",
+      "wasm_sha256": "f281f4d8fd031aba54be0a47b59bd2bc75d95f6bc034c9a4936109a58c668b71"
+    }
+  },
+  "checks": [
+    {
+      "problem": "ahc042",
+      "case": "0000",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0001",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0002",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0003",
+      "method": "beam",
+      "official_score": 3107,
+      "official_error": "",
+      "recorded_score": 3107,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0004",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0005",
+      "method": "beam",
+      "official_score": 3101,
+      "official_error": "",
+      "recorded_score": 3101,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0006",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0007",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0008",
+      "method": "beam",
+      "official_score": 3116,
+      "official_error": "",
+      "recorded_score": 3116,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0009",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0010",
+      "method": "beam",
+      "official_score": 3123,
+      "official_error": "",
+      "recorded_score": 3123,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0011",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0012",
+      "method": "beam",
+      "official_score": 3102,
+      "official_error": "",
+      "recorded_score": 3102,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0013",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0014",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0015",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0016",
+      "method": "beam",
+      "official_score": 3124,
+      "official_error": "",
+      "recorded_score": 3124,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0017",
+      "method": "beam",
+      "official_score": 3106,
+      "official_error": "",
+      "recorded_score": 3106,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0018",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0019",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0020",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0021",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0022",
+      "method": "beam",
+      "official_score": 3099,
+      "official_error": "",
+      "recorded_score": 3099,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0023",
+      "method": "beam",
+      "official_score": 3122,
+      "official_error": "",
+      "recorded_score": 3122,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0024",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0025",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0026",
+      "method": "beam",
+      "official_score": 3103,
+      "official_error": "",
+      "recorded_score": 3103,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0027",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0028",
+      "method": "beam",
+      "official_score": 3124,
+      "official_error": "",
+      "recorded_score": 3124,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0029",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0030",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0031",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0032",
+      "method": "beam",
+      "official_score": 3122,
+      "official_error": "",
+      "recorded_score": 3122,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0033",
+      "method": "beam",
+      "official_score": 3120,
+      "official_error": "",
+      "recorded_score": 3120,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0034",
+      "method": "beam",
+      "official_score": 3116,
+      "official_error": "",
+      "recorded_score": 3116,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0035",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0036",
+      "method": "beam",
+      "official_score": 3124,
+      "official_error": "",
+      "recorded_score": 3124,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0037",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0038",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0039",
+      "method": "beam",
+      "official_score": 3101,
+      "official_error": "",
+      "recorded_score": 3101,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0040",
+      "method": "beam",
+      "official_score": 3103,
+      "official_error": "",
+      "recorded_score": 3103,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0041",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0042",
+      "method": "beam",
+      "official_score": 3101,
+      "official_error": "",
+      "recorded_score": 3101,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0043",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0044",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0045",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0046",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0047",
+      "method": "beam",
+      "official_score": 3100,
+      "official_error": "",
+      "recorded_score": 3100,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0048",
+      "method": "beam",
+      "official_score": 3097,
+      "official_error": "",
+      "recorded_score": 3097,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0049",
+      "method": "beam",
+      "official_score": 3099,
+      "official_error": "",
+      "recorded_score": 3099,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0050",
+      "method": "beam",
+      "official_score": 3123,
+      "official_error": "",
+      "recorded_score": 3123,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0051",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0052",
+      "method": "beam",
+      "official_score": 3119,
+      "official_error": "",
+      "recorded_score": 3119,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0053",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0054",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0055",
+      "method": "beam",
+      "official_score": 3122,
+      "official_error": "",
+      "recorded_score": 3122,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0056",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0057",
+      "method": "beam",
+      "official_score": 3117,
+      "official_error": "",
+      "recorded_score": 3117,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0058",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0059",
+      "method": "beam",
+      "official_score": 3106,
+      "official_error": "",
+      "recorded_score": 3106,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0060",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0061",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0062",
+      "method": "beam",
+      "official_score": 3119,
+      "official_error": "",
+      "recorded_score": 3119,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0063",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0064",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0065",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0066",
+      "method": "beam",
+      "official_score": 3115,
+      "official_error": "",
+      "recorded_score": 3115,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0067",
+      "method": "beam",
+      "official_score": 3103,
+      "official_error": "",
+      "recorded_score": 3103,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0068",
+      "method": "beam",
+      "official_score": 3106,
+      "official_error": "",
+      "recorded_score": 3106,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0069",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0070",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0071",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0072",
+      "method": "beam",
+      "official_score": 3114,
+      "official_error": "",
+      "recorded_score": 3114,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0073",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0074",
+      "method": "beam",
+      "official_score": 3124,
+      "official_error": "",
+      "recorded_score": 3124,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0075",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0076",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0077",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0078",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0079",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0080",
+      "method": "beam",
+      "official_score": 3107,
+      "official_error": "",
+      "recorded_score": 3107,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0081",
+      "method": "beam",
+      "official_score": 3103,
+      "official_error": "",
+      "recorded_score": 3103,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0082",
+      "method": "beam",
+      "official_score": 3107,
+      "official_error": "",
+      "recorded_score": 3107,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0083",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0084",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0085",
+      "method": "beam",
+      "official_score": 3116,
+      "official_error": "",
+      "recorded_score": 3116,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0086",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0087",
+      "method": "beam",
+      "official_score": 3107,
+      "official_error": "",
+      "recorded_score": 3107,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0088",
+      "method": "beam",
+      "official_score": 3116,
+      "official_error": "",
+      "recorded_score": 3116,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0089",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0090",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0091",
+      "method": "beam",
+      "official_score": 3126,
+      "official_error": "",
+      "recorded_score": 3126,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0092",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0093",
+      "method": "beam",
+      "official_score": 3114,
+      "official_error": "",
+      "recorded_score": 3114,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0094",
+      "method": "beam",
+      "official_score": 3107,
+      "official_error": "",
+      "recorded_score": 3107,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0095",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0096",
+      "method": "beam",
+      "official_score": 3123,
+      "official_error": "",
+      "recorded_score": 3123,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0097",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0098",
+      "method": "beam",
+      "official_score": 3106,
+      "official_error": "",
+      "recorded_score": 3106,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0099",
+      "method": "beam",
+      "official_score": 3122,
+      "official_error": "",
+      "recorded_score": 3122,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0100",
+      "method": "beam",
+      "official_score": 3096,
+      "official_error": "",
+      "recorded_score": 3096,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0101",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0102",
+      "method": "beam",
+      "official_score": 3115,
+      "official_error": "",
+      "recorded_score": 3115,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0103",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0104",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0105",
+      "method": "beam",
+      "official_score": 3126,
+      "official_error": "",
+      "recorded_score": 3126,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0106",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0107",
+      "method": "beam",
+      "official_score": 3117,
+      "official_error": "",
+      "recorded_score": 3117,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0108",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0109",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0110",
+      "method": "beam",
+      "official_score": 3117,
+      "official_error": "",
+      "recorded_score": 3117,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0111",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0112",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0113",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0114",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0115",
+      "method": "beam",
+      "official_score": 3118,
+      "official_error": "",
+      "recorded_score": 3118,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0116",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0117",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0118",
+      "method": "beam",
+      "official_score": 3119,
+      "official_error": "",
+      "recorded_score": 3119,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0119",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0120",
+      "method": "beam",
+      "official_score": 3103,
+      "official_error": "",
+      "recorded_score": 3103,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0121",
+      "method": "beam",
+      "official_score": 3112,
+      "official_error": "",
+      "recorded_score": 3112,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0122",
+      "method": "beam",
+      "official_score": 3111,
+      "official_error": "",
+      "recorded_score": 3111,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0123",
+      "method": "beam",
+      "official_score": 3109,
+      "official_error": "",
+      "recorded_score": 3109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0124",
+      "method": "beam",
+      "official_score": 3106,
+      "official_error": "",
+      "recorded_score": 3106,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0125",
+      "method": "beam",
+      "official_score": 3115,
+      "official_error": "",
+      "recorded_score": 3115,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0126",
+      "method": "beam",
+      "official_score": 3108,
+      "official_error": "",
+      "recorded_score": 3108,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0127",
+      "method": "beam",
+      "official_score": 3103,
+      "official_error": "",
+      "recorded_score": 3103,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0128",
+      "method": "beam",
+      "official_score": 3099,
+      "official_error": "",
+      "recorded_score": 3099,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0129",
+      "method": "beam",
+      "official_score": 3114,
+      "official_error": "",
+      "recorded_score": 3114,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0130",
+      "method": "beam",
+      "official_score": 3114,
+      "official_error": "",
+      "recorded_score": 3114,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0131",
+      "method": "beam",
+      "official_score": 3106,
+      "official_error": "",
+      "recorded_score": 3106,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0132",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0133",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0134",
+      "method": "beam",
+      "official_score": 3116,
+      "official_error": "",
+      "recorded_score": 3116,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0135",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0136",
+      "method": "beam",
+      "official_score": 3102,
+      "official_error": "",
+      "recorded_score": 3102,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0137",
+      "method": "beam",
+      "official_score": 3120,
+      "official_error": "",
+      "recorded_score": 3120,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0138",
+      "method": "beam",
+      "official_score": 3107,
+      "official_error": "",
+      "recorded_score": 3107,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0139",
+      "method": "beam",
+      "official_score": 3114,
+      "official_error": "",
+      "recorded_score": 3114,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0140",
+      "method": "beam",
+      "official_score": 3115,
+      "official_error": "",
+      "recorded_score": 3115,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0141",
+      "method": "beam",
+      "official_score": 3115,
+      "official_error": "",
+      "recorded_score": 3115,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0142",
+      "method": "beam",
+      "official_score": 3104,
+      "official_error": "",
+      "recorded_score": 3104,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0143",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0144",
+      "method": "beam",
+      "official_score": 3113,
+      "official_error": "",
+      "recorded_score": 3113,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0145",
+      "method": "beam",
+      "official_score": 3105,
+      "official_error": "",
+      "recorded_score": 3105,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0146",
+      "method": "beam",
+      "official_score": 3101,
+      "official_error": "",
+      "recorded_score": 3101,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0147",
+      "method": "beam",
+      "official_score": 3102,
+      "official_error": "",
+      "recorded_score": 3102,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0148",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    },
+    {
+      "problem": "ahc042",
+      "case": "0149",
+      "method": "beam",
+      "official_score": 3110,
+      "official_error": "",
+      "recorded_score": 3110,
+      "agrees": true
+    }
+  ]
+}

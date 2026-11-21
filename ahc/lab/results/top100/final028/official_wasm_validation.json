@@ -1,0 +1,1365 @@
+{
+  "created_utc": "2026-11-21T11:47:54.753Z",
+  "runs": 150,
+  "errors": 0,
+  "sources": {
+    "ahc028": {
+      "js_url": "https://img.atcoder.jp/ahc028/fWRno7xB.js",
+      "wasm_url": "https://img.atcoder.jp/ahc028/fWRno7xB_bg.wasm",
+      "js_sha256": "b65f9d0bf7403b0fd7774676053d569f534c6cf4f5de65716701798db7f4d775",
+      "wasm_sha256": "8aebd64c51291b4bcd0fe2a4de9e5fce72e0065e9e31487a920d385ce61d7353"
+    }
+  },
+  "checks": [
+    {
+      "problem": "ahc028",
+      "case": "0000",
+      "method": "portfolio_dp",
+      "official_score": 7317,
+      "official_error": "",
+      "recorded_score": 7317,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0001",
+      "method": "portfolio_dp",
+      "official_score": 7186,
+      "official_error": "",
+      "recorded_score": 7186,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0002",
+      "method": "portfolio_dp",
+      "official_score": 7265,
+      "official_error": "",
+      "recorded_score": 7265,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0003",
+      "method": "portfolio_dp",
+      "official_score": 7176,
+      "official_error": "",
+      "recorded_score": 7176,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0004",
+      "method": "portfolio_dp",
+      "official_score": 7148,
+      "official_error": "",
+      "recorded_score": 7148,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0005",
+      "method": "portfolio_dp",
+      "official_score": 7058,
+      "official_error": "",
+      "recorded_score": 7058,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0006",
+      "method": "portfolio_dp",
+      "official_score": 7279,
+      "official_error": "",
+      "recorded_score": 7279,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0007",
+      "method": "portfolio_dp",
+      "official_score": 7201,
+      "official_error": "",
+      "recorded_score": 7201,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0008",
+      "method": "portfolio_dp",
+      "official_score": 7154,
+      "official_error": "",
+      "recorded_score": 7154,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0009",
+      "method": "portfolio_dp",
+      "official_score": 7306,
+      "official_error": "",
+      "recorded_score": 7306,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0010",
+      "method": "portfolio_dp",
+      "official_score": 7216,
+      "official_error": "",
+      "recorded_score": 7216,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0011",
+      "method": "portfolio_dp",
+      "official_score": 7152,
+      "official_error": "",
+      "recorded_score": 7152,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0012",
+      "method": "portfolio_dp",
+      "official_score": 7207,
+      "official_error": "",
+      "recorded_score": 7207,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0013",
+      "method": "portfolio_dp",
+      "official_score": 7290,
+      "official_error": "",
+      "recorded_score": 7290,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0014",
+      "method": "portfolio_dp",
+      "official_score": 7231,
+      "official_error": "",
+      "recorded_score": 7231,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0015",
+      "method": "portfolio_dp",
+      "official_score": 7191,
+      "official_error": "",
+      "recorded_score": 7191,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0016",
+      "method": "portfolio_dp",
+      "official_score": 7199,
+      "official_error": "",
+      "recorded_score": 7199,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0017",
+      "method": "portfolio_dp",
+      "official_score": 7099,
+      "official_error": "",
+      "recorded_score": 7099,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0018",
+      "method": "portfolio_dp",
+      "official_score": 7268,
+      "official_error": "",
+      "recorded_score": 7268,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0019",
+      "method": "portfolio_dp",
+      "official_score": 7202,
+      "official_error": "",
+      "recorded_score": 7202,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0020",
+      "method": "portfolio_dp",
+      "official_score": 7081,
+      "official_error": "",
+      "recorded_score": 7081,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0021",
+      "method": "portfolio_dp",
+      "official_score": 7129,
+      "official_error": "",
+      "recorded_score": 7129,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0022",
+      "method": "portfolio_dp",
+      "official_score": 7206,
+      "official_error": "",
+      "recorded_score": 7206,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0023",
+      "method": "portfolio_dp",
+      "official_score": 7119,
+      "official_error": "",
+      "recorded_score": 7119,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0024",
+      "method": "portfolio_dp",
+      "official_score": 7255,
+      "official_error": "",
+      "recorded_score": 7255,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0025",
+      "method": "portfolio_dp",
+      "official_score": 7216,
+      "official_error": "",
+      "recorded_score": 7216,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0026",
+      "method": "portfolio_dp",
+      "official_score": 7258,
+      "official_error": "",
+      "recorded_score": 7258,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0027",
+      "method": "portfolio_dp",
+      "official_score": 7159,
+      "official_error": "",
+      "recorded_score": 7159,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0028",
+      "method": "portfolio_dp",
+      "official_score": 7250,
+      "official_error": "",
+      "recorded_score": 7250,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0029",
+      "method": "portfolio_dp",
+      "official_score": 7261,
+      "official_error": "",
+      "recorded_score": 7261,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0030",
+      "method": "portfolio_dp",
+      "official_score": 7225,
+      "official_error": "",
+      "recorded_score": 7225,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0031",
+      "method": "portfolio_dp",
+      "official_score": 7225,
+      "official_error": "",
+      "recorded_score": 7225,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0032",
+      "method": "portfolio_dp",
+      "official_score": 7070,
+      "official_error": "",
+      "recorded_score": 7070,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0033",
+      "method": "portfolio_dp",
+      "official_score": 7295,
+      "official_error": "",
+      "recorded_score": 7295,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0034",
+      "method": "portfolio_dp",
+      "official_score": 7185,
+      "official_error": "",
+      "recorded_score": 7185,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0035",
+      "method": "portfolio_dp",
+      "official_score": 7222,
+      "official_error": "",
+      "recorded_score": 7222,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0036",
+      "method": "portfolio_dp",
+      "official_score": 7228,
+      "official_error": "",
+      "recorded_score": 7228,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0037",
+      "method": "portfolio_dp",
+      "official_score": 7214,
+      "official_error": "",
+      "recorded_score": 7214,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0038",
+      "method": "portfolio_dp",
+      "official_score": 7177,
+      "official_error": "",
+      "recorded_score": 7177,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0039",
+      "method": "portfolio_dp",
+      "official_score": 7161,
+      "official_error": "",
+      "recorded_score": 7161,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0040",
+      "method": "portfolio_dp",
+      "official_score": 7225,
+      "official_error": "",
+      "recorded_score": 7225,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0041",
+      "method": "portfolio_dp",
+      "official_score": 7230,
+      "official_error": "",
+      "recorded_score": 7230,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0042",
+      "method": "portfolio_dp",
+      "official_score": 7276,
+      "official_error": "",
+      "recorded_score": 7276,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0043",
+      "method": "portfolio_dp",
+      "official_score": 7275,
+      "official_error": "",
+      "recorded_score": 7275,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0044",
+      "method": "portfolio_dp",
+      "official_score": 7290,
+      "official_error": "",
+      "recorded_score": 7290,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0045",
+      "method": "portfolio_dp",
+      "official_score": 7114,
+      "official_error": "",
+      "recorded_score": 7114,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0046",
+      "method": "portfolio_dp",
+      "official_score": 7206,
+      "official_error": "",
+      "recorded_score": 7206,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0047",
+      "method": "portfolio_dp",
+      "official_score": 7214,
+      "official_error": "",
+      "recorded_score": 7214,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0048",
+      "method": "portfolio_dp",
+      "official_score": 7129,
+      "official_error": "",
+      "recorded_score": 7129,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0049",
+      "method": "portfolio_dp",
+      "official_score": 7194,
+      "official_error": "",
+      "recorded_score": 7194,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0050",
+      "method": "portfolio_dp",
+      "official_score": 7231,
+      "official_error": "",
+      "recorded_score": 7231,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0051",
+      "method": "portfolio_dp",
+      "official_score": 7224,
+      "official_error": "",
+      "recorded_score": 7224,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0052",
+      "method": "portfolio_dp",
+      "official_score": 7020,
+      "official_error": "",
+      "recorded_score": 7020,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0053",
+      "method": "portfolio_dp",
+      "official_score": 7212,
+      "official_error": "",
+      "recorded_score": 7212,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0054",
+      "method": "portfolio_dp",
+      "official_score": 7222,
+      "official_error": "",
+      "recorded_score": 7222,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0055",
+      "method": "portfolio_dp",
+      "official_score": 7092,
+      "official_error": "",
+      "recorded_score": 7092,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0056",
+      "method": "portfolio_dp",
+      "official_score": 7267,
+      "official_error": "",
+      "recorded_score": 7267,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0057",
+      "method": "portfolio_dp",
+      "official_score": 7304,
+      "official_error": "",
+      "recorded_score": 7304,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0058",
+      "method": "portfolio_dp",
+      "official_score": 7267,
+      "official_error": "",
+      "recorded_score": 7267,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0059",
+      "method": "portfolio_dp",
+      "official_score": 7288,
+      "official_error": "",
+      "recorded_score": 7288,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0060",
+      "method": "portfolio_dp",
+      "official_score": 7248,
+      "official_error": "",
+      "recorded_score": 7248,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0061",
+      "method": "portfolio_dp",
+      "official_score": 7281,
+      "official_error": "",
+      "recorded_score": 7281,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0062",
+      "method": "portfolio_dp",
+      "official_score": 7269,
+      "official_error": "",
+      "recorded_score": 7269,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0063",
+      "method": "portfolio_dp",
+      "official_score": 7168,
+      "official_error": "",
+      "recorded_score": 7168,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0064",
+      "method": "portfolio_dp",
+      "official_score": 7211,
+      "official_error": "",
+      "recorded_score": 7211,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0065",
+      "method": "portfolio_dp",
+      "official_score": 7234,
+      "official_error": "",
+      "recorded_score": 7234,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0066",
+      "method": "portfolio_dp",
+      "official_score": 7134,
+      "official_error": "",
+      "recorded_score": 7134,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0067",
+      "method": "portfolio_dp",
+      "official_score": 7315,
+      "official_error": "",
+      "recorded_score": 7315,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0068",
+      "method": "portfolio_dp",
+      "official_score": 7333,
+      "official_error": "",
+      "recorded_score": 7333,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0069",
+      "method": "portfolio_dp",
+      "official_score": 7139,
+      "official_error": "",
+      "recorded_score": 7139,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0070",
+      "method": "portfolio_dp",
+      "official_score": 7212,
+      "official_error": "",
+      "recorded_score": 7212,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0071",
+      "method": "portfolio_dp",
+      "official_score": 7186,
+      "official_error": "",
+      "recorded_score": 7186,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0072",
+      "method": "portfolio_dp",
+      "official_score": 7197,
+      "official_error": "",
+      "recorded_score": 7197,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0073",
+      "method": "portfolio_dp",
+      "official_score": 7220,
+      "official_error": "",
+      "recorded_score": 7220,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0074",
+      "method": "portfolio_dp",
+      "official_score": 7277,
+      "official_error": "",
+      "recorded_score": 7277,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0075",
+      "method": "portfolio_dp",
+      "official_score": 7255,
+      "official_error": "",
+      "recorded_score": 7255,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0076",
+      "method": "portfolio_dp",
+      "official_score": 7174,
+      "official_error": "",
+      "recorded_score": 7174,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0077",
+      "method": "portfolio_dp",
+      "official_score": 7277,
+      "official_error": "",
+      "recorded_score": 7277,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0078",
+      "method": "portfolio_dp",
+      "official_score": 7233,
+      "official_error": "",
+      "recorded_score": 7233,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0079",
+      "method": "portfolio_dp",
+      "official_score": 7301,
+      "official_error": "",
+      "recorded_score": 7301,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0080",
+      "method": "portfolio_dp",
+      "official_score": 7209,
+      "official_error": "",
+      "recorded_score": 7209,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0081",
+      "method": "portfolio_dp",
+      "official_score": 7245,
+      "official_error": "",
+      "recorded_score": 7245,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0082",
+      "method": "portfolio_dp",
+      "official_score": 7370,
+      "official_error": "",
+      "recorded_score": 7370,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0083",
+      "method": "portfolio_dp",
+      "official_score": 7268,
+      "official_error": "",
+      "recorded_score": 7268,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0084",
+      "method": "portfolio_dp",
+      "official_score": 7302,
+      "official_error": "",
+      "recorded_score": 7302,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0085",
+      "method": "portfolio_dp",
+      "official_score": 7115,
+      "official_error": "",
+      "recorded_score": 7115,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0086",
+      "method": "portfolio_dp",
+      "official_score": 7208,
+      "official_error": "",
+      "recorded_score": 7208,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0087",
+      "method": "portfolio_dp",
+      "official_score": 7285,
+      "official_error": "",
+      "recorded_score": 7285,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0088",
+      "method": "portfolio_dp",
+      "official_score": 7337,
+      "official_error": "",
+      "recorded_score": 7337,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0089",
+      "method": "portfolio_dp",
+      "official_score": 7158,
+      "official_error": "",
+      "recorded_score": 7158,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0090",
+      "method": "portfolio_dp",
+      "official_score": 7212,
+      "official_error": "",
+      "recorded_score": 7212,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0091",
+      "method": "portfolio_dp",
+      "official_score": 7229,
+      "official_error": "",
+      "recorded_score": 7229,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0092",
+      "method": "portfolio_dp",
+      "official_score": 7320,
+      "official_error": "",
+      "recorded_score": 7320,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0093",
+      "method": "portfolio_dp",
+      "official_score": 7232,
+      "official_error": "",
+      "recorded_score": 7232,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0094",
+      "method": "portfolio_dp",
+      "official_score": 7264,
+      "official_error": "",
+      "recorded_score": 7264,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0095",
+      "method": "portfolio_dp",
+      "official_score": 7245,
+      "official_error": "",
+      "recorded_score": 7245,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0096",
+      "method": "portfolio_dp",
+      "official_score": 7194,
+      "official_error": "",
+      "recorded_score": 7194,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0097",
+      "method": "portfolio_dp",
+      "official_score": 7291,
+      "official_error": "",
+      "recorded_score": 7291,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0098",
+      "method": "portfolio_dp",
+      "official_score": 7269,
+      "official_error": "",
+      "recorded_score": 7269,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0099",
+      "method": "portfolio_dp",
+      "official_score": 7216,
+      "official_error": "",
+      "recorded_score": 7216,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0100",
+      "method": "portfolio_dp",
+      "official_score": 7239,
+      "official_error": "",
+      "recorded_score": 7239,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0101",
+      "method": "portfolio_dp",
+      "official_score": 7093,
+      "official_error": "",
+      "recorded_score": 7093,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0102",
+      "method": "portfolio_dp",
+      "official_score": 7209,
+      "official_error": "",
+      "recorded_score": 7209,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0103",
+      "method": "portfolio_dp",
+      "official_score": 7170,
+      "official_error": "",
+      "recorded_score": 7170,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0104",
+      "method": "portfolio_dp",
+      "official_score": 7186,
+      "official_error": "",
+      "recorded_score": 7186,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0105",
+      "method": "portfolio_dp",
+      "official_score": 7089,
+      "official_error": "",
+      "recorded_score": 7089,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0106",
+      "method": "portfolio_dp",
+      "official_score": 7205,
+      "official_error": "",
+      "recorded_score": 7205,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0107",
+      "method": "portfolio_dp",
+      "official_score": 7227,
+      "official_error": "",
+      "recorded_score": 7227,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0108",
+      "method": "portfolio_dp",
+      "official_score": 7267,
+      "official_error": "",
+      "recorded_score": 7267,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0109",
+      "method": "portfolio_dp",
+      "official_score": 7249,
+      "official_error": "",
+      "recorded_score": 7249,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0110",
+      "method": "portfolio_dp",
+      "official_score": 7187,
+      "official_error": "",
+      "recorded_score": 7187,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0111",
+      "method": "portfolio_dp",
+      "official_score": 7212,
+      "official_error": "",
+      "recorded_score": 7212,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0112",
+      "method": "portfolio_dp",
+      "official_score": 7174,
+      "official_error": "",
+      "recorded_score": 7174,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0113",
+      "method": "portfolio_dp",
+      "official_score": 7188,
+      "official_error": "",
+      "recorded_score": 7188,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0114",
+      "method": "portfolio_dp",
+      "official_score": 7228,
+      "official_error": "",
+      "recorded_score": 7228,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0115",
+      "method": "portfolio_dp",
+      "official_score": 7249,
+      "official_error": "",
+      "recorded_score": 7249,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0116",
+      "method": "portfolio_dp",
+      "official_score": 7196,
+      "official_error": "",
+      "recorded_score": 7196,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0117",
+      "method": "portfolio_dp",
+      "official_score": 7158,
+      "official_error": "",
+      "recorded_score": 7158,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0118",
+      "method": "portfolio_dp",
+      "official_score": 7196,
+      "official_error": "",
+      "recorded_score": 7196,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0119",
+      "method": "portfolio_dp",
+      "official_score": 7178,
+      "official_error": "",
+      "recorded_score": 7178,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0120",
+      "method": "portfolio_dp",
+      "official_score": 7270,
+      "official_error": "",
+      "recorded_score": 7270,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0121",
+      "method": "portfolio_dp",
+      "official_score": 7292,
+      "official_error": "",
+      "recorded_score": 7292,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0122",
+      "method": "portfolio_dp",
+      "official_score": 7248,
+      "official_error": "",
+      "recorded_score": 7248,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0123",
+      "method": "portfolio_dp",
+      "official_score": 7282,
+      "official_error": "",
+      "recorded_score": 7282,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0124",
+      "method": "portfolio_dp",
+      "official_score": 7222,
+      "official_error": "",
+      "recorded_score": 7222,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0125",
+      "method": "portfolio_dp",
+      "official_score": 7137,
+      "official_error": "",
+      "recorded_score": 7137,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0126",
+      "method": "portfolio_dp",
+      "official_score": 7276,
+      "official_error": "",
+      "recorded_score": 7276,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0127",
+      "method": "portfolio_dp",
+      "official_score": 7055,
+      "official_error": "",
+      "recorded_score": 7055,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0128",
+      "method": "portfolio_dp",
+      "official_score": 7097,
+      "official_error": "",
+      "recorded_score": 7097,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0129",
+      "method": "portfolio_dp",
+      "official_score": 7089,
+      "official_error": "",
+      "recorded_score": 7089,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0130",
+      "method": "portfolio_dp",
+      "official_score": 7109,
+      "official_error": "",
+      "recorded_score": 7109,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0131",
+      "method": "portfolio_dp",
+      "official_score": 7135,
+      "official_error": "",
+      "recorded_score": 7135,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0132",
+      "method": "portfolio_dp",
+      "official_score": 7156,
+      "official_error": "",
+      "recorded_score": 7156,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0133",
+      "method": "portfolio_dp",
+      "official_score": 7205,
+      "official_error": "",
+      "recorded_score": 7205,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0134",
+      "method": "portfolio_dp",
+      "official_score": 7176,
+      "official_error": "",
+      "recorded_score": 7176,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0135",
+      "method": "portfolio_dp",
+      "official_score": 7136,
+      "official_error": "",
+      "recorded_score": 7136,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0136",
+      "method": "portfolio_dp",
+      "official_score": 7234,
+      "official_error": "",
+      "recorded_score": 7234,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0137",
+      "method": "portfolio_dp",
+      "official_score": 7276,
+      "official_error": "",
+      "recorded_score": 7276,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0138",
+      "method": "portfolio_dp",
+      "official_score": 7228,
+      "official_error": "",
+      "recorded_score": 7228,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0139",
+      "method": "portfolio_dp",
+      "official_score": 7285,
+      "official_error": "",
+      "recorded_score": 7285,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0140",
+      "method": "portfolio_dp",
+      "official_score": 7187,
+      "official_error": "",
+      "recorded_score": 7187,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0141",
+      "method": "portfolio_dp",
+      "official_score": 7244,
+      "official_error": "",
+      "recorded_score": 7244,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0142",
+      "method": "portfolio_dp",
+      "official_score": 7252,
+      "official_error": "",
+      "recorded_score": 7252,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0143",
+      "method": "portfolio_dp",
+      "official_score": 7198,
+      "official_error": "",
+      "recorded_score": 7198,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0144",
+      "method": "portfolio_dp",
+      "official_score": 7057,
+      "official_error": "",
+      "recorded_score": 7057,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0145",
+      "method": "portfolio_dp",
+      "official_score": 7200,
+      "official_error": "",
+      "recorded_score": 7200,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0146",
+      "method": "portfolio_dp",
+      "official_score": 7333,
+      "official_error": "",
+      "recorded_score": 7333,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0147",
+      "method": "portfolio_dp",
+      "official_score": 7293,
+      "official_error": "",
+      "recorded_score": 7293,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0148",
+      "method": "portfolio_dp",
+      "official_score": 7143,
+      "official_error": "",
+      "recorded_score": 7143,
+      "agrees": true
+    },
+    {
+      "problem": "ahc028",
+      "case": "0149",
+      "method": "portfolio_dp",
+      "official_score": 7249,
+      "official_error": "",
+      "recorded_score": 7249,
+      "agrees": true
+    }
+  ]
+}

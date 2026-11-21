@@ -1,0 +1,9 @@
+*.pdf binary
+*.png binary
+*.csv -text whitespace=cr-at-eol
+data/** -text
+results/** -text
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf

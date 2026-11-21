@@ -1,0 +1,594 @@
+{
+  "ahc001": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "geometric_layout",
+    "representation_hint": "bounded integer rectangles; non-overlap",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc002": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "grid path; no repeated tile",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc003": {
+    "interaction": "interactive",
+    "uncertainty": "hidden_parameters_and_noisy_feedback",
+    "family": "active_inference",
+    "representation_hint": "path policy plus online edge-length estimator",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc004": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "sequence_design",
+    "representation_hint": "alphabet grid; substring coverage",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc005": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "closed grid route; visibility coverage",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc006": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "order subset and pickup-before-delivery route",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc007": {
+    "interaction": "online",
+    "uncertainty": "hidden_future",
+    "family": "network_design",
+    "representation_hint": "accept/reject edge policy; connectivity",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc008": {
+    "interaction": "online",
+    "uncertainty": "stochastic_environment",
+    "family": "reactive_control",
+    "representation_hint": "multi-human partition policy; moving pets",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc009": {
+    "interaction": "offline",
+    "uncertainty": "expected_score",
+    "family": "stochastic_design",
+    "representation_hint": "command string; exact position-distribution evaluator",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc010": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "grid_connectivity",
+    "representation_hint": "tile orientations; cycle lengths",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc011": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "sliding moves; connected acyclic tile graph",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc012": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "geometric_layout",
+    "representation_hint": "straight cut lines; region occupancy counts",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc013": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "network_design",
+    "representation_hint": "computer moves and non-crossing cables",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc014": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "constructive_geometry",
+    "representation_hint": "legal rectangle-addition sequence",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc015": {
+    "interaction": "online",
+    "uncertainty": "hidden_future",
+    "family": "reactive_control",
+    "representation_hint": "tilt policy; random placement observations",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc016": {
+    "interaction": "interactive",
+    "uncertainty": "noisy_hidden_structure",
+    "family": "active_inference",
+    "representation_hint": "graph codebook and noisy graph decoder",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc017": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "assignment_scheduling",
+    "representation_hint": "edge-to-day assignment; shortest-path detour cost",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc018": {
+    "interaction": "interactive",
+    "uncertainty": "hidden_parameters",
+    "family": "active_inference",
+    "representation_hint": "excavation actions; unknown hardness and connectivity",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc019": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "geometric_layout",
+    "representation_hint": "3D voxel partition; silhouette and block congruence",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc020": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "network_design",
+    "representation_hint": "integer powers and cable subset; coverage/connectivity",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc021": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "adjacent swaps; pyramid order constraints",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc022": {
+    "interaction": "interactive",
+    "uncertainty": "noisy_hidden_structure",
+    "family": "active_inference",
+    "representation_hint": "temperature field; query policy and permutation inference",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc023": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "assignment_scheduling",
+    "representation_hint": "crop-to-cell/time allocation; reachability schedule",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc024": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "grid_connectivity",
+    "representation_hint": "grid recoloring; region connectivity and adjacency",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc025": {
+    "interaction": "interactive",
+    "uncertainty": "hidden_parameters",
+    "family": "active_inference",
+    "representation_hint": "comparison queries and balanced partition",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc026": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "stack moves; ordered extraction",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc027": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "periodic cleaning route; weighted revisit intervals",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc028": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "sequence_design",
+    "representation_hint": "word ordering/overlap plus keyboard route",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc029": {
+    "interaction": "online",
+    "uncertainty": "hidden_future",
+    "family": "reactive_control",
+    "representation_hint": "card-use and purchase policy; evolving projects",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc030": {
+    "interaction": "interactive",
+    "uncertainty": "noisy_hidden_structure",
+    "family": "active_inference",
+    "representation_hint": "polyomino placement inference and query design",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc031": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "geometric_layout",
+    "representation_hint": "daily rectangle layouts; shortage and boundary-change cost",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc032": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "stamp-placement sequence; modular score",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc033": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "multi-crane action schedules; collisions and order",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc034": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "truck route and load transfers; load-dependent cost",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc035": {
+    "interaction": "online",
+    "uncertainty": "stochastic_environment",
+    "family": "reactive_control",
+    "representation_hint": "grid seed assignment each generation; random inheritance",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc036": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "array design plus signal-copy and route program",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc037": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "network_design",
+    "representation_hint": "monotone 2D construction tree; optional Steiner points",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc038": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "robot tree design and coordinated motion/grasping",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc039": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "geometric_layout",
+    "representation_hint": "simple orthogonal polygon; perimeter and weighted inclusion",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc040": {
+    "interaction": "interactive",
+    "uncertainty": "hidden_parameters_and_noisy_feedback",
+    "family": "active_inference",
+    "representation_hint": "rectangle arrangement and dimension estimation",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc041": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "network_design",
+    "representation_hint": "rooted forest; depth cap and weighted depths",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc042": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "row/column shift sequence; selective removal",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc043": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "rail/station investment sequence; cashflow and connectivity",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc044": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "program_synthesis",
+    "representation_hint": "two-successor automaton; visit-count targets",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc045": {
+    "interaction": "interactive",
+    "uncertainty": "hidden_parameters",
+    "family": "active_inference",
+    "representation_hint": "MST oracle queries; grouped road construction",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc046": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "move/slide/block actions; ordered targets",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc047": {
+    "interaction": "offline",
+    "uncertainty": "expected_score",
+    "family": "stochastic_design",
+    "representation_hint": "letter-labelled Markov chain; pattern probabilities",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc048": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "palette partitions and fluid mixing operations",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc049": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "stacked box transport; weight/durability constraints",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc050": {
+    "interaction": "offline",
+    "uncertainty": "expected_score",
+    "family": "stochastic_design",
+    "representation_hint": "cell permutation; absorbing stochastic robot process",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc051": {
+    "interaction": "offline",
+    "uncertainty": "expected_score",
+    "family": "stochastic_design",
+    "representation_hint": "non-crossing sorter network; probabilistic flow",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc052": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "program_synthesis",
+    "representation_hint": "controller key maps plus shared action sequence",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc053": {
+    "interaction": "online",
+    "uncertainty": "two_stage_random_observation",
+    "family": "reactive_control",
+    "representation_hint": "card-value design before targets; then pile assignment",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc054": {
+    "interaction": "online",
+    "uncertainty": "hidden_environment_choices",
+    "family": "reactive_control",
+    "representation_hint": "tree-placement policy; observed adventurer movement",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc055": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "resource-constrained attack sequence; weapon unlocks",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc056": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "program_synthesis",
+    "representation_hint": "grid colors and transition rules; ordered destinations",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc057": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "timed bonds between moving clusters; velocity updates",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc058": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "machine-upgrade schedule; compound production",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc059": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "card pickup/drop route; stack cancellation",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc060": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "graph walk and flavor choices; inventory diversity",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc061": {
+    "interaction": "online",
+    "uncertainty": "hidden_opponent_parameters_and_randomness",
+    "family": "reactive_control",
+    "representation_hint": "territory-game policy against AI players",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc062": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "Hamiltonian king-move path; position-weighted value",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc063": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "snake motion; colored food and body sequence",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc064": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "parallel non-crossing railcar transfers",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc065": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "program_synthesis",
+    "representation_hint": "conveyor-cycle design and ordered extraction program",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc066": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "program_synthesis",
+    "representation_hint": "robot route plus reusable macro encoding",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc067": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "network_design",
+    "representation_hint": "door/switch placement; maximize shortest valid hero path",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc068": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "wall-respecting rectangle-swap sorting sequence",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc069": {
+    "interaction": "online",
+    "uncertainty": "hidden_future",
+    "family": "reactive_control",
+    "representation_hint": "arriving groups; connected region allocation and relocation",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc070": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "program_synthesis",
+    "representation_hint": "movement-generator selection and talisman placement order",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc071": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "geometric_layout",
+    "representation_hint": "supported horizontal brick cover; discrete costs",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc072": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "state_space_planning",
+    "representation_hint": "slime-stack jumps; reversal/capacity and destination colors",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc073": {
+    "interaction": "offline",
+    "uncertainty": "deterministic",
+    "family": "path_routing",
+    "representation_hint": "initial circle positions plus walk/teleport sequence",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  },
+  "ahc074": {
+    "interaction": "online",
+    "uncertainty": "hidden_future",
+    "family": "reactive_control",
+    "representation_hint": "sheet designs before orders; causal stack-edit policy",
+    "classification_status": "reviewed_inference",
+    "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+  }
+}

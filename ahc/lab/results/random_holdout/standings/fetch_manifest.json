@@ -1,0 +1,44 @@
+[
+  {
+    "problem": "ahc028",
+    "name": "input",
+    "url": "https://img.atcoder.jp/ahc_standings/ahc028/input.csv",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "problem": "ahc028",
+    "name": "result",
+    "url": "https://img.atcoder.jp/ahc_standings/ahc028/result.csv",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "problem": "ahc042",
+    "name": "input",
+    "url": "https://img.atcoder.jp/ahc_standings/ahc042/input.csv",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "problem": "ahc042",
+    "name": "result",
+    "url": "https://img.atcoder.jp/ahc_standings/ahc042/result.csv",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "problem": "ahc051",
+    "name": "input",
+    "url": "https://img.atcoder.jp/ahc_standings/ahc051/input.csv",
+    "bytes": 70048,
+    "sha256": "1e3708bf9507f664c83dc1c4ac4cb4ec065739eb712be1f1ddce65c0c43e51d8",
+    "firstline": "file,seed,N,M,K",
+    "lines": 2001
+  },
+  {
+    "problem": "ahc051",
+    "name": "result",
+    "url": "https://img.atcoder.jp/ahc_standings/ahc051/result.csv",
+    "bytes": 21792553,
+    "sha256": "7c1b931d4c62deb3fd63d1a3401e398e9ecba0bffdc2d3439d6f58b2bf0ec838",
+    "firstline": "min,1000000000,https://img.atcoder.jp/ahc051/jdd9gfQC.html",
+    "lines": 1184
+  }
+]

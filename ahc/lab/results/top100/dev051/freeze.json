@@ -1,0 +1,17 @@
+{
+  "frozen_at_utc": "2026-11-21T11:46:52.515242+00:00",
+  "development_inputs": "data/ahc051/0000.txt through 0029.txt only",
+  "parameters": {
+    "seconds": 1.8,
+    "seed": 0,
+    "single_threaded": true
+  },
+  "compile": "g++ -O3 -std=c++17 submissions/top100_ahc051.cpp -o bin/ahc051-top100",
+  "sha256": {
+    "specialized/ahc051.cpp": "b68fb236970aa158e3d4aa5268b01ab73275770dffb584dc77434693c1d9a237",
+    "include/assignment.hpp": "b29a343ec6669b4fad288ede54adee7966e6514a9d89982b60af2d5d07964072",
+    "submissions/top100_ahc051.cpp": "396864b6617a86034e76ca0044deed96a24522f89d354613866465228f096e44",
+    "scripts/export_top100_ahc051.py": "0036b77c0f1281be08cef5917a98ec7a362939d496f7790f088ba0d961e12d9d",
+    "bin/ahc051-top100": "988c9c35da5feb147e0e491f7b470c3ed7fb4c7258d63773967f6e52b4822737"
+  }
+}

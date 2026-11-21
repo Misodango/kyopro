@@ -1,0 +1,1778 @@
+{
+  "schema_version": 1,
+  "scope": "AHC001--AHC074",
+  "generated_at_utc": "2026-11-21T09:21:38.021829+00:00",
+  "classification_note": "Families and online/offline labels are research annotations, not official AtCoder taxonomy. Consult task_url for rules.",
+  "contests": [
+    {
+      "contest_id": "ahc001",
+      "number": 1,
+      "task_url": "https://atcoder.jp/contests/ahc001/tasks/ahc001_a?lang=en",
+      "fetch_status": "verified",
+      "title": "AtCoder Ad",
+      "time_limit_seconds": 5.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc001/ded8fd3366b4ff0b0d7d053f553cdb84.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc001/seeds.zip"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.627675+00:00",
+      "source_sha256": "d4584e2169c09a73ac39614e9fa9df50c3e9e1299f784c48014cb42e78ec33f3",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "geometric_layout",
+      "representation_hint": "bounded integer rectangles; non-overlap",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc002",
+      "number": 2,
+      "task_url": "https://atcoder.jp/contests/ahc002/tasks/ahc002_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Walking on Tiles",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc002/8c847d8177acc2dd417be4327252e39e.zip",
+        "https://img.atcoder.jp/ahc002/c993bb7f09d9f8857fc90951fc6af11d.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.633109+00:00",
+      "source_sha256": "c83acf83dd861d47696874f26480cdd126a45e29a9faa3f33fe191a526dda5a3",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "grid path; no repeated tile",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc003",
+      "number": 3,
+      "task_url": "https://atcoder.jp/contests/ahc003/tasks/ahc003_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Shortest Path Queries",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc003/c1ae4a8996958aa31f5f9d3aa3f51033.zip",
+        "https://img.atcoder.jp/ahc003/499df4d8fb8c9326c7b718917d14f17a.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc003/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.642818+00:00",
+      "source_sha256": "3560d510e08533e72d697ce0120d37a9e0cd68821ae897b80f4aa44dcf64393d",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "hidden_parameters_and_noisy_feedback",
+      "family": "active_inference",
+      "representation_hint": "path policy plus online edge-length estimator",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc004",
+      "number": 4,
+      "task_url": "https://atcoder.jp/contests/ahc004/tasks/ahc004_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Alien's Genome Assembly",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc004/a45fa3f18ab177158bf5961b12872f93.zip",
+        "https://img.atcoder.jp/ahc004/222362f13a30b1342bf79d0041bd4d39.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.637891+00:00",
+      "source_sha256": "a907f9ea2c9c2b975663221927c4dfd42699542e7ee2c4e591a439e5d1e5b1d4",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "sequence_design",
+      "representation_hint": "alphabet grid; substring coverage",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc005",
+      "number": 5,
+      "task_url": "https://atcoder.jp/contests/ahc005/tasks/ahc005_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Patrolling",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc005/c746dac8cc11fd18c68063546997666e.zip",
+        "https://img.atcoder.jp/ahc005/dc9ed10f037e2dd4b48ca255dbd470d9.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.662065+00:00",
+      "source_sha256": "7b3aa7cf6e8b53b00e608fc36ed7bfdd19e630b831f0b5dd0dff0a5066c614a0",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "closed grid route; visibility coverage",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc006",
+      "number": 6,
+      "task_url": "https://atcoder.jp/contests/ahc006/tasks/ahc006_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Food Delivery",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc006/c21daebb77aa4d38d65f4d7f7c7249.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.646807+00:00",
+      "source_sha256": "bda10a182f0c6f8ed60514883edbce5607b8ec18b0034b4418c5f30513ce6802",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "order subset and pickup-before-delivery route",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc007",
+      "number": 7,
+      "task_url": "https://atcoder.jp/contests/ahc007/tasks/ahc007_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Online MST",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc007/a855b6a456c9892b747e147001b0f89.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.672353+00:00",
+      "source_sha256": "519bf07bc63c65c2b20fb08a7d0584dd91765711a5125949673e1c987237a96d",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_future",
+      "family": "network_design",
+      "representation_hint": "accept/reject edge policy; connectivity",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc008",
+      "number": 8,
+      "task_url": "https://atcoder.jp/contests/ahc008/tasks/ahc008_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Territory",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc008/tools_v3.zip",
+        "https://img.atcoder.jp/ahc008/tools_x86_64-pc-windows-gnu_v3.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc008/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.657619+00:00",
+      "source_sha256": "67dda558452c94c404937c95791fc324efad3de39c9503a7c53a7d1426eb57e8",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "stochastic_environment",
+      "family": "reactive_control",
+      "representation_hint": "multi-human partition policy; moving pets",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc009",
+      "number": 9,
+      "task_url": "https://atcoder.jp/contests/ahc009/tasks/ahc009_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Robust Memory of Commuting Routes",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60.zip",
+        "https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.653359+00:00",
+      "source_sha256": "7f24c5a64ddf06d1ad0f6825e804208c95b63b91bb90bf72ec0e68639df45cab",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "expected_score",
+      "family": "stochastic_design",
+      "representation_hint": "command string; exact position-distribution evaluator",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc010",
+      "number": 10,
+      "task_url": "https://atcoder.jp/contests/ahc010/tasks/ahc010_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Loop Lines",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc010/d3a6c91ee76cb8.zip",
+        "https://img.atcoder.jp/ahc010/d3a6c91ee76cb8_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.676209+00:00",
+      "source_sha256": "a58e474feee5c828f228d3d45e72f5016865f404c1f476f96a6289172ead0a66",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "grid_connectivity",
+      "representation_hint": "tile orientations; cycle lengths",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc011",
+      "number": 11,
+      "task_url": "https://atcoder.jp/contests/ahc011/tasks/ahc011_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Sliding Tree Puzzle",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc011/df8bb452a2.zip",
+        "https://img.atcoder.jp/ahc011/df8bb452a2_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc011/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.711494+00:00",
+      "source_sha256": "64ff92dbcd42d7f37842d74ae9f55ddf75d1d9f22550778e9c8a065b9daecc4a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "sliding moves; connected acyclic tile graph",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc012",
+      "number": 12,
+      "task_url": "https://atcoder.jp/contests/ahc012/tasks/ahc012_a?lang=en",
+      "fetch_status": "verified",
+      "title": "AtCoder 10th Anniversary",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc012/f756367b32.zip",
+        "https://img.atcoder.jp/ahc012/f756367b32_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.680220+00:00",
+      "source_sha256": "39d4783f94f08574d3eb9e762cfdd61cf0ab20d388587142f10ed3ea1f6b335a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "geometric_layout",
+      "representation_hint": "straight cut lines; region occupancy counts",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc013",
+      "number": 13,
+      "task_url": "https://atcoder.jp/contests/ahc013/tasks/ahc013_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Server Room",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc013/a42302b3af.zip",
+        "https://img.atcoder.jp/ahc013/4c1bf2fcb4366d2f8b77ed1f53aeaf16.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc013/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.688249+00:00",
+      "source_sha256": "75e4d1f684828b634a10b6bad2a71c11265ad8dcec00889335b35bfa355b183f",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "network_design",
+      "representation_hint": "computer moves and non-crossing cables",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc014",
+      "number": 14,
+      "task_url": "https://atcoder.jp/contests/ahc014/tasks/ahc014_a?lang=en",
+      "fetch_status": "verified",
+      "title": "RectJoin",
+      "time_limit_seconds": 5.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc014/a3c240f5b1.zip",
+        "https://img.atcoder.jp/ahc014/a3c240f5b1_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc014/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.708461+00:00",
+      "source_sha256": "954595e545e29172b3f64bce475598a3dc54aeb020569522fb572ec6893b1818",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "constructive_geometry",
+      "representation_hint": "legal rectangle-addition sequence",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc015",
+      "number": 15,
+      "task_url": "https://atcoder.jp/contests/ahc015/tasks/ahc015_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Halloween Candy",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc015/b639c75d.zip",
+        "https://img.atcoder.jp/ahc015/b639c75d_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.691347+00:00",
+      "source_sha256": "be0d1f82ef82ff977efd779f428c722b7de50780f04f8fa0a8647e237735da49",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_future",
+      "family": "reactive_control",
+      "representation_hint": "tilt policy; random placement observations",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc016",
+      "number": 16,
+      "task_url": "https://atcoder.jp/contests/ahc016/tasks/ahc016_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Graphorean",
+      "time_limit_seconds": 5.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc016/d5f3c281.zip",
+        "https://img.atcoder.jp/ahc016/d5f3c281_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc016/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.702217+00:00",
+      "source_sha256": "ef908159b41284dcb154694614ce89e8339a69eec3b6d1549a09aa6de9b75782",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "noisy_hidden_structure",
+      "family": "active_inference",
+      "representation_hint": "graph codebook and noisy graph decoder",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc017",
+      "number": 17,
+      "task_url": "https://atcoder.jp/contests/ahc017/tasks/ahc017_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Road Repair",
+      "time_limit_seconds": 6.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc017/a7a9e57e.zip",
+        "https://img.atcoder.jp/ahc017/a7a9e57e_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc017/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.741208+00:00",
+      "source_sha256": "2f9846f85b4bde06be624923b60ccdcfdc5f8aef7cf1cabc89973ea00fa29962",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "assignment_scheduling",
+      "representation_hint": "edge-to-day assignment; shortest-path detour cost",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc018",
+      "number": 18,
+      "task_url": "https://atcoder.jp/contests/ahc018/tasks/ahc018_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Excavation",
+      "time_limit_seconds": 5.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc018/6bada50282.zip",
+        "https://img.atcoder.jp/ahc018/6bada50282_windows.zip",
+        "https://img.atcoder.jp/ahc018/6bada50282_sample.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc018/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.722326+00:00",
+      "source_sha256": "0cd732f2c13d778911dea0e1c238df98a6fde0b475024d9a08bb285c7efe55c9",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "hidden_parameters",
+      "family": "active_inference",
+      "representation_hint": "excavation actions; unknown hardness and connectivity",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc019",
+      "number": 19,
+      "task_url": "https://atcoder.jp/contests/ahc019/tasks/ahc019_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Silhouette Block Puzzle Creation",
+      "time_limit_seconds": 6.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc019/b36525d8.zip",
+        "https://img.atcoder.jp/ahc019/b36525d8_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc019/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.720832+00:00",
+      "source_sha256": "7a75fa5f2cf758b7a5beda7fcc7a0379aaacf6f1e2f32988b67537bcbf82ff5a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "geometric_layout",
+      "representation_hint": "3D voxel partition; silhouette and block congruence",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc020",
+      "number": 20,
+      "task_url": "https://atcoder.jp/contests/ahc020/tasks/ahc020_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Broadcasting",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc020/db611066.zip",
+        "https://img.atcoder.jp/ahc020/db611066_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.739928+00:00",
+      "source_sha256": "0bc7d7a462d6c34214571f2b6246b782b83e3a60735f8429b240ee9546725cd1",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "network_design",
+      "representation_hint": "integer powers and cable subset; coverage/connectivity",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc021",
+      "number": 21,
+      "task_url": "https://atcoder.jp/contests/ahc021/tasks/ahc021_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Pyramid Sorting",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc021/d17182d7.zip",
+        "https://img.atcoder.jp/ahc021/d17182d7_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.738544+00:00",
+      "source_sha256": "0734692725973de4ce3fbe5172ae3d077283c68b15e8269db6aea2be28f85035",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "adjacent swaps; pyramid order constraints",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc022",
+      "number": 22,
+      "task_url": "https://atcoder.jp/contests/ahc022/tasks/ahc022_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Exploring Another Space",
+      "time_limit_seconds": 4.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc022/u4u4grds7n.zip",
+        "https://img.atcoder.jp/ahc022/u4u4grds7n_windows.zip",
+        "https://img.atcoder.jp/ahc022/u4u4grds7n_sample.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc022/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.764155+00:00",
+      "source_sha256": "9291c7b92431b272e57df05632ec745a3b777940b8ffd95b28772f766cf93381",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "noisy_hidden_structure",
+      "family": "active_inference",
+      "representation_hint": "temperature field; query policy and permutation inference",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc023",
+      "number": 23,
+      "task_url": "https://atcoder.jp/contests/ahc023/tasks/asprocon10_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Crops on Grid",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc023/asprocon10_5XtyY7PgVPtBANvV.zip",
+        "https://img.atcoder.jp/ahc023/asprocon10_5XtyY7PgVPtBANvV_windows.zip",
+        "https://img.atcoder.jp/ahc023/5XtyY7PgVPtBANvV_sample.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc023/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.753943+00:00",
+      "source_sha256": "6ef8afc318304501662c53a53145b997ef2db2e076f20c48a385a80a94ca36f8",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "assignment_scheduling",
+      "representation_hint": "crop-to-cell/time allocation; reachability schedule",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc024",
+      "number": 24,
+      "task_url": "https://atcoder.jp/contests/ahc024/tasks/ahc024_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Topological Map",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc024/AU5KcDyn.zip",
+        "https://img.atcoder.jp/ahc024/AU5KcDyn_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.778017+00:00",
+      "source_sha256": "4edd7e11783303a8adb0015c705f81d2ab4ff7d919ae682a2c7eb4390577c062",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "grid_connectivity",
+      "representation_hint": "grid recoloring; region connectivity and adjacency",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc025",
+      "number": 25,
+      "task_url": "https://atcoder.jp/contests/ahc025/tasks/ahc025_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Balancing by Balance",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc025/tNvZmDfV.zip",
+        "https://img.atcoder.jp/ahc025/tNvZmDfV_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc025/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.771532+00:00",
+      "source_sha256": "b2c6934008a9db3b0db4316fccb89e203bd1f1918bbeb28e00a4f61e8ff9d77f",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "hidden_parameters",
+      "family": "active_inference",
+      "representation_hint": "comparison queries and balanced partition",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc026",
+      "number": 26,
+      "task_url": "https://atcoder.jp/contests/ahc026/tasks/ahc026_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Stack of Boxes",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc026/lPQezTZx.zip",
+        "https://img.atcoder.jp/ahc026/lPQezTZx_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.757744+00:00",
+      "source_sha256": "b2180fbe9c2ffe15ab314cbd7f0a1444bf34e98864d2ae0b1aac50b4f8e68bd0",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "stack moves; ordered extraction",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc027",
+      "number": 27,
+      "task_url": "https://atcoder.jp/contests/ahc027/tasks/ahc027_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Recurring Cleaning Route",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc027/aPdjCUIZ_v2.zip",
+        "https://img.atcoder.jp/ahc027/aPdjCUIZ_windows_v2.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc027/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.767957+00:00",
+      "source_sha256": "056c39cf2c87d0bb41c2b5a8914e9d38cbae599a0961c9bf6983b6237b98b0e1",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "periodic cleaning route; weighted revisit intervals",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc028",
+      "number": 28,
+      "task_url": "https://atcoder.jp/contests/ahc028/tasks/ahc028_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Lucky Words",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc028/fWRno7xB.zip",
+        "https://img.atcoder.jp/ahc028/fWRno7xB_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.807523+00:00",
+      "source_sha256": "ebdbddd8e3334cce5d905eef9ee89075aee7db77d4c0dedc3e8875881a201b6a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "sequence_design",
+      "representation_hint": "word ordering/overlap plus keyboard route",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc029",
+      "number": 29,
+      "task_url": "https://atcoder.jp/contests/ahc029/tasks/ahc029_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Business Simulation Game",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc029/45e6da0b06.zip",
+        "https://img.atcoder.jp/ahc029/45e6da0b06_windows.zip",
+        "https://img.atcoder.jp/ahc029/45e6da0b06_sample.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc029/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.791381+00:00",
+      "source_sha256": "08087b555a93f8103c0d9b9a692a6cc3248e09770b7adf113b048902ab959086",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_future",
+      "family": "reactive_control",
+      "representation_hint": "card-use and purchase policy; evolving projects",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc030",
+      "number": 30,
+      "task_url": "https://atcoder.jp/contests/ahc030/tasks/ahc030_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Polyomino Mining",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc030/awGA15Om_v3.zip",
+        "https://img.atcoder.jp/ahc030/awGA15Om_windows_v3.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc030/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.783626+00:00",
+      "source_sha256": "add54047f51ae4d83331da310c4fde7a422aa0d14b4bd0f7c038de3253494bcc",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "noisy_hidden_structure",
+      "family": "active_inference",
+      "representation_hint": "polyomino placement inference and query design",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc031",
+      "number": 31,
+      "task_url": "https://atcoder.jp/contests/ahc031/tasks/ahc031_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Event Hall",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc031/PJcas1sL.zip",
+        "https://img.atcoder.jp/ahc031/PJcas1sL_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc031/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.803349+00:00",
+      "source_sha256": "16f2cfe901edd8f5ed7a7c7857b32e299cfb115493725969b5c68f6c400bb3f9",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "geometric_layout",
+      "representation_hint": "daily rectangle layouts; shortage and boundary-change cost",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc032",
+      "number": 32,
+      "task_url": "https://atcoder.jp/contests/ahc032/tasks/ahc032_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Mod Stamp",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc032/e2weanqa.zip",
+        "https://img.atcoder.jp/ahc032/e2weanqa_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.799300+00:00",
+      "source_sha256": "037051a3966531c997a4354ab7b4a61226e7c585102a6786f40e0f795f3ae6e6",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "stamp-placement sequence; modular score",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc033",
+      "number": 33,
+      "task_url": "https://atcoder.jp/contests/ahc033/tasks/ahc033_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Container Handling with Cranes",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc033/ELSlXTEw.zip",
+        "https://img.atcoder.jp/ahc033/ELSlXTEw_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc033/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.795521+00:00",
+      "source_sha256": "0b305f081ffe7ccde442809ac994a9b7d21c53a949be37333cae5e9a8c776fd9",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "multi-crane action schedules; collisions and order",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc034",
+      "number": 34,
+      "task_url": "https://atcoder.jp/contests/ahc034/tasks/ahc034_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Leveling with a Dump Truck",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc034/vImT4eac.zip",
+        "https://img.atcoder.jp/ahc034/vImT4eac_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.816368+00:00",
+      "source_sha256": "7f6514cc4d37a53754e9fcf91ed11c37cbe45764d4805bb56aecb51127043108",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "truck route and load transfers; load-dependent cost",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc035",
+      "number": 35,
+      "task_url": "https://atcoder.jp/contests/ahc035/tasks/ahc035_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Breed Improvement",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc035/F5dI2O6U.zip",
+        "https://img.atcoder.jp/ahc035/F5dI2O6U_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.811739+00:00",
+      "source_sha256": "dd3eb97e2831ac97327feb16b498969b8e229f5a5d6b222874b4bae41c89afa0",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "stochastic_environment",
+      "family": "reactive_control",
+      "representation_hint": "grid seed assignment each generation; random inheritance",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc036",
+      "number": 36,
+      "task_url": "https://atcoder.jp/contests/ahc036/tasks/ahc036_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Efficient Signal Control",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc036/e5f02df53f30d36e.zip",
+        "https://img.atcoder.jp/ahc036/e5f02df53f30d36e_windows.zip",
+        "https://img.atcoder.jp/ahc036/e5f02df53f30d36e_sample.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc036/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.823986+00:00",
+      "source_sha256": "907d4c6496440191b6f9124c9e1e3dbe9a3cf3edc7ee657b0946e4e9670e7d98",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "array design plus signal-copy and route program",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc037",
+      "number": 37,
+      "task_url": "https://atcoder.jp/contests/ahc037/tasks/ahc037_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Soda",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc037/WneGTzJP.zip",
+        "https://img.atcoder.jp/ahc037/WneGTzJP_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.838548+00:00",
+      "source_sha256": "7ce8df36d3b9750ffb3267681d145290c468542b8b52a33a38700bd4fbcec04b",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "network_design",
+      "representation_hint": "monotone 2D construction tree; optional Steiner points",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc038",
+      "number": 38,
+      "task_url": "https://atcoder.jp/contests/ahc038/tasks/ahc038_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Tree Robot Arm",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc038/GhBuR36w.zip",
+        "https://img.atcoder.jp/ahc038/GhBuR36w_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc038/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.831060+00:00",
+      "source_sha256": "16b355b6914c3cda37cec32f561c2615c740193fa28e9f7284ffd4c53c1d0215",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "robot tree design and coordinated motion/grasping",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc039",
+      "number": 39,
+      "task_url": "https://atcoder.jp/contests/ahc039/tasks/ahc039_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Purse Seine Fishing",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc039/KNtTkgAy.zip",
+        "https://img.atcoder.jp/ahc039/KNtTkgAy_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.826638+00:00",
+      "source_sha256": "6d2df6306b7f6c14af391e31a9b92dc671fae2ea5b87c497e34d2f594bedb5c7",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "geometric_layout",
+      "representation_hint": "simple orthogonal polygon; perimeter and weighted inclusion",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc040",
+      "number": 40,
+      "task_url": "https://atcoder.jp/contests/ahc040/tasks/ahc040_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Packing Uncertain Rectangles",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc040/RGoXy7re.zip",
+        "https://img.atcoder.jp/ahc040/RGoXy7re_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc040/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.847358+00:00",
+      "source_sha256": "fb8c832ea105b3c786375d94da03611c13862fe22e227d2da36d856b221b64a7",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "hidden_parameters_and_noisy_feedback",
+      "family": "active_inference",
+      "representation_hint": "rectangle arrangement and dimension estimation",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc041",
+      "number": 41,
+      "task_url": "https://atcoder.jp/contests/ahc041/tasks/ahc041_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Christmas Tree Cutting",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc041/m0Bwp9WL.zip",
+        "https://img.atcoder.jp/ahc041/m0Bwp9WL_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.842761+00:00",
+      "source_sha256": "86c3971fbade06bb0f17b8c0cf32db280a720935e3c64467573a253f7ed74aaa",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "network_design",
+      "representation_hint": "rooted forest; depth cap and weighted depths",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc042",
+      "number": 42,
+      "task_url": "https://atcoder.jp/contests/ahc042/tasks/ahc042_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Oni wa Soto, Fuku wa Uchi",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc042/cnhLtdRT.zip",
+        "https://img.atcoder.jp/ahc042/cnhLtdRT_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.861883+00:00",
+      "source_sha256": "ec67c5581e76398b016b9328178821ff22233fe878c888a24b58828608e0333b",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "row/column shift sequence; selective removal",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc043",
+      "number": 43,
+      "task_url": "https://atcoder.jp/contests/ahc043/tasks/ahc043_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Railway Company",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc043/de43f43a9c.zip",
+        "https://img.atcoder.jp/ahc043/de43f43a9c_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc043/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.862703+00:00",
+      "source_sha256": "9c4526af89ab4832fb6de114ad9188e188c0f94664e4362ef3bd0017098eee23",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "rail/station investment sequence; cashflow and connectivity",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc044",
+      "number": 44,
+      "task_url": "https://atcoder.jp/contests/ahc044/tasks/ahc044_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Cleaning Up",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc044/PnJFT8lu.zip",
+        "https://img.atcoder.jp/ahc044/PnJFT8lu_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.852640+00:00",
+      "source_sha256": "05bdd448e1cdd6d66d1412ed84cf6540b4e2f5c95843861fc8b2af014b2f15ee",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "program_synthesis",
+      "representation_hint": "two-successor automaton; visit-count targets",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc045",
+      "number": 45,
+      "task_url": "https://atcoder.jp/contests/ahc045/tasks/ahc045_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Oracle-Guided Road Network Planning",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc045/jOO09LxU_v2.zip",
+        "https://img.atcoder.jp/ahc045/jOO09LxU_windows_v2.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc045/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.891470+00:00",
+      "source_sha256": "657dc036c3807f8d608609d0939cba966d38f43da0a328144ddb85065202d3f8",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "interactive",
+      "uncertainty": "hidden_parameters",
+      "family": "active_inference",
+      "representation_hint": "MST oracle queries; grouped road construction",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc046",
+      "number": 46,
+      "task_url": "https://atcoder.jp/contests/ahc046/tasks/ahc046_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Skating with Blocks",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc046/EuNd3uow.zip",
+        "https://img.atcoder.jp/ahc046/EuNd3uow_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.886962+00:00",
+      "source_sha256": "0d061946e6dd40d200e732aa7cf2ebbe98c74b5419dffa3158bb214c8016741a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "move/slide/block actions; ordered targets",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc047",
+      "number": 47,
+      "task_url": "https://atcoder.jp/contests/ahc047/tasks/ahc047_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Lovely Language Model",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc047/cHmFekjC.zip",
+        "https://img.atcoder.jp/ahc047/cHmFekjC_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.865910+00:00",
+      "source_sha256": "e96a3cdea44290cae2c274323af8b0b269ce09d7042ea2a1e6cf5c645ae13aef",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "expected_score",
+      "family": "stochastic_design",
+      "representation_hint": "letter-labelled Markov chain; pattern probabilities",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc048",
+      "number": 48,
+      "task_url": "https://atcoder.jp/contests/ahc048/tasks/ahc048_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Mixing on the Palette",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc048/lI5DXOAV.zip",
+        "https://img.atcoder.jp/ahc048/lI5DXOAV_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc048/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.878355+00:00",
+      "source_sha256": "c4149def22d634447b896928ce7a18791fe9c1fc86fcc50fe904ca90d1921264",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "palette partitions and fluid mixing operations",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc049",
+      "number": 49,
+      "task_url": "https://atcoder.jp/contests/ahc049/tasks/ahc049_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Durability-Constrained Transport",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc049/LDUZCjLO.zip",
+        "https://img.atcoder.jp/ahc049/LDUZCjLO_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.891304+00:00",
+      "source_sha256": "13ddd2c862b223176ae8d8a36998900e3433499de8610228b78a1dabe70f6c51",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "stacked box transport; weight/durability constraints",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc050",
+      "number": 50,
+      "task_url": "https://atcoder.jp/contests/ahc050/tasks/ahc050_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Gamble on Ice",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc050/k1BmZE1o.zip",
+        "https://img.atcoder.jp/ahc050/k1BmZE1o_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.901270+00:00",
+      "source_sha256": "1657867efe8ed051a916a143ec5f95f92fb3e70b130ffadb48e28b132571779d",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "expected_score",
+      "family": "stochastic_design",
+      "representation_hint": "cell permutation; absorbing stochastic robot process",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc051",
+      "number": 51,
+      "task_url": "https://atcoder.jp/contests/ahc051/tasks/ahc051_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Probabilistic Waste Sorting",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc051/jdd9gfQC.zip",
+        "https://img.atcoder.jp/ahc051/jdd9gfQC_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc051/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.919317+00:00",
+      "source_sha256": "f8261a52a3abbbfa7d798a8ecd0b7cac1679eb117378e4ed82c615d985081727",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "expected_score",
+      "family": "stochastic_design",
+      "representation_hint": "non-crossing sorter network; probabilistic flow",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc052",
+      "number": 52,
+      "task_url": "https://atcoder.jp/contests/ahc052/tasks/ahc052_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Single Controller Multiple Robots",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc052/ZN1uhrbm.zip",
+        "https://img.atcoder.jp/ahc052/ZN1uhrbm_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.905896+00:00",
+      "source_sha256": "a6aac8c2a155c4277ea90b5e7716c75fa7e133f8db2cb2bfe0f0e86701961458",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "program_synthesis",
+      "representation_hint": "controller key maps plus shared action sequence",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc053",
+      "number": 53,
+      "task_url": "https://atcoder.jp/contests/ahc053/tasks/ahc053_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Random Sum Game",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc053/Q405bDmv.zip",
+        "https://img.atcoder.jp/ahc053/Q405bDmv_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.896316+00:00",
+      "source_sha256": "697b8c0b04551212c94969cf923fbdcc021c143c69f10180afd24b8b78d5fd3a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "two_stage_random_observation",
+      "family": "reactive_control",
+      "representation_hint": "card-value design before targets; then pile assignment",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc054",
+      "number": 54,
+      "task_url": "https://atcoder.jp/contests/ahc054/tasks/ahc054_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Treant's Forest",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc054/YDAxDRZr_v2.zip",
+        "https://img.atcoder.jp/ahc054/YDAxDRZr_v2_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc054/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.914128+00:00",
+      "source_sha256": "89997497fa8cca901157586da4813f93c7a568875e0601b9f20ca59790762a27",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_environment_choices",
+      "family": "reactive_control",
+      "representation_hint": "tree-placement policy; observed adventurer movement",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc055",
+      "number": 55,
+      "task_url": "https://atcoder.jp/contests/ahc055/tasks/ahc055_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Weakpoint",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc055/ys4u9l6aru.zip",
+        "https://img.atcoder.jp/ahc055/ys4u9l6aru_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.909524+00:00",
+      "source_sha256": "ac3da04c10e9aba58b60aaa2125f257e0ca4f753df1016d040a5266282c23f93",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "resource-constrained attack sequence; weapon unlocks",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc056",
+      "number": 56,
+      "task_url": "https://atcoder.jp/contests/ahc056/tasks/ahc056_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Grid Turing Robot",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc056/zUbWUSnS.zip",
+        "https://img.atcoder.jp/ahc056/zUbWUSnS_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc056/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.932020+00:00",
+      "source_sha256": "d64a6a6facc84e13e64dfecde5619dad77a004081d717b8b608dfe75670ccc1a",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "program_synthesis",
+      "representation_hint": "grid colors and transition rules; ordered destinations",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc057",
+      "number": 57,
+      "task_url": "https://atcoder.jp/contests/ahc057/tasks/ahc057_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Molecules",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc057/BJTm8xSg.zip",
+        "https://img.atcoder.jp/ahc057/BJTm8xSg_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.928924+00:00",
+      "source_sha256": "c07053c790ca878f65ce4f3f8b2cb13c01de4b0d65de3db7d73ce0c12e7309ac",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "timed bonds between moving clusters; velocity updates",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc058",
+      "number": 58,
+      "task_url": "https://atcoder.jp/contests/ahc058/tasks/ahc058_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Apple Incremental Game",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc058/UpvAVdx6.zip",
+        "https://img.atcoder.jp/ahc058/UpvAVdx6_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.936294+00:00",
+      "source_sha256": "36fa25279db6e82936061387bdbd8f7e68fa3b17ea174f3d6a2ee3a812706fad",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "machine-upgrade schedule; compound production",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc059",
+      "number": 59,
+      "task_url": "https://atcoder.jp/contests/ahc059/tasks/ahc059_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Stack to Match Pairs",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc059/b8ckwh7N.zip",
+        "https://img.atcoder.jp/ahc059/b8ckwh7N_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.946629+00:00",
+      "source_sha256": "0723c445586ba972b33933419b81a41a48c69966bc39224f94e8fbfebd0a5438",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "card pickup/drop route; stack cancellation",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc060",
+      "number": 60,
+      "task_url": "https://atcoder.jp/contests/ahc060/tasks/ahc060_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Ice Cream Collection",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc060/wX0NuJxV.zip",
+        "https://img.atcoder.jp/ahc060/wX0NuJxV_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.940272+00:00",
+      "source_sha256": "3d0612191ee5f4bd5cad005398c6f8ecb55d65e7189997ed1a04040590268a34",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "graph walk and flavor choices; inventory diversity",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc061",
+      "number": 61,
+      "task_url": "https://atcoder.jp/contests/ahc061/tasks/ahc061_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Multi-Player Territory Game",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc061/N52XwIfp.zip",
+        "https://img.atcoder.jp/ahc061/N52XwIfp_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc061/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.971443+00:00",
+      "source_sha256": "a0ddd012fc9ecd789b6948f85065b9c4d788fe77919d50ea292709ddafbf5df0",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_opponent_parameters_and_randomness",
+      "family": "reactive_control",
+      "representation_hint": "territory-game policy against AI players",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc062",
+      "number": 62,
+      "task_url": "https://atcoder.jp/contests/ahc062/tasks/ahc062_a?lang=en",
+      "fetch_status": "verified",
+      "title": "King's Tour",
+      "time_limit_seconds": 3.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc062/u5OpcTjC.zip",
+        "https://img.atcoder.jp/ahc062/u5OpcTjC_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.943545+00:00",
+      "source_sha256": "8d96d95d2c52b3b4441418f639646dc8ed2c882ff7979946f62c18f38cf9ef4f",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "Hamiltonian king-move path; position-weighted value",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc063",
+      "number": 63,
+      "task_url": "https://atcoder.jp/contests/ahc063/tasks/ahc063_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Colorful Ouroboros",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc063/EbfTtMTp.zip",
+        "https://img.atcoder.jp/ahc063/EbfTtMTp_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc063/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.953050+00:00",
+      "source_sha256": "5b8bdcdc9995b009a8c761c431e4ad2d9f182b5c3f18aea2e42ab73c0f5728e5",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "snake motion; colored food and body sequence",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc064",
+      "number": 64,
+      "task_url": "https://atcoder.jp/contests/ahc064/tasks/ahc064_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Non-Crossing Railcar Rearrangement",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc064/fLqO0Ras.zip",
+        "https://img.atcoder.jp/ahc064/fLqO0Ras_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.958715+00:00",
+      "source_sha256": "20c10ba1e2932f569f8df9793670275c9928c5d32aec41313e5328a75a314da1",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "parallel non-crossing railcar transfers",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc065",
+      "number": 65,
+      "task_url": "https://atcoder.jp/contests/ahc065/tasks/ahc065_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Conveyor Design",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc065/b8iUCXAV.zip",
+        "https://img.atcoder.jp/ahc065/b8iUCXAV_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.967651+00:00",
+      "source_sha256": "c2ec836cf75178d8ec65a8dc45fa83004710a101e178d84760ba288ff5f2c0f7",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "program_synthesis",
+      "representation_hint": "conveyor-cycle design and ordered extraction program",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc066",
+      "number": 66,
+      "task_url": "https://atcoder.jp/contests/ahc066/tasks/ahc066_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Macro Controller",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc066/O25rQjiK.zip",
+        "https://img.atcoder.jp/ahc066/O25rQjiK_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc066/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.981473+00:00",
+      "source_sha256": "5857cd55ce91b1720cccdd925f3aa0aceccfaa4e8e6c1e7b496b78327c2327b4",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "program_synthesis",
+      "representation_hint": "robot route plus reusable macro encoding",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc067",
+      "number": 67,
+      "task_url": "https://atcoder.jp/contests/ahc067/tasks/ahc067_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Castle Renovation with Linked Doors",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc067/BpPfrS30.zip",
+        "https://img.atcoder.jp/ahc067/BpPfrS30_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.975540+00:00",
+      "source_sha256": "1a5c63810a6dd09c3875bf32a8b4648f2e6c3123d1dbe74f2dc431ecd44fc92f",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "network_design",
+      "representation_hint": "door/switch placement; maximize shortest valid hero path",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc068",
+      "number": 68,
+      "task_url": "https://atcoder.jp/contests/ahc068/tasks/ahc068_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Rectangle Swap",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc068/FCpa2O61.zip",
+        "https://img.atcoder.jp/ahc068/FCpa2O61_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:38.005677+00:00",
+      "source_sha256": "6a13ad6e8a0943e8111cbabe94f64bd5ad8148dbc6d8475440fd2eca132c8e96",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "wall-respecting rectangle-swap sorting sequence",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc069",
+      "number": 69,
+      "task_url": "https://atcoder.jp/contests/ahc069/tasks/ahc069_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Picnic",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc069/AdcJXWH4.zip",
+        "https://img.atcoder.jp/ahc069/AdcJXWH4_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc069/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:37.994526+00:00",
+      "source_sha256": "c65310ff407f482b69a1f0b73841cd8595ec79cdeefdf6dfa0f65791271452f6",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_future",
+      "family": "reactive_control",
+      "representation_hint": "arriving groups; connected region allocation and relocation",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc070",
+      "number": 70,
+      "task_url": "https://atcoder.jp/contests/ahc070/tasks/ahc070_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Ward the Village",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc070/f4sYgUzY.zip",
+        "https://img.atcoder.jp/ahc070/f4sYgUzY_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:37.989304+00:00",
+      "source_sha256": "05bfa2856135ab6747970e392ec4b79603a70072e37cb7e7f876f06c7115bf50",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "program_synthesis",
+      "representation_hint": "movement-generator selection and talisman placement order",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc071",
+      "number": 71,
+      "task_url": "https://atcoder.jp/contests/ahc071/tasks/ahc071_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Brick Cover",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc071/Wfu7FwbO.zip",
+        "https://img.atcoder.jp/ahc071/Wfu7FwbO_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:38.013306+00:00",
+      "source_sha256": "a55976e17741d7f895a4853dc73f4cc2b5dff2de11d1fd40c5fef8f615a40db2",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "geometric_layout",
+      "representation_hint": "supported horizontal brick cover; discrete costs",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc072",
+      "number": 72,
+      "task_url": "https://atcoder.jp/contests/ahc072/tasks/ahc072_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Somersault Slimes",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc072/BrsBAXF2.zip",
+        "https://img.atcoder.jp/ahc072/BrsBAXF2_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc072/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:38.010416+00:00",
+      "source_sha256": "2d8058fdee4a7d135db255b1ecbb2f9cbb8e0ab6b7a59f86c3965306117b9fdf",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "state_space_planning",
+      "representation_hint": "slime-stack jumps; reversal/capacity and destination colors",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc073",
+      "number": 73,
+      "task_url": "https://atcoder.jp/contests/ahc073/tasks/ahc073_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Circles of Inversion",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc073/A21qfZSs.zip",
+        "https://img.atcoder.jp/ahc073/A21qfZSs_windows.zip"
+      ],
+      "seed_urls": [],
+      "fetched_at_utc": "2026-11-21T09:21:38.000348+00:00",
+      "source_sha256": "5a01c81a4bc9a42aa147e4d3c34413539fd3419cb17d08fcbda8b7da82a69929",
+      "interactive_text_marker": false,
+      "classification_status": "reviewed_inference",
+      "interaction": "offline",
+      "uncertainty": "deterministic",
+      "family": "path_routing",
+      "representation_hint": "initial circle positions plus walk/teleport sequence",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    },
+    {
+      "contest_id": "ahc074",
+      "number": 74,
+      "task_url": "https://atcoder.jp/contests/ahc074/tasks/ahc074_a?lang=en",
+      "fetch_status": "verified",
+      "title": "Layered Barcode Display",
+      "time_limit_seconds": 2.0,
+      "memory_limit_mib": 1024,
+      "tool_urls": [
+        "https://img.atcoder.jp/ahc074/YAAu43G9.zip",
+        "https://img.atcoder.jp/ahc074/YAAu43G9_windows.zip"
+      ],
+      "seed_urls": [
+        "https://img.atcoder.jp/ahc074/seeds.txt"
+      ],
+      "fetched_at_utc": "2026-11-21T09:21:38.020397+00:00",
+      "source_sha256": "81fc091c2a0234038c58358e6e0d409ccbdd7a7edf7aa26bf343706252d458ad",
+      "interactive_text_marker": true,
+      "classification_status": "reviewed_inference",
+      "interaction": "online",
+      "uncertainty": "hidden_future",
+      "family": "reactive_control",
+      "representation_hint": "sheet designs before orders; causal stack-edit policy",
+      "classification_basis": "Official Problem Statement and Input/Output; labels are research interpretation, not official taxonomy."
+    }
+  ]
+}

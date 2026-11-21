@@ -70,4 +70,7 @@ python3 ~/kyopro/ahc/tune.py T0=1:1000:log T1=0.01:10:log TL=500 -s 0-29 -n 50
 - [過去AHCの20事例と出典](docs/02-patterns.md)
 - [4時間の進め方・診断表・学習の位置づけ](docs/03-execution.md)
 - [このテンプレとの対応・移植時の注意点](docs/04-template-map.md)
+- [HTTF本選への準備と、AIを閉じて行う3回の練習](docs/05-httf-preparation.md)
+- [時間切れでも完成解を返す修正と回帰確認](docs/06-anytime-fixes.md)
+- [共通ソルバーの実験結果・順位比較](lab/docs/top100-results.md)
 

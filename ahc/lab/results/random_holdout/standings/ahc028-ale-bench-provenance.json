@@ -1,0 +1,104 @@
+{
+  "problem": "ahc028",
+  "retrieved_at_utc": "2026-11-21T10:27:54.913310+00:00",
+  "dataset": {
+    "name": "ALE-Bench",
+    "publisher": "Sakana AI; officially provided by AtCoder Inc.",
+    "dataset_card_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench",
+    "dataset_card_ref": "turn672832041view0",
+    "archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc028.zip",
+    "archive_bytes": 146322,
+    "archive_sha256": "7bc6df6d9f1b97c57d2a540f9c286d2acc7374775fef712b37f4923bda378035",
+    "license": "CC BY-ND 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "attribution": "ALE-Bench: A Benchmark for Long-Horizon Objective-Driven Algorithm Engineering, Yuki Imajuku et al., Sakana AI and AtCoder, 2025; dataset officially provided by AtCoder Inc."
+  },
+  "unchanged_extractions": [
+    {
+      "archive_member": "ahc028//data.json",
+      "path": "results/random_holdout/standings/ahc028-ale-bench-data.json",
+      "bytes": 7041,
+      "sha256": "256d2eff3f4c7056fd9b20f73ddb5fc27d679c7c1f044853e05bac581a247e03",
+      "byte_identical_to_archive_member": true
+    },
+    {
+      "archive_member": "ahc028//standings_scores.csv",
+      "path": "results/random_holdout/standings/ahc028-ale-bench-standings_scores.csv",
+      "bytes": 9345,
+      "sha256": "0943118c22cc77ecdbf1923a95f980845899ab3c7f95bb9a64db59798c08ee5c",
+      "byte_identical_to_archive_member": true
+    },
+    {
+      "archive_member": "ahc028//performance.csv",
+      "path": "results/random_holdout/standings/ahc028-ale-bench-performance.csv",
+      "bytes": 7096,
+      "sha256": "c3e048b8e8c0f96f9a46a8185a03b213ad30c576deb4bcc391da56c571fb33b2",
+      "byte_identical_to_archive_member": true
+    }
+  ],
+  "private_seed_strings": {
+    "path": "results/random_holdout/standings/ahc028-ale-private-seeds-strings.json",
+    "sha256": "a0e22085ef232f292b1474f68570adcc1501f34556958c35f2d1cf69610bc1de",
+    "count": 150,
+    "method": "Parse raw data.json with Python arbitrary-precision integers; convert each integer to a decimal string in the original order. No seed value is rounded. Pass strings directly to the WebAssembly generator; never JSON.parse raw u64 numeric seeds in JavaScript.",
+    "first_three": [
+      "12575676911858899941",
+      "11104025685680003123",
+      "8453616666978337633"
+    ]
+  },
+  "seed_metadata": {
+    "public_count": 50,
+    "public_first_three": [
+      0,
+      1,
+      2
+    ],
+    "private_count": 150,
+    "private_lite_identical": true
+  },
+  "original_contest_case_identity": {
+    "confirmed_by_primary_source": true,
+    "paper_url": "https://arxiv.org/html/2506.09050v2",
+    "paper_section": "Appendix A.2.2 Actions, Submission",
+    "paper_ref": "turn736757895view0",
+    "evidence_paraphrase": "The paper explicitly states that the full benchmark private evaluation uses the identical test-case set as the original contest private leaderboard. This AHC028 package supplies 150 private seeds.",
+    "scope": "Identical original input cases; local CPU speed and execution environment can still differ from the original contest."
+  },
+  "generator_version_check": {
+    "original_official_archive_url": "https://img.atcoder.jp/ahc028/fWRno7xB.zip",
+    "original_official_archive_sha256": "16fda683fa619a2082686403ddfd8a54817d5f73d0bc0244babf577aba0d51e0",
+    "files": [
+      {
+        "member": "tools/src/lib.rs",
+        "byte_identical": true,
+        "sha256": "921d0e81b88b33c8484ba5b775ed49adad3c391906b7905fc38a58484297fdca"
+      },
+      {
+        "member": "tools/Cargo.toml",
+        "byte_identical": true,
+        "sha256": "c2e8255b758274679768bd4b61c083d1caef7688fff6d00922585497e3ddf645"
+      },
+      {
+        "member": "tools/Cargo.lock",
+        "byte_identical": true,
+        "sha256": "8dcaaccdfee6395e93eb2b6be560c851bacd7a954dfbd3315875b5b9388b455a"
+      }
+    ],
+    "gen_function_sha256": "ca0633005c53cb7d790e9866dc23d9e75fbd7d0d43e8348684a1d3fdbce93a9b",
+    "ale_wasm_member": "ahc028//visualization_server/fWRno7xB_bg.wasm",
+    "ale_wasm_sha256": "0e3cba2715b1c20e5101af66f3a6ce01856f62ed7a9561980aa99bc9002152fd"
+  },
+  "original_results_corroboration": {
+    "url": "https://atcoder.jp/contests/ahc028/results/json",
+    "path": "results/random_holdout/standings/ahc028-results.json",
+    "sha256": "b8cd35eff3819a4f6c37306ba6c1a9e4002b50506b315c08a83535f31cfbe520",
+    "records": 1874,
+    "all_curve_ranks_present_in_official_results": true,
+    "note": "Official public results JSON has user ranks and performances but no score values; do not treat it alone as a score source."
+  },
+  "research_protocol": {
+    "adapter_frozen_at_utc": "2026-11-21T10:17:45Z",
+    "note": "Scores, rank curves and private seeds were accessed only after the adapter and generic engine were frozen. This is post-hoc evaluation/calibration, not a claim of running the full official ALE-Bench agent protocol. No algorithm changes were made using these data."
+  }
+}

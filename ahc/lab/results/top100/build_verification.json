@@ -1,0 +1,64 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "builds": [
+    {
+      "problem": "ahc028",
+      "source": "specialized/ahc028.cpp",
+      "compile_command": [
+        "taskset",
+        "-c",
+        "0",
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "-DNDEBUG",
+        "specialized/ahc028.cpp",
+        "-o",
+        "/workspace/scratch/de673304bade/ahc-lab/tmp/top100-rebuild/ahc028"
+      ],
+      "recorded_binary": "bin/ahc028-top100",
+      "recorded_binary_sha256": "077f77e376cf0ead0ee8ffdeab6cf1b7cab342a0254dee87b2b41661fd4a327a",
+      "rebuilt_binary_sha256": "077f77e376cf0ead0ee8ffdeab6cf1b7cab342a0254dee87b2b41661fd4a327a",
+      "identical": true
+    },
+    {
+      "problem": "ahc042",
+      "source": "specialized/ahc042.cpp",
+      "compile_command": [
+        "taskset",
+        "-c",
+        "1",
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "-DNDEBUG",
+        "specialized/ahc042.cpp",
+        "-o",
+        "/workspace/scratch/de673304bade/ahc-lab/tmp/top100-rebuild/ahc042"
+      ],
+      "recorded_binary": "bin/ahc042-beam",
+      "recorded_binary_sha256": "228bd957a12598dc7269db4ceab2c60cabadc20e7602e4eabc1e212c7d00d608",
+      "rebuilt_binary_sha256": "228bd957a12598dc7269db4ceab2c60cabadc20e7602e4eabc1e212c7d00d608",
+      "identical": true
+    },
+    {
+      "problem": "ahc051",
+      "source": "submissions/top100_ahc051.cpp",
+      "compile_command": [
+        "taskset",
+        "-c",
+        "2",
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "submissions/top100_ahc051.cpp",
+        "-o",
+        "/workspace/scratch/de673304bade/ahc-lab/tmp/top100-rebuild/ahc051"
+      ],
+      "recorded_binary": "bin/ahc051-top100",
+      "recorded_binary_sha256": "988c9c35da5feb147e0e491f7b470c3ed7fb4c7258d63773967f6e52b4822737",
+      "rebuilt_binary_sha256": "988c9c35da5feb147e0e491f7b470c3ed7fb4c7258d63773967f6e52b4822737",
+      "identical": true
+    }
+  ]
+}

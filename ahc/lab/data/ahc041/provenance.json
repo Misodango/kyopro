@@ -1,0 +1,408 @@
+{
+  "source_url": "https://img.atcoder.jp/ahc041/m0Bwp9WL.zip",
+  "archive_sha256": "8ff26edd91a700f08a4798a997a559b60f37d1a32217bfbaf63b8122bcec1386",
+  "archive_size_bytes": 1450011,
+  "description": "Official bundled pregenerated test inputs, unchanged. Filename numbers are the official bundle labels.",
+  "files": [
+    {
+      "filename": "0000.txt",
+      "sha256": "ba37780cb4b7f1fdfb1ba528d5d8e3c31ce016d97de858382bf20b877fab7afb"
+    },
+    {
+      "filename": "0001.txt",
+      "sha256": "72949db8e6bd9c2a8a13dabd3b124dfef74fe4ade47ff51199d730c6c979d057"
+    },
+    {
+      "filename": "0002.txt",
+      "sha256": "0cf64c5463e1a76bc9a680f95bb0b9e2384a5f88e2882a2d8fb28956160b4b6e"
+    },
+    {
+      "filename": "0003.txt",
+      "sha256": "6d7c6816bbc34f73196bd851d22c0d3da26dc3db45bbbff6ec084cf498312f5a"
+    },
+    {
+      "filename": "0004.txt",
+      "sha256": "27439f84670cc7b4a963b68ea00009442ba82c65465fc1904ebc162d032f0fc0"
+    },
+    {
+      "filename": "0005.txt",
+      "sha256": "12ef2f7dfb348885fe142531f0fc5197da7409886f6122cfe2b5050f2461d694"
+    },
+    {
+      "filename": "0006.txt",
+      "sha256": "512c952d7bb66888bfec41d594052f2a03adbb7e62b10595092377737ca1cb30"
+    },
+    {
+      "filename": "0007.txt",
+      "sha256": "eeaa9c3e05112c3a902e08d3a8550b910c65cbcceb0c0ed6ad47cd1443320264"
+    },
+    {
+      "filename": "0008.txt",
+      "sha256": "50542366403486f9ed9a21939b34fdca96fbb521f45f53abc92871a249b175a6"
+    },
+    {
+      "filename": "0009.txt",
+      "sha256": "7a49a56d0be44e909b9838c8585f1d13b57e6091bd05be3b1acf598f1c5f1654"
+    },
+    {
+      "filename": "0010.txt",
+      "sha256": "fd99c9ebfb659317e2c83be98aa58c8bc33df80c5619037ae5d4085069c64a93"
+    },
+    {
+      "filename": "0011.txt",
+      "sha256": "69fbdaec43837c295fb77d49671c13e7800e9dfafaa958a4a298597c47064dd3"
+    },
+    {
+      "filename": "0012.txt",
+      "sha256": "f3d1a7ef94a387085843b28cf48c92bbeb56d24ec3ea95cbf6f54f901bee7d61"
+    },
+    {
+      "filename": "0013.txt",
+      "sha256": "8097f85e9d945cd3546e8172449ea64231a2e2666c7b6a7901e2c3f7ca44ac85"
+    },
+    {
+      "filename": "0014.txt",
+      "sha256": "460798799dc72132adede282a9a77cd58ca736fc92e92263a18d3a85af359313"
+    },
+    {
+      "filename": "0015.txt",
+      "sha256": "5fc686941bd809cb91248321f14601352dfc5a011e0e4a0a0b94aae8d68ca773"
+    },
+    {
+      "filename": "0016.txt",
+      "sha256": "fb6cf9354cfb58bd6579a805268033f584244fef4de70b144388e10592410d20"
+    },
+    {
+      "filename": "0017.txt",
+      "sha256": "bb617703c7cf9dc62284048b088027bcb98811c1179764eeb79f8788310aec93"
+    },
+    {
+      "filename": "0018.txt",
+      "sha256": "e92dfee9cd07e967e6f9526758032c92666f7a7b3e8aae6324f46bed94eb63f7"
+    },
+    {
+      "filename": "0019.txt",
+      "sha256": "71963b6833a3c7c262950b552cf5db3415d2dd6b7c6deeb5ed7f244644ba952d"
+    },
+    {
+      "filename": "0020.txt",
+      "sha256": "e8615b25e441ebc555bfc821eb428d974bcd8ee916e192ea2d8996ce2648d326"
+    },
+    {
+      "filename": "0021.txt",
+      "sha256": "d6cb5e57201fdda5016c299f048861cd05a920ca4ae6e1c2e5df6e93d449570c"
+    },
+    {
+      "filename": "0022.txt",
+      "sha256": "fab36e43c7cf239f53e18fc5f4b5878b01528282d690dbb6af44b717968a7d3f"
+    },
+    {
+      "filename": "0023.txt",
+      "sha256": "c15499fb0931ff2e1e1af76e2354c3099899aac480b63d11934ebd60d81515bc"
+    },
+    {
+      "filename": "0024.txt",
+      "sha256": "82a1238a66c4e8d5057dfc9d9cd0b0a5a8274bb821c360242ba6314cc62d8e85"
+    },
+    {
+      "filename": "0025.txt",
+      "sha256": "d5777181d5428eefbdf587d25466904ed67197bb180f92c1f7dd4ad046566b20"
+    },
+    {
+      "filename": "0026.txt",
+      "sha256": "d6132c7464329a877babce1a8a8d3e5d0c83bbfee0d7b857f11ae6f70aee7997"
+    },
+    {
+      "filename": "0027.txt",
+      "sha256": "d25c07dc78e57d85ed8d714486fec9af490c6e11f5dc6f97757942dfe02d52ef"
+    },
+    {
+      "filename": "0028.txt",
+      "sha256": "ca095e87bedafb5372926e5c2ef251e463440395a361fdc6a4be8c95dfcee169"
+    },
+    {
+      "filename": "0029.txt",
+      "sha256": "a8c7e3aad5e72eea69590cd448a7321bad972556f812a501dff1bbda238f7d7a"
+    },
+    {
+      "filename": "0030.txt",
+      "sha256": "97ad466b6795e3a0e9ce85ff4208d3ec9b3a1d1b57177ba7e4bb0a445ad31b1e"
+    },
+    {
+      "filename": "0031.txt",
+      "sha256": "fededda933cf03fd116e5bf1573bfb99d08dcfaff3a9c30f6fab702784e08194"
+    },
+    {
+      "filename": "0032.txt",
+      "sha256": "cab790579a2c52ba788c509c85f836310f4e9a1a9a87d90fd7f737434e9943ce"
+    },
+    {
+      "filename": "0033.txt",
+      "sha256": "f61d9873297bd74157f446486dcb675b9e53bb4fb73dd41fd5a45055e866cd7f"
+    },
+    {
+      "filename": "0034.txt",
+      "sha256": "ff02d1692109eeb8894251efb9eeccf34d1c3bf8d903b4115661a2bcbcd08f0d"
+    },
+    {
+      "filename": "0035.txt",
+      "sha256": "4bdb00c706ad9e5b572214430e370c8cb7ace4a8e174f76bf7061eb2e5f3c105"
+    },
+    {
+      "filename": "0036.txt",
+      "sha256": "63e0a9b2dba0ef7ea0ecf10c92710cea521d04b0dc6ecdc8f504eeb87ae137b1"
+    },
+    {
+      "filename": "0037.txt",
+      "sha256": "ffd1cd64074e81228643d251cdc036e953a8edbedecd726bbb3845334b43f0fd"
+    },
+    {
+      "filename": "0038.txt",
+      "sha256": "1459832ffd173ad44e4d051259507fc3a58c86c9b6440125e48c7559f72c2088"
+    },
+    {
+      "filename": "0039.txt",
+      "sha256": "8b94f57be9e355082d39c14e11bfacd333ed7b12925c8b33b27f87d9a9542b53"
+    },
+    {
+      "filename": "0040.txt",
+      "sha256": "1bc3e892f60790a9c18bdf3ad2d9693b56bac9cc868d31076f8b53923ac1ea3d"
+    },
+    {
+      "filename": "0041.txt",
+      "sha256": "a9ba23385fa9bb3e564bd5e37e6b549e037ffe0a3dae6844a5f7f25a4dc4f9b5"
+    },
+    {
+      "filename": "0042.txt",
+      "sha256": "da142c90446780705946bc4cfd358b43a2472194e8f0ec9b2d85d628ca11fa8b"
+    },
+    {
+      "filename": "0043.txt",
+      "sha256": "647af8f3499f7e47f081ef9f90a0177002bd4bf1d9da0f6713c2180d4327a08d"
+    },
+    {
+      "filename": "0044.txt",
+      "sha256": "64acc00214c762ce714725271c71b7fef668fad0b81974d7293da57c71dd1339"
+    },
+    {
+      "filename": "0045.txt",
+      "sha256": "86140c10eda0310f11f968ca0e104eb8503284c64aa75e8e43bfbd8c3ca41a26"
+    },
+    {
+      "filename": "0046.txt",
+      "sha256": "c43c41f9c3ed3792b6c60fa86e5fcfb6de39183d23161a042f0ec8278a0ee7a5"
+    },
+    {
+      "filename": "0047.txt",
+      "sha256": "242f9733a9c6ee08d0aba42da944c9163ee7ec7739373489e28f72adf1d3729a"
+    },
+    {
+      "filename": "0048.txt",
+      "sha256": "f43749a129947dcd4c1d52ba997a2682ce9c94f4c5ac92dc2782f21ff0757c5e"
+    },
+    {
+      "filename": "0049.txt",
+      "sha256": "c98a7e57dbaac22c098144206a3cec2c527fba83679a06e3340e43a4a02dcc3d"
+    },
+    {
+      "filename": "0050.txt",
+      "sha256": "490bf75ee2ecade11e312ebdc437696a91b06dbfa03eb56e2f20ccad9b1b5743"
+    },
+    {
+      "filename": "0051.txt",
+      "sha256": "9a6bad54c970ac8f99c876c1f9b818d62929bf5011ba3deca930a9a428cce726"
+    },
+    {
+      "filename": "0052.txt",
+      "sha256": "96406602e45f54aef1838062d6b275aeb125499be51f27a9881772f29f330630"
+    },
+    {
+      "filename": "0053.txt",
+      "sha256": "4d4dcb6d7e537abf2187d2a3689cc89c3f27a158f8dbf3402d4726ac06c39270"
+    },
+    {
+      "filename": "0054.txt",
+      "sha256": "c8af0b72e8e72055a8e2bec189d5d461c49433b5a1f2fdeb339098762f294701"
+    },
+    {
+      "filename": "0055.txt",
+      "sha256": "17be93159d14405039ba22abec56977828e3f084efe6c6df08afd6b162531025"
+    },
+    {
+      "filename": "0056.txt",
+      "sha256": "a02bc51b839cea48b8db8fde000fb44c783e36e024dbe69cfcb9c21b3031e0ca"
+    },
+    {
+      "filename": "0057.txt",
+      "sha256": "77c6919d810c82943cc45083b653c339f5495cd055bea86dbf58ce48a1592116"
+    },
+    {
+      "filename": "0058.txt",
+      "sha256": "cc46163ebd0e8c03a2af96b0c1d8a95e4a2b381628bf5f5a9a7ded8d2f10d5bb"
+    },
+    {
+      "filename": "0059.txt",
+      "sha256": "4338439e3f29957b7e4bb6500f19f0c35a2e5cb5b4dfc392fb435870b5ef1ac0"
+    },
+    {
+      "filename": "0060.txt",
+      "sha256": "dfe529b9cbd46fb5b0ce4526d258010487753b6813e9a0a9a43b84af20cc2303"
+    },
+    {
+      "filename": "0061.txt",
+      "sha256": "a653f78ca38c20e10bddcd1a8a8b16ff7d7d097169ea7dc3ec130872fc2c38a0"
+    },
+    {
+      "filename": "0062.txt",
+      "sha256": "54cd4c2fc46f5d016ffb5feead159da6bb59f9863f967891be8dc1bcd03936dd"
+    },
+    {
+      "filename": "0063.txt",
+      "sha256": "566d882e5a1e96e63bdb168ec6f55b0ff8083d6b814c7f354cc9ee44916028fe"
+    },
+    {
+      "filename": "0064.txt",
+      "sha256": "dde4f2de0e604666c88ae1d6492f812b1827f9676cc4c82a98ab8e8946087424"
+    },
+    {
+      "filename": "0065.txt",
+      "sha256": "90127f2b4ba0a942792b59d22a08413f7e9deeea8ed70348fe2ae99722370365"
+    },
+    {
+      "filename": "0066.txt",
+      "sha256": "eb378b6799f45151533aa732dedd1110632912c8926cf2f39c98c160daa04785"
+    },
+    {
+      "filename": "0067.txt",
+      "sha256": "4dc9960ef07a09e239065e8c5e7b7f6a68690b9b53ab8c45e66744bad6ecad59"
+    },
+    {
+      "filename": "0068.txt",
+      "sha256": "6bc5d17ecc5ac957684761b88354b08f3e48e83599c85e8dc27baeee5d847591"
+    },
+    {
+      "filename": "0069.txt",
+      "sha256": "dae0d2081901d800e8e4a671ba6d45b60068727d5ee6ff14f5fdaae0824ff0bc"
+    },
+    {
+      "filename": "0070.txt",
+      "sha256": "bd0efc216cffb2570d0b3c74b953af969c451d610b040d82234a79b67d85179b"
+    },
+    {
+      "filename": "0071.txt",
+      "sha256": "47023b19e82f28eeebd02f37ebee773111d61ccde08002a9602a0444219d8c50"
+    },
+    {
+      "filename": "0072.txt",
+      "sha256": "2ba87db555b0d1638ba624df164da24b512d161dccdf4ed4e5fb67a4d73f7c6d"
+    },
+    {
+      "filename": "0073.txt",
+      "sha256": "3c6932d1cc7698592bd869517bd3489f0e772b98e80d72a01ddfa6d8da569909"
+    },
+    {
+      "filename": "0074.txt",
+      "sha256": "54c701a97b6d2882d22f05bd36a8c92c969c8a574c884ce3ec371f14bd2a92c4"
+    },
+    {
+      "filename": "0075.txt",
+      "sha256": "a4287ca7b91506862db85d0271465c83d5c7c83dc0c4257dcedecb3a96d096b5"
+    },
+    {
+      "filename": "0076.txt",
+      "sha256": "873f596b056b6442b925bf37bef433278505dc03919579171bae9ffce545bf6b"
+    },
+    {
+      "filename": "0077.txt",
+      "sha256": "eb4f62e696cbdc76ffff3c54953546c7f1f2b539fa6815332675db48ead95abc"
+    },
+    {
+      "filename": "0078.txt",
+      "sha256": "0f463a413548c676e40736ca0eee2a3e21aa870c3612137f823db1e6272ca556"
+    },
+    {
+      "filename": "0079.txt",
+      "sha256": "6c4c16914b2e3317bae5affe4202ba242a1d7ac25ca90ba5e049d1e6267841e0"
+    },
+    {
+      "filename": "0080.txt",
+      "sha256": "801ee74c24c76ba51e03488879eb56b2b54c5d31ad021b97f36339660382032b"
+    },
+    {
+      "filename": "0081.txt",
+      "sha256": "22d1b76e0d22ee2aa1bd4e0201a4ae01806236ef9e7303f7913f2ef2d5339f64"
+    },
+    {
+      "filename": "0082.txt",
+      "sha256": "f656a6cdedba799ec59fddcd45182b6c2afcd8fde01f1b3dc27ba494412d79a6"
+    },
+    {
+      "filename": "0083.txt",
+      "sha256": "c18c283f91597d942492f62a92eadd2aeee6f64ff6577651c9c28f479e85bc51"
+    },
+    {
+      "filename": "0084.txt",
+      "sha256": "976a6cb99f82aa6d5ab0aa21dddb2c1bbcb4002ae94a5a9de132705b3ce0c452"
+    },
+    {
+      "filename": "0085.txt",
+      "sha256": "d3bf4c7af81e2d91dc0f53b609cf4498bd957491646ec036d21b2e9929f281a8"
+    },
+    {
+      "filename": "0086.txt",
+      "sha256": "0fe30c1c1d301d8066365049649e7fa7055193ce5bb3d5995c35cb07e1c088f4"
+    },
+    {
+      "filename": "0087.txt",
+      "sha256": "aa1d9faafb86d0a828881df5309ef2413d4e467ac63582705d6e52f38364c116"
+    },
+    {
+      "filename": "0088.txt",
+      "sha256": "befab2777dad8e7de79fb38d506a32667ba45a3238845f42c0f95525d107c187"
+    },
+    {
+      "filename": "0089.txt",
+      "sha256": "24569f93241b1c05002bf573085d95d2f24e0c59695748ae78073df5295a9d92"
+    },
+    {
+      "filename": "0090.txt",
+      "sha256": "65d71bdf5f3f2513ad8d1600949df2415c5eb384269e379261641868937aea11"
+    },
+    {
+      "filename": "0091.txt",
+      "sha256": "ccf46102ec68111fea549f974ee2d82f9ac58025bc09d762cf8de1c127115597"
+    },
+    {
+      "filename": "0092.txt",
+      "sha256": "5b6015b3944ac6109d975946bb6257437b4fd4ba4d17846b54361237f90a9c13"
+    },
+    {
+      "filename": "0093.txt",
+      "sha256": "afddd63728975fb38531cc59685da5914fec37b72f5b4a610fa611c1c59610b4"
+    },
+    {
+      "filename": "0094.txt",
+      "sha256": "a62e6a9d923bb183c0e0177257596f1cb0ea1587f597d26549d63c57721737ab"
+    },
+    {
+      "filename": "0095.txt",
+      "sha256": "69b1870674b0384f044e2697894b1a91f7ad788178d0ee5640b1e430221a6b15"
+    },
+    {
+      "filename": "0096.txt",
+      "sha256": "31dc3aec0f9e47ff5fbe42205db1651b79ad76d330041774888b841dc18dbda2"
+    },
+    {
+      "filename": "0097.txt",
+      "sha256": "7888c0de8c3341979f1cd5d6fce214105d6572ca09963345c2a985c0e996dc09"
+    },
+    {
+      "filename": "0098.txt",
+      "sha256": "efae11bfec09a8d0a931becc68aa6e55a3b7780df2c11bbda12b800cbab7210b"
+    },
+    {
+      "filename": "0099.txt",
+      "sha256": "8ce779abb02e9334746f3adeb0c5de4699cacfc19b1bbb68a938b25a3672b5ec"
+    }
+  ]
+}

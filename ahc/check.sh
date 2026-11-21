@@ -7,7 +7,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 ROOT=..
 OUT=build
 mkdir -p "$OUT"
-FLAGS="-std=c++20 -Wall -Wextra -Werror -I $ROOT/ac-library -I $ROOT/include -DLOCAL"
+# 既存の補助ヘッダーはsystem includeとし、テンプレート本体の警告をerrorにする。
+# debug_print.hppの古いマクロは新しいGCCのexpansion-to-defined警告を出す。
+FLAGS="-std=c++20 -Wall -Wextra -Werror -isystem $ROOT/ac-library -isystem $ROOT/include -DLOCAL"
 
 for name in sa beam chokudai; do
   # テンプレの `// clang-format on` までを残して、その下にスニペットを貼る
@@ -20,4 +22,5 @@ for name in sa beam chokudai; do
     "$OUT/$name.cpp" -o "$OUT/${name}_san"
   "$OUT/${name}_san" >/dev/null
 done
+python3 check_anytime.py
 echo "check: ALL OK"

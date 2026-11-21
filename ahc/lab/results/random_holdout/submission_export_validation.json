@@ -1,0 +1,26 @@
+[
+  {
+    "problem": "ahc028",
+    "compiled": true,
+    "development_case": "0001",
+    "valid": true,
+    "score": 6967,
+    "timing_comparison": false
+  },
+  {
+    "problem": "ahc042",
+    "compiled": true,
+    "development_case": "0001",
+    "valid": true,
+    "score": 2963,
+    "timing_comparison": false
+  },
+  {
+    "problem": "ahc051",
+    "compiled": true,
+    "development_case": "0001",
+    "valid": true,
+    "score": 703291445,
+    "timing_comparison": false
+  }
+]

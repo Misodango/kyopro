@@ -1,0 +1,195 @@
+{
+  "contest": "ahc042",
+  "created_utc": "2026-11-21T10:21:31.103376+00:00",
+  "purpose": "Score-to-final-rank calibration only. No algorithm, source-code, or reference-solution information was used to change the already frozen solver.",
+  "official_result_source": {
+    "url": "https://atcoder.jp/contests/ahc042/results/json",
+    "local_file": "results/random_holdout/standings/ahc042-results.json",
+    "sha256": "45b4f2e0ecfcb777b8956f487277c7c7989abbbc62ec94572ca377dda8d346f8",
+    "records": 1856,
+    "rank_field": "Place",
+    "user_field": "UserScreenName",
+    "limitations": "The record count is not asserted to be the number of scored contestants. This endpoint has no score field."
+  },
+  "anchors": [
+    {
+      "user": "yoto1980yen",
+      "score": 433853,
+      "final_rank": 631,
+      "source_url": "https://zenn.dev/yoto1980yen/articles/f82f35707625ba",
+      "source_title": "【AHC042】AHC042に参加しましたが悔しかったので振り返ります【AtCoder】",
+      "source_date": "2025-02-09",
+      "source_ref": "turn969718921view0",
+      "evidence_location": "Opening result paragraphs, lines 14 and 20-21 in retrieved page",
+      "evidence_summary": "The author explicitly states the contest result was 631st and their score was 433,853, before the separate post-contest experiment section.",
+      "kind": "participant_final_result",
+      "score_direction": "maximize",
+      "official_rank_corroboration": {
+        "UserScreenName": "yoto1980yen",
+        "Place": 631,
+        "Performance": 1110,
+        "EndTime": "2025-02-02T23:00:00+09:00"
+      },
+      "score_verified_against_official_standings": false,
+      "uncertainty_notes": [
+        "The participant-reported final score and rank exactly match the AtCoder-provided public ALE-Bench score table; official public results.json separately matches the participant final rank."
+      ],
+      "score_corroboration": {
+        "source": "AtCoder-provided SakanaAI/ALE-Bench dataset",
+        "archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+        "file": "results/random_holdout/standings/ahc042-ale-standings_scores.csv",
+        "rank": 631,
+        "score": 433853
+      },
+      "score_corroborated_in_atcoder_provided_dataset": true
+    },
+    {
+      "user": "takabsk55",
+      "score": 440768,
+      "final_rank": 543,
+      "source_url": "https://www.takacpu55.xyz/entry/2025/02/03/012008",
+      "source_title": "AHC042参加記録",
+      "source_date": "2025-02-03",
+      "source_ref": "turn248462451view0",
+      "evidence_location": "最終結果 section, lines 52-59 in retrieved page",
+      "evidence_summary": "The final-result section states 440,768 points, unchanged from the best submission, and finishing 543rd.",
+      "kind": "participant_final_result",
+      "score_direction": "maximize",
+      "official_rank_corroboration": {
+        "UserScreenName": "takabsk55",
+        "Place": 543,
+        "Performance": 1230,
+        "EndTime": "2025-02-02T23:00:00+09:00"
+      },
+      "score_verified_against_official_standings": false,
+      "uncertainty_notes": [
+        "The participant-reported final score and rank exactly match the AtCoder-provided public ALE-Bench score table; official public results.json separately matches the participant final rank."
+      ],
+      "score_corroboration": {
+        "source": "AtCoder-provided SakanaAI/ALE-Bench dataset",
+        "archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+        "file": "results/random_holdout/standings/ahc042-ale-standings_scores.csv",
+        "rank": 543,
+        "score": 440768
+      },
+      "score_corroborated_in_atcoder_provided_dataset": true
+    },
+    {
+      "user": "poka",
+      "score": 456411,
+      "final_rank": 389,
+      "source_url": "https://atcoder.jp/contests/ahc042/editorial/12153?lang=ja",
+      "source_title": "本番の解法+本番後の解法メモ",
+      "source_date": null,
+      "source_ref": "turn248462451view2",
+      "evidence_location": "本番での解法 / 4投目, line 52 in retrieved page",
+      "evidence_summary": "The author records their fourth in-contest submission as Score 456411, 本番389位. A subsequent section is explicitly post-contest.",
+      "kind": "participant_final_result",
+      "score_direction": "maximize",
+      "official_rank_corroboration": {
+        "UserScreenName": "poka",
+        "Place": 389,
+        "Performance": 1447,
+        "EndTime": "2025-02-02T23:00:00+09:00"
+      },
+      "score_verified_against_official_standings": false,
+      "uncertainty_notes": [
+        "The participant-reported final score and rank exactly match the AtCoder-provided public ALE-Bench score table; official public results.json separately matches the participant final rank."
+      ],
+      "score_corroboration": {
+        "source": "AtCoder-provided SakanaAI/ALE-Bench dataset",
+        "archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+        "file": "results/random_holdout/standings/ahc042-ale-standings_scores.csv",
+        "rank": 389,
+        "score": 456411
+      },
+      "score_corroborated_in_atcoder_provided_dataset": true
+    },
+    {
+      "user": "kaede2020",
+      "score": 460419,
+      "final_rank": 314,
+      "source_url": "https://kaede2020.hatenablog.com/entry/2025/02/03/091637",
+      "source_title": "AtCoder Heuristic Contest 042参加メモ",
+      "source_date": "2025-02-03",
+      "source_ref": "turn935080073view0",
+      "evidence_location": "7.結果, line 207 in retrieved page",
+      "evidence_summary": "The final-results section explicitly gives score 460419 and rank 314. Earlier temporary ranks in the article are excluded.",
+      "kind": "participant_final_result",
+      "score_direction": "maximize",
+      "official_rank_corroboration": {
+        "UserScreenName": "kaede2020",
+        "Place": 314,
+        "Performance": 1564,
+        "EndTime": "2025-02-02T23:00:00+09:00"
+      },
+      "score_verified_against_official_standings": false,
+      "uncertainty_notes": [
+        "The participant-reported final score and rank exactly match the AtCoder-provided public ALE-Bench score table; official public results.json separately matches the participant final rank."
+      ],
+      "score_corroboration": {
+        "source": "AtCoder-provided SakanaAI/ALE-Bench dataset",
+        "archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+        "file": "results/random_holdout/standings/ahc042-ale-standings_scores.csv",
+        "rank": 314,
+        "score": 460419
+      },
+      "score_corroborated_in_atcoder_provided_dataset": true
+    }
+  ],
+  "supplemental_reported_equivalents": [
+    {
+      "score": 451706,
+      "reported_final_rank_equivalent": 433,
+      "source_url": "https://atcoder.jp/contests/ahc042/editorial/12153?lang=ja",
+      "source_ref": "turn248462451view2",
+      "evidence_location": "本番での解法 / 3投目",
+      "verified_rank": false,
+      "use_for_strict_bracket": false,
+      "uncertainty_notes": [
+        "An earlier submission by poka, with a retrospectively reported rank equivalent rather than the author's actual final rank. The author expressly warns that the equivalent ranks might have been misread."
+      ]
+    },
+    {
+      "score": 458356,
+      "reported_final_rank_equivalent": 356,
+      "source_url": "https://atcoder.jp/contests/ahc042/editorial/12153?lang=ja",
+      "source_ref": "turn248462451view2",
+      "evidence_location": "本番後の解法",
+      "verified_rank": false,
+      "use_for_strict_bracket": false,
+      "uncertainty_notes": [
+        "Post-contest submission with author-reported equivalent rank. Do not describe this as an actual contest result. The author expressly warns that the equivalent ranks might have been misread."
+      ]
+    }
+  ],
+  "inference_policy": {
+    "interpolation": "Full public distinct-score/rank table is available. Use its recorded competition ranks directly: equality maps to that rank, a score strictly between adjacent scores maps to the next lower-score row's rank, and a score above the maximum maps to rank 1. Do not count distinct-score rows or interpolate ranks.",
+    "strict_score_between_adjacent_anchors": "For a hypothetical same-contest total strictly between two distinct-score anchors, its rank is after the better-score anchor and at or before the worse-score anchor, allowing ties among existing entrants.",
+    "sampling_uncertainty": "A local mean multiplied by 150 estimates a comparable total, but is not an official submission result. Input sampling and execution-environment differences remain.",
+    "participant_denominator": "Official results.json has 1,027 IsRated=true records: 982 positive-score contestants and 45 tied at zero, rank 983. Blog denominators differ because some count only positive-score contestants. The full raw results JSON also contains 829 non-rated zero-performance records; do not use its raw length as the contestant count."
+  },
+  "access_notes": [
+    "Used public participant blogs, a public participant-authored AtCoder editorial, and the parent-supplied public results.json. No attempt was made to bypass sign-in or 403 responses.",
+    "Downloaded the public SakanaAI/ALE-Bench ahc042.zip archive. Extracted only standings_scores.csv, standings_scores_lite.csv and performance.csv, preserving their exact bytes; no code or reference solutions accessed."
+  ],
+  "full_public_score_table": {
+    "available": true,
+    "source_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+    "dataset_card": "https://huggingface.co/datasets/SakanaAI/ALE-Bench",
+    "source_provenance": "Dataset card explicitly says officially provided by AtCoder Inc.",
+    "archive_sha256": "cff8191b01d93c1790597f50ed8359c15ad172b52d82253b74d857b319d6f6ae",
+    "local_file": "results/random_holdout/standings/ahc042-ale-standings_scores.csv",
+    "sha256": "d5eae9f930a4cfa4b692a40d7d00cf679e6a217fb3ecb4959ae43bd0f4e69396",
+    "score_table_rows": 871,
+    "blog_anchors_all_match": true,
+    "rank_convention": "competition ranks retained; identical-score participants are collapsed to one CSV row",
+    "performance_rank_groups_matching_official_results": 871,
+    "performance_rank_group_conflict_count": 0,
+    "score_table_structure": "One row per distinct score / tied rank group, not one row per participant.",
+    "official_rated_results_count": 1027,
+    "tie_multiplicities_checked_against_official_results": true,
+    "rank_lookup": "For S in [0, top score], choose the first row in descending score order with row.score <= S, and use its row.rank. If S > top score, rank is 1. Below 0 is outside the calibrated score range. Never count CSV rows as contestants."
+  },
+  "private_test_identity_provenance_file": "results/random_holdout/standings/ahc042-ale-provenance.json"
+}

@@ -1,0 +1,16 @@
+bin/
+.research/
+__pycache__/
+tests/_build/
+*.pyc
+tmp/
+/results/smoke/
+/results/preflight/
+/data/original_contest/
+/data/ahc051-system/
+/data/ahc051-system-all/
+/results/random_holdout/standings/ahc051-result.csv
+/results/random_holdout/standings/ahc051-reference.npz
+/results/random_holdout/standings/*-results.json
+/results/**/outputs/
+/results/top100/exportchecks/

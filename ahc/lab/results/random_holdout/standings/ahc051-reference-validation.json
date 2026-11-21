@@ -1,0 +1,41 @@
+{
+  "metadata": [
+    "min",
+    "1000000000",
+    "https://img.atcoder.jp/ahc051/jdd9gfQC.html"
+  ],
+  "shape": [
+    1183,
+    2000
+  ],
+  "rank_mismatches": [],
+  "unknown_names": [
+    "Amamiya_Ain",
+    "Binomial",
+    "C4N",
+    "KALKI1111",
+    "Lolotte6610",
+    "NeutNimi",
+    "Ra_to",
+    "Ryu1028",
+    "Sa15MiyagiJapan",
+    "a_computers",
+    "at02",
+    "daiki0",
+    "dal_sa",
+    "heysan",
+    "higopon_",
+    "kanikama0926",
+    "mattsuo",
+    "meetsu",
+    "mourad2001Munise",
+    "qijuntong2012",
+    "soto800",
+    "ssine233",
+    "uchi89",
+    "zengpinlin",
+    "zhaoqiangCN"
+  ],
+  "rows_with_positive_score": 1102,
+  "method": "per-case minimum excluding -1; half-up rounded 1e9 * minimum / score; invalid yields0"
+}

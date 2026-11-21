@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-21T11:47:54.819406+00:00",
+  "status": "ok",
+  "scope": [
+    "ahc028"
+  ],
+  "problems": {
+    "ahc028": {
+      "cases": 150,
+      "total_absolute_score": 1081958,
+      "mean_absolute_score": 7213.053333333333,
+      "mean_process_seconds": 1.8059528734733128,
+      "max_process_seconds": 1.816669504998572,
+      "mean_cost": 2786.9466666666667,
+      "mean_operations": 853.6733333333333,
+      "workers": 1,
+      "worker_cpu_affinity": [
+        8
+      ],
+      "budget_seconds": 1.8,
+      "historical_insertion_rank": 58,
+      "rank99_score": 1073745,
+      "score_margin_to_rank99": 8213,
+      "previous_same_cases": {
+        "cases": 150,
+        "total_score": 1055202,
+        "mean_score": 7034.68,
+        "mean_process_seconds": 1.802801851306655,
+        "max_process_seconds": 1.8058431130002646,
+        "mean_cost": 2965.32,
+        "mean_operations": 870.6933333333334,
+        "comparison_score": 1055202,
+        "rank": 250,
+        "historical_performance_at_rank": 1671
+      },
+      "paired_improvement": {
+        "wins": 150,
+        "ties": 0,
+        "losses": 0
+      },
+      "below100": true
+    }
+  },
+  "validation": {
+    "runs": 150,
+    "invalid": 0,
+    "official_matches": 150
+  }
+}

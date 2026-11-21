@@ -1,0 +1,2821 @@
+{
+  "created_utc": "2026-11-21T10:32:52.721Z",
+  "method": "Instantiate the unchanged ALE-Bench JavaScript bridge and its own WebAssembly binary in Node.js. Pass all private seeds as exact decimal strings. Compare returned UTF-8 input bytes with the previously generated original-contest files without whitespace normalization.",
+  "node_version": "v24.22.3",
+  "solver_runs": 0,
+  "solver_or_scoring_changes": false,
+  "problems": {
+    "ahc028": {
+      "ale_archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc028.zip",
+      "ale_bridge_sha256": "b65f9d0bf7403b0fd7774676053d569f534c6cf4f5de65716701798db7f4d775",
+      "ale_wasm_sha256": "0e3cba2715b1c20e5101af66f3a6ce01856f62ed7a9561980aa99bc9002152fd",
+      "original_bridge_sha256": "b65f9d0bf7403b0fd7774676053d569f534c6cf4f5de65716701798db7f4d775",
+      "original_wasm_sha256": "8aebd64c51291b4bcd0fe2a4de9e5fce72e0065e9e31487a920d385ce61d7353",
+      "original_generator_url": "https://img.atcoder.jp/ahc028/fWRno7xB.js",
+      "original_wasm_url": "https://img.atcoder.jp/ahc028/fWRno7xB_bg.wasm",
+      "seed_file": "results/random_holdout/standings/ahc028-ale-private-seeds-strings.json",
+      "seed_file_sha256": "a0e22085ef232f292b1474f68570adcc1501f34556958c35f2d1cf69610bc1de",
+      "original_provenance_file": "data/original_contest/ahc028/provenance.json",
+      "original_provenance_sha256": "3cd768dee4139473fa9e76ce74a496f88898c6ec812d18f8d58a02559f98b413",
+      "decimal_strings_verified": true,
+      "generator_options": "no options argument",
+      "normalization": "none; exact UTF-8 bytes",
+      "private_case_count": 150,
+      "cases": [
+        {
+          "file": "data/original_contest/ahc028/0000.txt",
+          "seed": "12575676911858899941",
+          "generated_sha256": "839280fb330b64b445d4cbe1d5607ad6a80b7e9ae687106c2f6ae993700e6c0e",
+          "existing_sha256": "839280fb330b64b445d4cbe1d5607ad6a80b7e9ae687106c2f6ae993700e6c0e",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0001.txt",
+          "seed": "11104025685680003123",
+          "generated_sha256": "8458971eadf4fd1f6e7583268bfd92d905f186758529d474a641713ce1ecbdf9",
+          "existing_sha256": "8458971eadf4fd1f6e7583268bfd92d905f186758529d474a641713ce1ecbdf9",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0002.txt",
+          "seed": "8453616666978337633",
+          "generated_sha256": "b4cbb2c477f216d218d2ed3779b8a936dfd20377b60a95d3619928d4ca843d1c",
+          "existing_sha256": "b4cbb2c477f216d218d2ed3779b8a936dfd20377b60a95d3619928d4ca843d1c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0003.txt",
+          "seed": "2574463380871889348",
+          "generated_sha256": "aba1e05d4e2b945d9d0da0b350f60ed4213819cb952b420c26222325b1306033",
+          "existing_sha256": "aba1e05d4e2b945d9d0da0b350f60ed4213819cb952b420c26222325b1306033",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0004.txt",
+          "seed": "13242167065562589595",
+          "generated_sha256": "6591eca210e3d244bfd68fea5dfe71eed3b73728a670e1e4d5443efb65aa7beb",
+          "existing_sha256": "6591eca210e3d244bfd68fea5dfe71eed3b73728a670e1e4d5443efb65aa7beb",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0005.txt",
+          "seed": "17441725322433082860",
+          "generated_sha256": "b05c9e54d21f6e76ba84af6a7e02ccb8c6fe60a25b752946f1b5f4d4360cfca2",
+          "existing_sha256": "b05c9e54d21f6e76ba84af6a7e02ccb8c6fe60a25b752946f1b5f4d4360cfca2",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0006.txt",
+          "seed": "11098270526583956948",
+          "generated_sha256": "40d188b00d7c89bd7c6e577cff1ddca6d553f21c73f2668eda3798d264bf9b45",
+          "existing_sha256": "40d188b00d7c89bd7c6e577cff1ddca6d553f21c73f2668eda3798d264bf9b45",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0007.txt",
+          "seed": "707326483308042209",
+          "generated_sha256": "5b5638b6350f98ab205eb27995025fa46520b57926305111a6ad69e25fbf4fc2",
+          "existing_sha256": "5b5638b6350f98ab205eb27995025fa46520b57926305111a6ad69e25fbf4fc2",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0008.txt",
+          "seed": "16673858430002638234",
+          "generated_sha256": "c1002fa53c4fb792d177c80e3bc3d33ce88ad5b5dd9c95dfc69564975ad06222",
+          "existing_sha256": "c1002fa53c4fb792d177c80e3bc3d33ce88ad5b5dd9c95dfc69564975ad06222",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0009.txt",
+          "seed": "4842480642132235606",
+          "generated_sha256": "26ca8678659808abf14889a58f3b595918dfb7549b476313a0f4fa1ae3e1974b",
+          "existing_sha256": "26ca8678659808abf14889a58f3b595918dfb7549b476313a0f4fa1ae3e1974b",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0010.txt",
+          "seed": "15604060355297026542",
+          "generated_sha256": "b0ce5ef33b90b276b70d5aab786129267d1811f1d272fc34560a8d752c0b98b4",
+          "existing_sha256": "b0ce5ef33b90b276b70d5aab786129267d1811f1d272fc34560a8d752c0b98b4",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0011.txt",
+          "seed": "15303029201164409033",
+          "generated_sha256": "0801f19cbce171fa28e5cd0569dda7baa0076e9e74c884c2072c8b0801d11765",
+          "existing_sha256": "0801f19cbce171fa28e5cd0569dda7baa0076e9e74c884c2072c8b0801d11765",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0012.txt",
+          "seed": "1711057933059465762",
+          "generated_sha256": "02d0b604a150e4bd3d21cd875e31405dee9fd4424f1c31b37c4db2c0f3fa99cd",
+          "existing_sha256": "02d0b604a150e4bd3d21cd875e31405dee9fd4424f1c31b37c4db2c0f3fa99cd",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0013.txt",
+          "seed": "7478971524763209994",
+          "generated_sha256": "a199586f5fbd971d25fa62aa6f16b80d92d1bf77238233bde7d3597a5aa6dcaf",
+          "existing_sha256": "a199586f5fbd971d25fa62aa6f16b80d92d1bf77238233bde7d3597a5aa6dcaf",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0014.txt",
+          "seed": "3455786548122858794",
+          "generated_sha256": "f07047de195287b0cfb4d9dea80530a4fb0ccf84f77ecce947381928db1f7d15",
+          "existing_sha256": "f07047de195287b0cfb4d9dea80530a4fb0ccf84f77ecce947381928db1f7d15",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0015.txt",
+          "seed": "6683418647489163660",
+          "generated_sha256": "bbc75620547205280ca6cca2e18d896303375deef6330b35f4cec46408de4141",
+          "existing_sha256": "bbc75620547205280ca6cca2e18d896303375deef6330b35f4cec46408de4141",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0016.txt",
+          "seed": "8475353275509265118",
+          "generated_sha256": "abc7549e7f2c11ea31c27e0e7908f68750211d27da76d90686a772db17fe104c",
+          "existing_sha256": "abc7549e7f2c11ea31c27e0e7908f68750211d27da76d90686a772db17fe104c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0017.txt",
+          "seed": "10972731169787839799",
+          "generated_sha256": "3420b3eeddd2214d5cacac19d7448d08437f6527caed54934f493c27ee924e61",
+          "existing_sha256": "3420b3eeddd2214d5cacac19d7448d08437f6527caed54934f493c27ee924e61",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0018.txt",
+          "seed": "304576471244376213",
+          "generated_sha256": "65b5a9d7947073edea2d57f6d72747e764bc3dadbac43b94d189fc35d89c4dae",
+          "existing_sha256": "65b5a9d7947073edea2d57f6d72747e764bc3dadbac43b94d189fc35d89c4dae",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0019.txt",
+          "seed": "2575131706148137474",
+          "generated_sha256": "e3e76502e33241b16664829c3cf3cecffa2a8ab4c95e17919d1cee476435eca8",
+          "existing_sha256": "e3e76502e33241b16664829c3cf3cecffa2a8ab4c95e17919d1cee476435eca8",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0020.txt",
+          "seed": "12632793515787219526",
+          "generated_sha256": "e0444bf663dd627c7c4814472c8127a59d8c90750f8c1d8aa40f50e6a0b591de",
+          "existing_sha256": "e0444bf663dd627c7c4814472c8127a59d8c90750f8c1d8aa40f50e6a0b591de",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0021.txt",
+          "seed": "4374015426213952925",
+          "generated_sha256": "6856dbdc8dd339683a28f69e434168482ac3d8171cca0e58675ab9e25ba6ba54",
+          "existing_sha256": "6856dbdc8dd339683a28f69e434168482ac3d8171cca0e58675ab9e25ba6ba54",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0022.txt",
+          "seed": "17522320492763943284",
+          "generated_sha256": "5f2be5efa5783b17f5141791c7fc534d87054cdde873f3212dad49f7f569e53b",
+          "existing_sha256": "5f2be5efa5783b17f5141791c7fc534d87054cdde873f3212dad49f7f569e53b",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0023.txt",
+          "seed": "6553955496544443872",
+          "generated_sha256": "bc8114c3995dc3322b5125dac9170128727a68460c6303f95a2a010ec7f5e2e2",
+          "existing_sha256": "bc8114c3995dc3322b5125dac9170128727a68460c6303f95a2a010ec7f5e2e2",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0024.txt",
+          "seed": "3257058799006082305",
+          "generated_sha256": "5bc1f88b0ba228e0860b59701b842f1c76bab9870974f99a460a70378a6ae7a3",
+          "existing_sha256": "5bc1f88b0ba228e0860b59701b842f1c76bab9870974f99a460a70378a6ae7a3",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0025.txt",
+          "seed": "11433276129177219487",
+          "generated_sha256": "cd3fb7b0a70515c1327ea00305fafadfca424b4d6b4f32a79d39367a7d50f16e",
+          "existing_sha256": "cd3fb7b0a70515c1327ea00305fafadfca424b4d6b4f32a79d39367a7d50f16e",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0026.txt",
+          "seed": "8855485576364460003",
+          "generated_sha256": "a3ae163efa0665b89a773c69fd5125eb291b78ce485ec4b4d8794b99bb2e56b8",
+          "existing_sha256": "a3ae163efa0665b89a773c69fd5125eb291b78ce485ec4b4d8794b99bb2e56b8",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0027.txt",
+          "seed": "3275163298807156728",
+          "generated_sha256": "4cbb53c8f17c3a1894af57613f3b0fdff4d9a717d2f803299aefb7faa4144360",
+          "existing_sha256": "4cbb53c8f17c3a1894af57613f3b0fdff4d9a717d2f803299aefb7faa4144360",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0028.txt",
+          "seed": "14772120376444490443",
+          "generated_sha256": "8d278523a3c3f56872eae79170b62d3dbce76ec0a58930fb994642f95416e2d9",
+          "existing_sha256": "8d278523a3c3f56872eae79170b62d3dbce76ec0a58930fb994642f95416e2d9",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0029.txt",
+          "seed": "12493635457619578530",
+          "generated_sha256": "bcc669027a0a75dcbf0709a36a074cc305256bee1a40bdddecde8661c5ec8126",
+          "existing_sha256": "bcc669027a0a75dcbf0709a36a074cc305256bee1a40bdddecde8661c5ec8126",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0030.txt",
+          "seed": "8080297054146905893",
+          "generated_sha256": "47e89a2a4bbd543d3031d2901bb94f0b98ec3027ba2b61b8fae320086adabd16",
+          "existing_sha256": "47e89a2a4bbd543d3031d2901bb94f0b98ec3027ba2b61b8fae320086adabd16",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0031.txt",
+          "seed": "15334021468003197196",
+          "generated_sha256": "fc8ef8b9b5fe4417a421a2d9a0ed542c5e6cf9ed731a8b293f0e64617a2360cd",
+          "existing_sha256": "fc8ef8b9b5fe4417a421a2d9a0ed542c5e6cf9ed731a8b293f0e64617a2360cd",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0032.txt",
+          "seed": "12284565662279714293",
+          "generated_sha256": "3a40a4dcfc29ad8706f892fa584f73e1956e8be84a10dd6555f9fbd140017b81",
+          "existing_sha256": "3a40a4dcfc29ad8706f892fa584f73e1956e8be84a10dd6555f9fbd140017b81",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0033.txt",
+          "seed": "2876512023821039168",
+          "generated_sha256": "e7b7e21ee362e6fd34c036119028892714de68e2b3b9ecf976caf0b1a5c3dfe0",
+          "existing_sha256": "e7b7e21ee362e6fd34c036119028892714de68e2b3b9ecf976caf0b1a5c3dfe0",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0034.txt",
+          "seed": "14211699813840217976",
+          "generated_sha256": "63b528cf5b48f1f98d2363aba92970137e1bbe6b42f033cd30c7def7fe8b6ba0",
+          "existing_sha256": "63b528cf5b48f1f98d2363aba92970137e1bbe6b42f033cd30c7def7fe8b6ba0",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0035.txt",
+          "seed": "12976467879732288650",
+          "generated_sha256": "449ae0a6e8142445fe1036bd3b4c9d01db0352ae6c824b2ac5fc6c5e53cd6afe",
+          "existing_sha256": "449ae0a6e8142445fe1036bd3b4c9d01db0352ae6c824b2ac5fc6c5e53cd6afe",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0036.txt",
+          "seed": "6289121750313616823",
+          "generated_sha256": "a0215b8172458c06af14b9e2ec4ecd666c3c91125c6ea056a5a23bdf4cce7a0d",
+          "existing_sha256": "a0215b8172458c06af14b9e2ec4ecd666c3c91125c6ea056a5a23bdf4cce7a0d",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0037.txt",
+          "seed": "6652439772396745694",
+          "generated_sha256": "2ac5bf79503eb15772354863997425d613a491572996cc25b414bfd875ddd1b8",
+          "existing_sha256": "2ac5bf79503eb15772354863997425d613a491572996cc25b414bfd875ddd1b8",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0038.txt",
+          "seed": "18149319866396500321",
+          "generated_sha256": "816db27134470e52fd9f36b6717f3d00f86209873e3e485ed9c8f46080b9c86b",
+          "existing_sha256": "816db27134470e52fd9f36b6717f3d00f86209873e3e485ed9c8f46080b9c86b",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0039.txt",
+          "seed": "9511933705091468853",
+          "generated_sha256": "5cd43f2a7fafe40e378864969bf04313912230a41688cd2be5a42b5dc5fd64f8",
+          "existing_sha256": "5cd43f2a7fafe40e378864969bf04313912230a41688cd2be5a42b5dc5fd64f8",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0040.txt",
+          "seed": "15703097231732521976",
+          "generated_sha256": "b141c2e9b4edb6b96809979943d9c35fa1eb02cf3c7316f074886d83c6a298c6",
+          "existing_sha256": "b141c2e9b4edb6b96809979943d9c35fa1eb02cf3c7316f074886d83c6a298c6",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0041.txt",
+          "seed": "12302359213147802313",
+          "generated_sha256": "005e778ebd00d427be8b1e1c7e725c604b23724cb959db08fcd8dcd530161c79",
+          "existing_sha256": "005e778ebd00d427be8b1e1c7e725c604b23724cb959db08fcd8dcd530161c79",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0042.txt",
+          "seed": "15900057589387148036",
+          "generated_sha256": "034f963c8aa7fafd9756f41851876b6bc453526519fcb65cda9710f9659f3620",
+          "existing_sha256": "034f963c8aa7fafd9756f41851876b6bc453526519fcb65cda9710f9659f3620",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0043.txt",
+          "seed": "9075082510000498477",
+          "generated_sha256": "7e56557e5934efd2f3efbd0f4e45d332a9c9a149d50a562c08000e1b89a1a866",
+          "existing_sha256": "7e56557e5934efd2f3efbd0f4e45d332a9c9a149d50a562c08000e1b89a1a866",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0044.txt",
+          "seed": "10334325071273193011",
+          "generated_sha256": "1487c20210a9f9ed404ef65387fd529359916176ba4fc2ae145b2a3f9447b0e5",
+          "existing_sha256": "1487c20210a9f9ed404ef65387fd529359916176ba4fc2ae145b2a3f9447b0e5",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0045.txt",
+          "seed": "15755229524351382745",
+          "generated_sha256": "d73d802e1d260f0a386eee717b4a106cf0df1d3a65f2c5e138f0d6da87e7156a",
+          "existing_sha256": "d73d802e1d260f0a386eee717b4a106cf0df1d3a65f2c5e138f0d6da87e7156a",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0046.txt",
+          "seed": "9379102246635316699",
+          "generated_sha256": "bdf787fa87cc96588987a18c1e2b400f7f6d3086d2485e33b9149cb14a0f6897",
+          "existing_sha256": "bdf787fa87cc96588987a18c1e2b400f7f6d3086d2485e33b9149cb14a0f6897",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0047.txt",
+          "seed": "2730146067198391710",
+          "generated_sha256": "928a97ead07e93a9346e79adecd1bf5784efa74bffe907638143f5b708eaaff7",
+          "existing_sha256": "928a97ead07e93a9346e79adecd1bf5784efa74bffe907638143f5b708eaaff7",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0048.txt",
+          "seed": "5355764269376425461",
+          "generated_sha256": "44c1721dc1c3c7309d9bf2b4e7b69a1dc962a9f6d05723803eb6504e0ea4dc9c",
+          "existing_sha256": "44c1721dc1c3c7309d9bf2b4e7b69a1dc962a9f6d05723803eb6504e0ea4dc9c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0049.txt",
+          "seed": "16995555616385475866",
+          "generated_sha256": "1b5e5dc636366b1cfa9dabcfd18179cf560dd77b0e393783b1bf07bb878d33f2",
+          "existing_sha256": "1b5e5dc636366b1cfa9dabcfd18179cf560dd77b0e393783b1bf07bb878d33f2",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0050.txt",
+          "seed": "10520862606928285449",
+          "generated_sha256": "6ac5c208cbd02b1bfa55189671b1f994c54b137269c178b2fe20ef74c69d1f0c",
+          "existing_sha256": "6ac5c208cbd02b1bfa55189671b1f994c54b137269c178b2fe20ef74c69d1f0c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0051.txt",
+          "seed": "4582109847427201773",
+          "generated_sha256": "030987629bb23cc5d026060a9b7c3cf147e68ddb6b00557e5b9b6e54cdf8cee7",
+          "existing_sha256": "030987629bb23cc5d026060a9b7c3cf147e68ddb6b00557e5b9b6e54cdf8cee7",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0052.txt",
+          "seed": "16995317091528628255",
+          "generated_sha256": "e391696cf31e3f8625819a0aa9e9ae484beb988f6d9c9214e5b7c465a67d5318",
+          "existing_sha256": "e391696cf31e3f8625819a0aa9e9ae484beb988f6d9c9214e5b7c465a67d5318",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0053.txt",
+          "seed": "3779273921554924399",
+          "generated_sha256": "a110112b2a138eb968bd68bfce4fc49a597d1d12873e5c5f6d8648781f8e9c3b",
+          "existing_sha256": "a110112b2a138eb968bd68bfce4fc49a597d1d12873e5c5f6d8648781f8e9c3b",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0054.txt",
+          "seed": "17555556937940215148",
+          "generated_sha256": "fbe0c21e045bf1c61cd91cb4c9ece5be578caf93ea3255d14d33eb632cdb77dd",
+          "existing_sha256": "fbe0c21e045bf1c61cd91cb4c9ece5be578caf93ea3255d14d33eb632cdb77dd",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0055.txt",
+          "seed": "14760121647487655950",
+          "generated_sha256": "2f54dded278ffe316b4e6bd81910c53f6e4e651d725c49cdeb96108f484aceed",
+          "existing_sha256": "2f54dded278ffe316b4e6bd81910c53f6e4e651d725c49cdeb96108f484aceed",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0056.txt",
+          "seed": "15050695301608675097",
+          "generated_sha256": "741fa7a35f0ab49536f2d13dd6e99874941314e8d602e69bed592fb2df0e8269",
+          "existing_sha256": "741fa7a35f0ab49536f2d13dd6e99874941314e8d602e69bed592fb2df0e8269",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0057.txt",
+          "seed": "13992679544361548550",
+          "generated_sha256": "4d492f1819719c86f7291b8ee9b5cec15acd9f2a0fff8394b1fec8a13b777e9e",
+          "existing_sha256": "4d492f1819719c86f7291b8ee9b5cec15acd9f2a0fff8394b1fec8a13b777e9e",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0058.txt",
+          "seed": "16100298242833781844",
+          "generated_sha256": "8a7a8f952601d7ac6b5de2d56115bee0323e5a466dab194f99b079e70fab4759",
+          "existing_sha256": "8a7a8f952601d7ac6b5de2d56115bee0323e5a466dab194f99b079e70fab4759",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0059.txt",
+          "seed": "9340500988604566422",
+          "generated_sha256": "387a06b6617a789b1e0c1b4e66bccfce5f0bd9fd98414ea603a790fe370c6d2e",
+          "existing_sha256": "387a06b6617a789b1e0c1b4e66bccfce5f0bd9fd98414ea603a790fe370c6d2e",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0060.txt",
+          "seed": "946024183441349684",
+          "generated_sha256": "59742104b4b20bf2c0dd2d65f60368aa2f272ce1d20eab05ffbf23483e0c4d22",
+          "existing_sha256": "59742104b4b20bf2c0dd2d65f60368aa2f272ce1d20eab05ffbf23483e0c4d22",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0061.txt",
+          "seed": "11708492749618159611",
+          "generated_sha256": "22d9b296a915157ba986c7c63ce96afad4dd3c809dfe2e40ffd6e99cc48cf757",
+          "existing_sha256": "22d9b296a915157ba986c7c63ce96afad4dd3c809dfe2e40ffd6e99cc48cf757",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0062.txt",
+          "seed": "359912657042620585",
+          "generated_sha256": "627aadd060a17e8859148e379c59fb5c2967fe39073ccbaa649b6537cd662f38",
+          "existing_sha256": "627aadd060a17e8859148e379c59fb5c2967fe39073ccbaa649b6537cd662f38",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0063.txt",
+          "seed": "3316820923941857904",
+          "generated_sha256": "db48914e11c6b1f4d41f0f984d6c7957d7aa3a39b6b640bcae203da0bc7c2602",
+          "existing_sha256": "db48914e11c6b1f4d41f0f984d6c7957d7aa3a39b6b640bcae203da0bc7c2602",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0064.txt",
+          "seed": "14573529182568238016",
+          "generated_sha256": "a1af81d0634a6c716981eabe8cc7a61778fecf146bfcbada51dfeb2ff9309f0c",
+          "existing_sha256": "a1af81d0634a6c716981eabe8cc7a61778fecf146bfcbada51dfeb2ff9309f0c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0065.txt",
+          "seed": "12307011619576809514",
+          "generated_sha256": "0331c64ffefd22486d936fa38b1bc365906b977f42e941e684ca6be01ea1dd16",
+          "existing_sha256": "0331c64ffefd22486d936fa38b1bc365906b977f42e941e684ca6be01ea1dd16",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0066.txt",
+          "seed": "5034190893084860547",
+          "generated_sha256": "41cb9b050cab94998e524c3a55085d83cea811b47efd65d209d217f41126ffa1",
+          "existing_sha256": "41cb9b050cab94998e524c3a55085d83cea811b47efd65d209d217f41126ffa1",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0067.txt",
+          "seed": "17018183359254330017",
+          "generated_sha256": "c73418a149f1bc536c39295d2fc147e5e28623f2e081606fe5c8b6e3a455fdc6",
+          "existing_sha256": "c73418a149f1bc536c39295d2fc147e5e28623f2e081606fe5c8b6e3a455fdc6",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0068.txt",
+          "seed": "10361299414230409326",
+          "generated_sha256": "641cdbda5b14801825571c899d7c6f0fa1a71ee4da8de42198ce57378294f593",
+          "existing_sha256": "641cdbda5b14801825571c899d7c6f0fa1a71ee4da8de42198ce57378294f593",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0069.txt",
+          "seed": "12422332864829052938",
+          "generated_sha256": "16678143ac5c3904a3e6662ef210db5bf6583199c8050e0048bebe5de94abc08",
+          "existing_sha256": "16678143ac5c3904a3e6662ef210db5bf6583199c8050e0048bebe5de94abc08",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0070.txt",
+          "seed": "1469150544557689947",
+          "generated_sha256": "a1272aaa34321b18b6e4b0c7d5e95d2c572d253d58734d4f7a00910f8e334a5e",
+          "existing_sha256": "a1272aaa34321b18b6e4b0c7d5e95d2c572d253d58734d4f7a00910f8e334a5e",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0071.txt",
+          "seed": "11840795879454263973",
+          "generated_sha256": "d10fed4732176b374cb7e37781e7a63666959204557049f8644129647ec94e09",
+          "existing_sha256": "d10fed4732176b374cb7e37781e7a63666959204557049f8644129647ec94e09",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0072.txt",
+          "seed": "10173052629796195168",
+          "generated_sha256": "32a1938c44751b4eb447ee26abb18817a4253706d5f1fc8e8e693ce853b25033",
+          "existing_sha256": "32a1938c44751b4eb447ee26abb18817a4253706d5f1fc8e8e693ce853b25033",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0073.txt",
+          "seed": "11416840879469596342",
+          "generated_sha256": "ee2a308ab28f283989ddb7c5d53ec85708a188f36eec474eb58cd1da7e4326b8",
+          "existing_sha256": "ee2a308ab28f283989ddb7c5d53ec85708a188f36eec474eb58cd1da7e4326b8",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0074.txt",
+          "seed": "16109915858479808845",
+          "generated_sha256": "e17c9b941f8a9b9bf1cf0a024da15d464b5c060da829fe36d7d125f22872fe1e",
+          "existing_sha256": "e17c9b941f8a9b9bf1cf0a024da15d464b5c060da829fe36d7d125f22872fe1e",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0075.txt",
+          "seed": "1942548183026318701",
+          "generated_sha256": "57d33c69b14887007c34d0540a80436a10d883b6e5e3860dcb0f4b5606cbcef3",
+          "existing_sha256": "57d33c69b14887007c34d0540a80436a10d883b6e5e3860dcb0f4b5606cbcef3",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0076.txt",
+          "seed": "4712331206439333051",
+          "generated_sha256": "1f4f6c1d012e8c25462e7591297f3a6de4af274bcd2cff88373b2fd9db97279b",
+          "existing_sha256": "1f4f6c1d012e8c25462e7591297f3a6de4af274bcd2cff88373b2fd9db97279b",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0077.txt",
+          "seed": "16964298320103375329",
+          "generated_sha256": "17bcd89b0ad5c15df20e1e3da5e729369d303f8099721aa742968a5401c90f54",
+          "existing_sha256": "17bcd89b0ad5c15df20e1e3da5e729369d303f8099721aa742968a5401c90f54",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0078.txt",
+          "seed": "9608819204219478399",
+          "generated_sha256": "3cdc61c83c630b5d3d6dfb3c885c3a982feee36b39e771d8f907e6558c550089",
+          "existing_sha256": "3cdc61c83c630b5d3d6dfb3c885c3a982feee36b39e771d8f907e6558c550089",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0079.txt",
+          "seed": "707242412677581140",
+          "generated_sha256": "0990daf1adac63c121b502b2b38fab6fa5152a6a1c3029816980dd1527059f2a",
+          "existing_sha256": "0990daf1adac63c121b502b2b38fab6fa5152a6a1c3029816980dd1527059f2a",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0080.txt",
+          "seed": "10816102996180621066",
+          "generated_sha256": "37e0effb2fd220a1f93438d69d21c82b0f7e674fe716c485a0da26aae9e6a4eb",
+          "existing_sha256": "37e0effb2fd220a1f93438d69d21c82b0f7e674fe716c485a0da26aae9e6a4eb",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0081.txt",
+          "seed": "13950809274310360889",
+          "generated_sha256": "01e3505a1ae142dada19ff3162f75f210a4f02d527ec23b3bd46e60dcdd842eb",
+          "existing_sha256": "01e3505a1ae142dada19ff3162f75f210a4f02d527ec23b3bd46e60dcdd842eb",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0082.txt",
+          "seed": "16550937468212613632",
+          "generated_sha256": "7a812487ccc833db6b2da26d1fc8cc1099da876bbc97402c70c237bc6004ce8e",
+          "existing_sha256": "7a812487ccc833db6b2da26d1fc8cc1099da876bbc97402c70c237bc6004ce8e",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0083.txt",
+          "seed": "18089681948600704426",
+          "generated_sha256": "3d219cadf35c2fc921153bc944ff8b5ad32e108d5e6c3a5174029270caa73ccf",
+          "existing_sha256": "3d219cadf35c2fc921153bc944ff8b5ad32e108d5e6c3a5174029270caa73ccf",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0084.txt",
+          "seed": "425819548443287185",
+          "generated_sha256": "7cd0ed576f352ec12bf7ced611529889dc593605b9b94fed40bbe40ea12986ee",
+          "existing_sha256": "7cd0ed576f352ec12bf7ced611529889dc593605b9b94fed40bbe40ea12986ee",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0085.txt",
+          "seed": "12725617179310125176",
+          "generated_sha256": "5cbdbe7e6908bdfb54f41467e4298d87eab48ab713b0e63a599c842655b5eeb3",
+          "existing_sha256": "5cbdbe7e6908bdfb54f41467e4298d87eab48ab713b0e63a599c842655b5eeb3",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0086.txt",
+          "seed": "874736372404386006",
+          "generated_sha256": "dd7345a972cf00a26666351c2f96183ec20ca5b6a77ee6a9a693d1c2b66c1a02",
+          "existing_sha256": "dd7345a972cf00a26666351c2f96183ec20ca5b6a77ee6a9a693d1c2b66c1a02",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0087.txt",
+          "seed": "10598537654114635141",
+          "generated_sha256": "cd706d9b28aa4e3e520c0ee87da257bcabe71269c75eece6d2ee14336a74ab68",
+          "existing_sha256": "cd706d9b28aa4e3e520c0ee87da257bcabe71269c75eece6d2ee14336a74ab68",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0088.txt",
+          "seed": "12940121023932527673",
+          "generated_sha256": "7ff8dba213af8a5f63f092ea16c03a2e14176f99481a30411ecc507fe4385cef",
+          "existing_sha256": "7ff8dba213af8a5f63f092ea16c03a2e14176f99481a30411ecc507fe4385cef",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0089.txt",
+          "seed": "17227230073520840887",
+          "generated_sha256": "b5edbb718dcea2c264a57b2bd68befed1cab815b667e5ea7c392a021a5ad9465",
+          "existing_sha256": "b5edbb718dcea2c264a57b2bd68befed1cab815b667e5ea7c392a021a5ad9465",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0090.txt",
+          "seed": "16222076263443721432",
+          "generated_sha256": "d9cda0a94cd55dcd5771bff682fc3a4c71e2ae7ae1fb95929aef03bcc58ccc41",
+          "existing_sha256": "d9cda0a94cd55dcd5771bff682fc3a4c71e2ae7ae1fb95929aef03bcc58ccc41",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0091.txt",
+          "seed": "7824183595628572467",
+          "generated_sha256": "b4ed10ad2a0f98e9799f6c1ffc58ed3134c672c85ae95d05794207ff4573a31f",
+          "existing_sha256": "b4ed10ad2a0f98e9799f6c1ffc58ed3134c672c85ae95d05794207ff4573a31f",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0092.txt",
+          "seed": "14158097446162247504",
+          "generated_sha256": "359bdd161728e88721d8f86a0470e61922e25f01c775267def85a2f9164d3163",
+          "existing_sha256": "359bdd161728e88721d8f86a0470e61922e25f01c775267def85a2f9164d3163",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0093.txt",
+          "seed": "15041667587302487703",
+          "generated_sha256": "8c314430d19d1edde99303478040cfcbbcedb5166ae9d393000e55868c124e2b",
+          "existing_sha256": "8c314430d19d1edde99303478040cfcbbcedb5166ae9d393000e55868c124e2b",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0094.txt",
+          "seed": "6880952775290189761",
+          "generated_sha256": "39eb3527d9d777033ce2754a608d7b526a828271a90978b371d92b5163f6e2f5",
+          "existing_sha256": "39eb3527d9d777033ce2754a608d7b526a828271a90978b371d92b5163f6e2f5",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0095.txt",
+          "seed": "16646772144701038329",
+          "generated_sha256": "cd5e6275ba74f558ffdc260446db76e8d07621687efa05187fe5f24ee2397d62",
+          "existing_sha256": "cd5e6275ba74f558ffdc260446db76e8d07621687efa05187fe5f24ee2397d62",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0096.txt",
+          "seed": "1914631740856707240",
+          "generated_sha256": "6203c450ab1abefe5dd8f1ecc33f845ff43a1eb0995f558b537705a85f936372",
+          "existing_sha256": "6203c450ab1abefe5dd8f1ecc33f845ff43a1eb0995f558b537705a85f936372",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0097.txt",
+          "seed": "9260609312168467305",
+          "generated_sha256": "4df4b652263087e2551ab90cede8ac51cbe0efb8fb069e5fc16f6984788295d8",
+          "existing_sha256": "4df4b652263087e2551ab90cede8ac51cbe0efb8fb069e5fc16f6984788295d8",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0098.txt",
+          "seed": "16189612090083732534",
+          "generated_sha256": "b56e0a607c73cedbf05250757bffa36919301b624ad2e6d8f302733b506958b2",
+          "existing_sha256": "b56e0a607c73cedbf05250757bffa36919301b624ad2e6d8f302733b506958b2",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0099.txt",
+          "seed": "14689193578258360240",
+          "generated_sha256": "f3923880970b0b7ea3ceac149e958e4cacc55b98e51a60b64f298f21be98bd29",
+          "existing_sha256": "f3923880970b0b7ea3ceac149e958e4cacc55b98e51a60b64f298f21be98bd29",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0100.txt",
+          "seed": "11490367775461339976",
+          "generated_sha256": "988cfa1f01517c3f84caa4c3e85b482e190cfe4c28ca649a25669eb59a670b0a",
+          "existing_sha256": "988cfa1f01517c3f84caa4c3e85b482e190cfe4c28ca649a25669eb59a670b0a",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0101.txt",
+          "seed": "5208124931332511526",
+          "generated_sha256": "caebe74f1469ab59e885b3cf3a14dbc47e36c6d8b00ca6a148949a2490985d64",
+          "existing_sha256": "caebe74f1469ab59e885b3cf3a14dbc47e36c6d8b00ca6a148949a2490985d64",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0102.txt",
+          "seed": "363865582306388046",
+          "generated_sha256": "83ece4f0f531da63bdd59b2d1f19b541de061ccffc6e0b4c3c49ca74870f8b76",
+          "existing_sha256": "83ece4f0f531da63bdd59b2d1f19b541de061ccffc6e0b4c3c49ca74870f8b76",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0103.txt",
+          "seed": "7244686726755568619",
+          "generated_sha256": "4b3f74a5ce302e4e4168826f5d77bad7d99ad9c39941f0d5d230b63afdbc8163",
+          "existing_sha256": "4b3f74a5ce302e4e4168826f5d77bad7d99ad9c39941f0d5d230b63afdbc8163",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0104.txt",
+          "seed": "11575521379626796874",
+          "generated_sha256": "fc3f6f92695abd1f1a18521bf4506409d1159beeb9fef7199c4ff6230d39fe2b",
+          "existing_sha256": "fc3f6f92695abd1f1a18521bf4506409d1159beeb9fef7199c4ff6230d39fe2b",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0105.txt",
+          "seed": "4964322116817328838",
+          "generated_sha256": "509a536205e4513de085206dfefbc11ef75694666d0db638ef0a5c1fa5d8a590",
+          "existing_sha256": "509a536205e4513de085206dfefbc11ef75694666d0db638ef0a5c1fa5d8a590",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0106.txt",
+          "seed": "12774853308335867312",
+          "generated_sha256": "059fb59c69aab7ae7dd751b0e9225f2ddb6e25b7101a79efdcd0bb1f82e42f7c",
+          "existing_sha256": "059fb59c69aab7ae7dd751b0e9225f2ddb6e25b7101a79efdcd0bb1f82e42f7c",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0107.txt",
+          "seed": "4131188768631673390",
+          "generated_sha256": "0e5427a6619a8baacd5bdbcecdf0e65d1503f54860bfd5cebff366d6f5b9e999",
+          "existing_sha256": "0e5427a6619a8baacd5bdbcecdf0e65d1503f54860bfd5cebff366d6f5b9e999",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0108.txt",
+          "seed": "4833773309812195038",
+          "generated_sha256": "d83f173464cc1dc083b134d1c893d2fb39dcf8d9676d9126fc84f93262a493b2",
+          "existing_sha256": "d83f173464cc1dc083b134d1c893d2fb39dcf8d9676d9126fc84f93262a493b2",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0109.txt",
+          "seed": "8525473949767937525",
+          "generated_sha256": "14d7e7a5e17371a61fdd2654e6a65e04f0d2b8473e206412a8c097fd9edbd682",
+          "existing_sha256": "14d7e7a5e17371a61fdd2654e6a65e04f0d2b8473e206412a8c097fd9edbd682",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0110.txt",
+          "seed": "16711120952421840332",
+          "generated_sha256": "9ccd1a78e8becc7f78c07fe75bde40ecd3fad1ea6ac72d3e0f62dc34ec7af124",
+          "existing_sha256": "9ccd1a78e8becc7f78c07fe75bde40ecd3fad1ea6ac72d3e0f62dc34ec7af124",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0111.txt",
+          "seed": "9527463648176885513",
+          "generated_sha256": "f0cb3d1e525587edf6c8ae4ed426a46e2e73d07bace8c7d6e62423685a7e4d84",
+          "existing_sha256": "f0cb3d1e525587edf6c8ae4ed426a46e2e73d07bace8c7d6e62423685a7e4d84",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0112.txt",
+          "seed": "9281896394316676403",
+          "generated_sha256": "50512d54f32d78fc08a6823be506f6770beed78e8632d0879c1cfce898ec153d",
+          "existing_sha256": "50512d54f32d78fc08a6823be506f6770beed78e8632d0879c1cfce898ec153d",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0113.txt",
+          "seed": "23048967936561749",
+          "generated_sha256": "6f5234b52aa1f6010472d56426060d7d88624185a1f1a4e66dca1b6ad9559cfe",
+          "existing_sha256": "6f5234b52aa1f6010472d56426060d7d88624185a1f1a4e66dca1b6ad9559cfe",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0114.txt",
+          "seed": "10076592750605470741",
+          "generated_sha256": "7e153fb5da4aa37b39396e7d985dc85340f9943e5009e61613037ecdbbdac77e",
+          "existing_sha256": "7e153fb5da4aa37b39396e7d985dc85340f9943e5009e61613037ecdbbdac77e",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0115.txt",
+          "seed": "7121017572161875191",
+          "generated_sha256": "f8781a6368ede3ff633fa8499cdfaf68d4b875e4ba0177fdf5447e878196fd87",
+          "existing_sha256": "f8781a6368ede3ff633fa8499cdfaf68d4b875e4ba0177fdf5447e878196fd87",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0116.txt",
+          "seed": "12756758138884743964",
+          "generated_sha256": "4f8a7e385c790b8593f370f18f60a1fa3e8247b28db8ee2278fc3f000d843658",
+          "existing_sha256": "4f8a7e385c790b8593f370f18f60a1fa3e8247b28db8ee2278fc3f000d843658",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0117.txt",
+          "seed": "12166253432880212539",
+          "generated_sha256": "b098f63548ed0bc9c744843160f286abe700e24dbf3de3a98a9e814a5fc631c4",
+          "existing_sha256": "b098f63548ed0bc9c744843160f286abe700e24dbf3de3a98a9e814a5fc631c4",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0118.txt",
+          "seed": "7111449794145344754",
+          "generated_sha256": "db9d9123e05aab3850dbfe4af617e1b1cfc8dd65fc0a46a0d1790f9976bad433",
+          "existing_sha256": "db9d9123e05aab3850dbfe4af617e1b1cfc8dd65fc0a46a0d1790f9976bad433",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0119.txt",
+          "seed": "5366155788586971707",
+          "generated_sha256": "cd7429269eb186a06b1d753572867f18d706a4bf577b6d6c0e582bacd3fb4a0f",
+          "existing_sha256": "cd7429269eb186a06b1d753572867f18d706a4bf577b6d6c0e582bacd3fb4a0f",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0120.txt",
+          "seed": "12070298309477880459",
+          "generated_sha256": "c759b78741b0b60ad893ca7b14dacb836dc90a527ff29d10da639faee870d9d4",
+          "existing_sha256": "c759b78741b0b60ad893ca7b14dacb836dc90a527ff29d10da639faee870d9d4",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0121.txt",
+          "seed": "15962595208655736280",
+          "generated_sha256": "2c50888a83caf1ed103321a3cabb719a43fdf8bf01f504a0a7efc1f38d006949",
+          "existing_sha256": "2c50888a83caf1ed103321a3cabb719a43fdf8bf01f504a0a7efc1f38d006949",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0122.txt",
+          "seed": "10000744464808177395",
+          "generated_sha256": "118ed25cd0f17b997e48d6fbb7528d6556674a6b4fbcce39436676dbb52ef58e",
+          "existing_sha256": "118ed25cd0f17b997e48d6fbb7528d6556674a6b4fbcce39436676dbb52ef58e",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0123.txt",
+          "seed": "3211626429364597590",
+          "generated_sha256": "8fa179865c44bfca3af67c1fef568bc2e7d2477a0fbdfcaf28e8e36fea3955ff",
+          "existing_sha256": "8fa179865c44bfca3af67c1fef568bc2e7d2477a0fbdfcaf28e8e36fea3955ff",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0124.txt",
+          "seed": "281053298135978846",
+          "generated_sha256": "fae99b606b249bf30eab5e021f89b60b204281f8ab4b827769b71e1fd02ea94c",
+          "existing_sha256": "fae99b606b249bf30eab5e021f89b60b204281f8ab4b827769b71e1fd02ea94c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0125.txt",
+          "seed": "18128016128485053901",
+          "generated_sha256": "f85f8bb2dc7701b93e39d40fff928bd92b046d25637f23e25ac066cea67e71ec",
+          "existing_sha256": "f85f8bb2dc7701b93e39d40fff928bd92b046d25637f23e25ac066cea67e71ec",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0126.txt",
+          "seed": "17236901749264197020",
+          "generated_sha256": "be7b6c3bf76b8f5256019f558e6e47e9136fe03b0ac7f98f1d918753508466c7",
+          "existing_sha256": "be7b6c3bf76b8f5256019f558e6e47e9136fe03b0ac7f98f1d918753508466c7",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0127.txt",
+          "seed": "9143950802496914999",
+          "generated_sha256": "7c72dba45237f8cb8182f7e280a20f3c8cceb16e223c158c97c2bbc908194a1c",
+          "existing_sha256": "7c72dba45237f8cb8182f7e280a20f3c8cceb16e223c158c97c2bbc908194a1c",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0128.txt",
+          "seed": "1048015117812896146",
+          "generated_sha256": "fd3f0261bbe8a281b86c1de562aeccb25f86680c1f116d2a3fc419dc0a53cfc9",
+          "existing_sha256": "fd3f0261bbe8a281b86c1de562aeccb25f86680c1f116d2a3fc419dc0a53cfc9",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0129.txt",
+          "seed": "1501811264724404810",
+          "generated_sha256": "e078ebaaa4fed4e1d90c3f8ef42e620a61b1ffcdb0dd850a2bfa3948c5fe449b",
+          "existing_sha256": "e078ebaaa4fed4e1d90c3f8ef42e620a61b1ffcdb0dd850a2bfa3948c5fe449b",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0130.txt",
+          "seed": "9773710823661167102",
+          "generated_sha256": "ad23d06dacb60c7a6a6f4acbbed1529d284483e6730b111e4450549335557202",
+          "existing_sha256": "ad23d06dacb60c7a6a6f4acbbed1529d284483e6730b111e4450549335557202",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0131.txt",
+          "seed": "10177033495608746764",
+          "generated_sha256": "b9142911b89367524cf6cabe738b495b11d7a78681298168ed2f7a2d527dd5df",
+          "existing_sha256": "b9142911b89367524cf6cabe738b495b11d7a78681298168ed2f7a2d527dd5df",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0132.txt",
+          "seed": "6721150443484043982",
+          "generated_sha256": "0ab7234dfdc9c866ab995ca9a68d15f4f1be5f6ab87033c46ea85c6def6674d5",
+          "existing_sha256": "0ab7234dfdc9c866ab995ca9a68d15f4f1be5f6ab87033c46ea85c6def6674d5",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0133.txt",
+          "seed": "6261446171076564618",
+          "generated_sha256": "2bcb92c410688f7b90ae8e79602f5495b9528a9d9750429c416fb8b97adad61f",
+          "existing_sha256": "2bcb92c410688f7b90ae8e79602f5495b9528a9d9750429c416fb8b97adad61f",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0134.txt",
+          "seed": "14469911373089227482",
+          "generated_sha256": "aeb30f35880f1ab007244f27ec89eb4b877a3939edef6adb50c6151a82b6146e",
+          "existing_sha256": "aeb30f35880f1ab007244f27ec89eb4b877a3939edef6adb50c6151a82b6146e",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0135.txt",
+          "seed": "10929576638021474337",
+          "generated_sha256": "c74a149b5e2b324ab3cb72e24923763318a754e0b9484e8ab800696b9cf7c25d",
+          "existing_sha256": "c74a149b5e2b324ab3cb72e24923763318a754e0b9484e8ab800696b9cf7c25d",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0136.txt",
+          "seed": "8513178951925040416",
+          "generated_sha256": "1d6b7dcf6b56ec9b3e76ad1d37a798eb08ef9488625c4bf0e128f0d8a326c925",
+          "existing_sha256": "1d6b7dcf6b56ec9b3e76ad1d37a798eb08ef9488625c4bf0e128f0d8a326c925",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0137.txt",
+          "seed": "13128650314753093919",
+          "generated_sha256": "f67d54c5164ab67c8c2ec1b734338ad821de651c545f7369f33cb29bd858b30e",
+          "existing_sha256": "f67d54c5164ab67c8c2ec1b734338ad821de651c545f7369f33cb29bd858b30e",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0138.txt",
+          "seed": "14870510469738907550",
+          "generated_sha256": "62b4021533d022f873593616c22d47a2ee1bb31129dcb0723c5fd02ecbc546ae",
+          "existing_sha256": "62b4021533d022f873593616c22d47a2ee1bb31129dcb0723c5fd02ecbc546ae",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0139.txt",
+          "seed": "12129150992941872091",
+          "generated_sha256": "7ff4a074cb0ed991d5ebac1e8ac7db3408821e332a9cdea70a8cb7520f464573",
+          "existing_sha256": "7ff4a074cb0ed991d5ebac1e8ac7db3408821e332a9cdea70a8cb7520f464573",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0140.txt",
+          "seed": "14979200483349588151",
+          "generated_sha256": "5f10b62eddc42f4bb0391126e2a6e5fa637b83651829b7dfc5c8b02f20fdcb7e",
+          "existing_sha256": "5f10b62eddc42f4bb0391126e2a6e5fa637b83651829b7dfc5c8b02f20fdcb7e",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0141.txt",
+          "seed": "38022309547210983",
+          "generated_sha256": "d13f63f574d1f39db5d0e4912eefc8b1681e235dad270ebae90a77b306a9fd9d",
+          "existing_sha256": "d13f63f574d1f39db5d0e4912eefc8b1681e235dad270ebae90a77b306a9fd9d",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0142.txt",
+          "seed": "4713115278475928251",
+          "generated_sha256": "96b02717d3844d72f869932201b510d63241f2e806e1ecbedff4a346c57bb751",
+          "existing_sha256": "96b02717d3844d72f869932201b510d63241f2e806e1ecbedff4a346c57bb751",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0143.txt",
+          "seed": "18145946776899327630",
+          "generated_sha256": "467c300abe0d6f31a9c4628e2518d42ff631adc0fae38788887d482d12b36593",
+          "existing_sha256": "467c300abe0d6f31a9c4628e2518d42ff631adc0fae38788887d482d12b36593",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0144.txt",
+          "seed": "14062969777164737358",
+          "generated_sha256": "25cf823697a98619552728e3f64d7428c4142ffd9f0b2f92c2598ea01a7a941e",
+          "existing_sha256": "25cf823697a98619552728e3f64d7428c4142ffd9f0b2f92c2598ea01a7a941e",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0145.txt",
+          "seed": "2175213723649688233",
+          "generated_sha256": "2f0c61d780a3270f43a0aaf2eb3f62111e0e8512cee16410e8d66655e0f02983",
+          "existing_sha256": "2f0c61d780a3270f43a0aaf2eb3f62111e0e8512cee16410e8d66655e0f02983",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0146.txt",
+          "seed": "14791692658476096366",
+          "generated_sha256": "c13866e152aada747def096ea16bb5f57211304366a994985a49df4ae9050bdb",
+          "existing_sha256": "c13866e152aada747def096ea16bb5f57211304366a994985a49df4ae9050bdb",
+          "generated_bytes": 1453,
+          "existing_bytes": 1453,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0147.txt",
+          "seed": "7205118397083364171",
+          "generated_sha256": "c6a091bcc19964499605ea16df7b52958b3649bc08b75b8a60686bbcfbe0aa43",
+          "existing_sha256": "c6a091bcc19964499605ea16df7b52958b3649bc08b75b8a60686bbcfbe0aa43",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0148.txt",
+          "seed": "16824405535677884368",
+          "generated_sha256": "9b28e8e090882b26426bbfb20bab003aebd26fe50a8db904f2863aa75272244c",
+          "existing_sha256": "9b28e8e090882b26426bbfb20bab003aebd26fe50a8db904f2863aa75272244c",
+          "generated_bytes": 1452,
+          "existing_bytes": 1452,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc028/0149.txt",
+          "seed": "12121999160381480281",
+          "generated_sha256": "c245e713f3913a2790ef16a903341d561ae431c4b6c682abcd11ff32e0837df7",
+          "existing_sha256": "c245e713f3913a2790ef16a903341d561ae431c4b6c682abcd11ff32e0837df7",
+          "generated_bytes": 1451,
+          "existing_bytes": 1451,
+          "byte_identical": true
+        }
+      ],
+      "bundled_development_cases": [
+        {
+          "file": "data/ahc028/0000.txt",
+          "seed": "0",
+          "generated_sha256": "108910a6e24cc5386810bc84ad0620a34462860394e185f04285f71377de071a",
+          "existing_sha256": "108910a6e24cc5386810bc84ad0620a34462860394e185f04285f71377de071a",
+          "byte_identical": true
+        },
+        {
+          "file": "data/ahc028/0001.txt",
+          "seed": "1",
+          "generated_sha256": "b36b06ba9882ded855f948b0c45d8de31359f07101f86521a0b4eba12c7b4ee7",
+          "existing_sha256": "b36b06ba9882ded855f948b0c45d8de31359f07101f86521a0b4eba12c7b4ee7",
+          "byte_identical": true
+        },
+        {
+          "file": "data/ahc028/0002.txt",
+          "seed": "2",
+          "generated_sha256": "71cebfb9611e2a1e86ec25260fd78229c6b9bc1f0b4f18c38a7bb2c420ab123d",
+          "existing_sha256": "71cebfb9611e2a1e86ec25260fd78229c6b9bc1f0b4f18c38a7bb2c420ab123d",
+          "byte_identical": true
+        }
+      ],
+      "private_matches": 150,
+      "all_private_inputs_identical": true,
+      "all_bundled_development_inputs_identical": true,
+      "wasm_binaries_identical": false,
+      "js_bridges_identical": true,
+      "ale_archive_sha256": "7bc6df6d9f1b97c57d2a540f9c286d2acc7374775fef712b37f4923bda378035",
+      "seed_strings_exactly_match_arbitrary_precision_metadata_parse": true,
+      "original_input_manifest_seeds_and_hashes_match": true,
+      "raw_metadata_file": "results/random_holdout/standings/ahc028-ale-bench-data.json",
+      "raw_metadata_sha256": "256d2eff3f4c7056fd9b20f73ddb5fc27d679c7c1f044853e05bac581a247e03",
+      "ale_bridge_member": "ahc028//visualization_server/fWRno7xB.js",
+      "ale_wasm_member": "ahc028//visualization_server/fWRno7xB_bg.wasm"
+    },
+    "ahc042": {
+      "ale_archive_url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/resolve/main/ahc042.zip",
+      "ale_bridge_sha256": "7a290f461c642a7f544a970001e7f1478cd74281e8543f12ea4ef7cd32e74c49",
+      "ale_wasm_sha256": "28b543f22453acd9430944b52e76dbe146abebaccb4e7b606aee572f30becd48",
+      "original_bridge_sha256": "7a290f461c642a7f544a970001e7f1478cd74281e8543f12ea4ef7cd32e74c49",
+      "original_wasm_sha256": "f281f4d8fd031aba54be0a47b59bd2bc75d95f6bc034c9a4936109a58c668b71",
+      "original_generator_url": "https://img.atcoder.jp/ahc042/cnhLtdRT.js",
+      "original_wasm_url": "https://img.atcoder.jp/ahc042/cnhLtdRT_bg.wasm",
+      "seed_file": "results/random_holdout/standings/ahc042-ale-private-seeds-strings.json",
+      "seed_file_sha256": "2ffce2b7123b22a98f5a2e9f4c37825c93fd1f7096c0860cfa10337118a7550f",
+      "original_provenance_file": "data/original_contest/ahc042/provenance.json",
+      "original_provenance_sha256": "fd1f060261191676c468130d160eff5b6f283ccd1ddf629af7e5898044578d34",
+      "decimal_strings_verified": true,
+      "generator_options": "new GenOption(); unmodified official defaults",
+      "normalization": "none; exact UTF-8 bytes",
+      "private_case_count": 150,
+      "cases": [
+        {
+          "file": "data/original_contest/ahc042/0000.txt",
+          "seed": "6880802563252043782",
+          "generated_sha256": "8e931c01e660299c3a36f8b07a21c939b3f00d8f4ef38f895469272285f804b4",
+          "existing_sha256": "8e931c01e660299c3a36f8b07a21c939b3f00d8f4ef38f895469272285f804b4",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0001.txt",
+          "seed": "15975898392536273711",
+          "generated_sha256": "c62f9490c75e89bc95c56d4c7b4d048b246a9c7c8a81adf231e1fd983e111a94",
+          "existing_sha256": "c62f9490c75e89bc95c56d4c7b4d048b246a9c7c8a81adf231e1fd983e111a94",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0002.txt",
+          "seed": "2945133012012197472",
+          "generated_sha256": "74fadabe1f3d5b84afd1dadce323c573ee451da0a6bb7e3f33e6f05329514b19",
+          "existing_sha256": "74fadabe1f3d5b84afd1dadce323c573ee451da0a6bb7e3f33e6f05329514b19",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0003.txt",
+          "seed": "5496968391733364566",
+          "generated_sha256": "16bc6bd371bee3e35d4db4fa08b1f7cf7fac3c10a2975d39481c9c0b0196131d",
+          "existing_sha256": "16bc6bd371bee3e35d4db4fa08b1f7cf7fac3c10a2975d39481c9c0b0196131d",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0004.txt",
+          "seed": "649495298700560739",
+          "generated_sha256": "f038c246be689f5caba0a4203f9997ce39ebffaecbad63efcc21cdd9ff5972da",
+          "existing_sha256": "f038c246be689f5caba0a4203f9997ce39ebffaecbad63efcc21cdd9ff5972da",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0005.txt",
+          "seed": "16739479052466167557",
+          "generated_sha256": "23b977aae940dc5c6c6a9d734fad1a59b61607cb3d14efe01db31075c55404ee",
+          "existing_sha256": "23b977aae940dc5c6c6a9d734fad1a59b61607cb3d14efe01db31075c55404ee",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0006.txt",
+          "seed": "10386404328749237228",
+          "generated_sha256": "c3dbcce689f2689f2288323070fcf80eb15ca1ca112e3fa1b82158543a7f6b60",
+          "existing_sha256": "c3dbcce689f2689f2288323070fcf80eb15ca1ca112e3fa1b82158543a7f6b60",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0007.txt",
+          "seed": "2347877990566407087",
+          "generated_sha256": "3d306ce4e8f97063f33405966327b80eefc409c10c9ece8d85f66419980855aa",
+          "existing_sha256": "3d306ce4e8f97063f33405966327b80eefc409c10c9ece8d85f66419980855aa",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0008.txt",
+          "seed": "3948036297346606660",
+          "generated_sha256": "3b0e8703238393ebe7660a2ed23a9ff91127292f97f6593eae2d507a7ffc4ff5",
+          "existing_sha256": "3b0e8703238393ebe7660a2ed23a9ff91127292f97f6593eae2d507a7ffc4ff5",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0009.txt",
+          "seed": "11242102967208890718",
+          "generated_sha256": "350896d46ce537f921a43d973774a533370812ec9536f9df6ded54f22f2a6540",
+          "existing_sha256": "350896d46ce537f921a43d973774a533370812ec9536f9df6ded54f22f2a6540",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0010.txt",
+          "seed": "14652520455051216755",
+          "generated_sha256": "1e3c371cb68919171cde732b8b01992c8042512ac1d7d5fa604267363ff85928",
+          "existing_sha256": "1e3c371cb68919171cde732b8b01992c8042512ac1d7d5fa604267363ff85928",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0011.txt",
+          "seed": "13963861953262361111",
+          "generated_sha256": "94ff01f00f06677841958e6845804b9c896f3f89ac33b841d97ab00fa236bdaa",
+          "existing_sha256": "94ff01f00f06677841958e6845804b9c896f3f89ac33b841d97ab00fa236bdaa",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0012.txt",
+          "seed": "5626342033870138373",
+          "generated_sha256": "2844e2c6db03e14658b0941356055f1c6e2499a54bed84bb90febe9957c8478d",
+          "existing_sha256": "2844e2c6db03e14658b0941356055f1c6e2499a54bed84bb90febe9957c8478d",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0013.txt",
+          "seed": "7168873535260338506",
+          "generated_sha256": "f025fd575ed61a177149d8f738214172cbbbb527ee789108e5fbf71581d9cb59",
+          "existing_sha256": "f025fd575ed61a177149d8f738214172cbbbb527ee789108e5fbf71581d9cb59",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0014.txt",
+          "seed": "1210356157351378402",
+          "generated_sha256": "5fc1510853e75c4548e97694f41b03d9526041ca151fa7d9ec4d9580e4d003d2",
+          "existing_sha256": "5fc1510853e75c4548e97694f41b03d9526041ca151fa7d9ec4d9580e4d003d2",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0015.txt",
+          "seed": "10385461662757277480",
+          "generated_sha256": "864fa7d6d6c61e676356037e07dda2bbd38872a596f0ebb6f16c25cac803056c",
+          "existing_sha256": "864fa7d6d6c61e676356037e07dda2bbd38872a596f0ebb6f16c25cac803056c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0016.txt",
+          "seed": "7824647934129394822",
+          "generated_sha256": "2a67182a8c15d8800fed9685a7edb67269df18fbc88300027160ba14c7a3be4b",
+          "existing_sha256": "2a67182a8c15d8800fed9685a7edb67269df18fbc88300027160ba14c7a3be4b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0017.txt",
+          "seed": "10347555978910623859",
+          "generated_sha256": "378c6129c04ff4e43e1ed4dfbfee4846264b7b0b01e1d62cb5406314c4924dfb",
+          "existing_sha256": "378c6129c04ff4e43e1ed4dfbfee4846264b7b0b01e1d62cb5406314c4924dfb",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0018.txt",
+          "seed": "10189136071598820447",
+          "generated_sha256": "b4051430a6bb350f947513ebc78b43331b974692001b462b2de51afe9b674806",
+          "existing_sha256": "b4051430a6bb350f947513ebc78b43331b974692001b462b2de51afe9b674806",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0019.txt",
+          "seed": "17005405212749911521",
+          "generated_sha256": "fe30456bdcc533a318765ab18a6edc3a4f36d5257b4bcacbc2d296d21fab3933",
+          "existing_sha256": "fe30456bdcc533a318765ab18a6edc3a4f36d5257b4bcacbc2d296d21fab3933",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0020.txt",
+          "seed": "12935373521828909896",
+          "generated_sha256": "8015d74f9b2d18b7d02b26aace711eb2b8cde3bc93d46889db85e117d4fc5889",
+          "existing_sha256": "8015d74f9b2d18b7d02b26aace711eb2b8cde3bc93d46889db85e117d4fc5889",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0021.txt",
+          "seed": "6074908841301391865",
+          "generated_sha256": "d9fdc9d4f20b35d879b0d4703d1ec511e973f90f69f54d9da6ed57f0f602d374",
+          "existing_sha256": "d9fdc9d4f20b35d879b0d4703d1ec511e973f90f69f54d9da6ed57f0f602d374",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0022.txt",
+          "seed": "9485915037799662939",
+          "generated_sha256": "49b990fd17275616fdf4b94c0173e4d6a380e83b47f6b3e7776ce0db51e77e57",
+          "existing_sha256": "49b990fd17275616fdf4b94c0173e4d6a380e83b47f6b3e7776ce0db51e77e57",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0023.txt",
+          "seed": "17746901923481091329",
+          "generated_sha256": "85596950127303fecd7a9f59cedd0782783b681b167380f10bf86f59607318a0",
+          "existing_sha256": "85596950127303fecd7a9f59cedd0782783b681b167380f10bf86f59607318a0",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0024.txt",
+          "seed": "2516582311893323908",
+          "generated_sha256": "1fca63841c4150d6f0de481c77e3597ed066fe90db2787642e9616c45e11a00c",
+          "existing_sha256": "1fca63841c4150d6f0de481c77e3597ed066fe90db2787642e9616c45e11a00c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0025.txt",
+          "seed": "7720020983181093120",
+          "generated_sha256": "b912579951fe1eb7606c3bb8861bf8693b81d3e9d2c6ebbcec37c709a7a7f9b0",
+          "existing_sha256": "b912579951fe1eb7606c3bb8861bf8693b81d3e9d2c6ebbcec37c709a7a7f9b0",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0026.txt",
+          "seed": "8426318826172321110",
+          "generated_sha256": "ac7e10e3955f76213e7b11484a0af094638bde33f3810505a963b2af074788b9",
+          "existing_sha256": "ac7e10e3955f76213e7b11484a0af094638bde33f3810505a963b2af074788b9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0027.txt",
+          "seed": "16294258189915938848",
+          "generated_sha256": "64405a56aad0670823ba087093d628be64bd64b8a7bfb3a3506cd36b9be57412",
+          "existing_sha256": "64405a56aad0670823ba087093d628be64bd64b8a7bfb3a3506cd36b9be57412",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0028.txt",
+          "seed": "1362806211320567011",
+          "generated_sha256": "9d202ab598a4ab6720a086f4189ec86295fc7b573c852c22da26c8f21502754d",
+          "existing_sha256": "9d202ab598a4ab6720a086f4189ec86295fc7b573c852c22da26c8f21502754d",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0029.txt",
+          "seed": "9142708539447708517",
+          "generated_sha256": "3dcff4f71ff27c7a1558d3f93d9380fb87a9baa0ef1f4ba8d4d8470cdbb6d3f2",
+          "existing_sha256": "3dcff4f71ff27c7a1558d3f93d9380fb87a9baa0ef1f4ba8d4d8470cdbb6d3f2",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0030.txt",
+          "seed": "9754666659279865364",
+          "generated_sha256": "dfc59113e64894a0a7c5db216ab70fcf6b6d17a8ca001f1321a6f52dbe0e83cc",
+          "existing_sha256": "dfc59113e64894a0a7c5db216ab70fcf6b6d17a8ca001f1321a6f52dbe0e83cc",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0031.txt",
+          "seed": "5074519355562725750",
+          "generated_sha256": "389cdae17e1f94dcf6ac42b108dd02df09bf4d31cca8c1fbc2129bd527340431",
+          "existing_sha256": "389cdae17e1f94dcf6ac42b108dd02df09bf4d31cca8c1fbc2129bd527340431",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0032.txt",
+          "seed": "15200052176182112895",
+          "generated_sha256": "7e483b33d4b7748f961c3e6e14cbf125bfd7897ff5c601c7602610e820d088f1",
+          "existing_sha256": "7e483b33d4b7748f961c3e6e14cbf125bfd7897ff5c601c7602610e820d088f1",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0033.txt",
+          "seed": "10134314136841678616",
+          "generated_sha256": "3770a36d9c451de9d3e1dee3aec91c2814209b5a861c62acb6d73a8a06487825",
+          "existing_sha256": "3770a36d9c451de9d3e1dee3aec91c2814209b5a861c62acb6d73a8a06487825",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0034.txt",
+          "seed": "16737801905535567257",
+          "generated_sha256": "bffc9b380ac83fae649c9fd6a08de6fe4523538475bd8cd360fa1320549efd03",
+          "existing_sha256": "bffc9b380ac83fae649c9fd6a08de6fe4523538475bd8cd360fa1320549efd03",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0035.txt",
+          "seed": "4467091566140988211",
+          "generated_sha256": "b8cce5e55f2e0e933742664b032e95ab84eb36299810b34ecc3d2b15ad757ae5",
+          "existing_sha256": "b8cce5e55f2e0e933742664b032e95ab84eb36299810b34ecc3d2b15ad757ae5",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0036.txt",
+          "seed": "18425617499796181912",
+          "generated_sha256": "9638245c2f69b50f10a0541683c0243525bd156e738ee3ed3076440a65ef4ec6",
+          "existing_sha256": "9638245c2f69b50f10a0541683c0243525bd156e738ee3ed3076440a65ef4ec6",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0037.txt",
+          "seed": "12145961313600799513",
+          "generated_sha256": "e08721897901edfe598c287bc1470747774fe6d7a5f7469d0ecac6546b83259f",
+          "existing_sha256": "e08721897901edfe598c287bc1470747774fe6d7a5f7469d0ecac6546b83259f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0038.txt",
+          "seed": "8031251826353417968",
+          "generated_sha256": "18031d1e67cc10d221c18a072c2b8d547018b97722cc53f9e3ffa907261263f9",
+          "existing_sha256": "18031d1e67cc10d221c18a072c2b8d547018b97722cc53f9e3ffa907261263f9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0039.txt",
+          "seed": "2788765604776544040",
+          "generated_sha256": "0b9fbe85937cbcb731be3cdc768a60fdc1d1b2f7be46faf59d7e6039f7393cd9",
+          "existing_sha256": "0b9fbe85937cbcb731be3cdc768a60fdc1d1b2f7be46faf59d7e6039f7393cd9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0040.txt",
+          "seed": "12141814430482682014",
+          "generated_sha256": "d558c07bf57decd51df21ebf0a4ffa1a6ba285a5e5b26382a5753a3186b3a9d5",
+          "existing_sha256": "d558c07bf57decd51df21ebf0a4ffa1a6ba285a5e5b26382a5753a3186b3a9d5",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0041.txt",
+          "seed": "17593914717979366343",
+          "generated_sha256": "1aa613c68b142dc77bb59341a765b87319b503f297afbea9a8817928ae578dfd",
+          "existing_sha256": "1aa613c68b142dc77bb59341a765b87319b503f297afbea9a8817928ae578dfd",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0042.txt",
+          "seed": "14596341723916948243",
+          "generated_sha256": "f28d741f27453afdcf678c529ef26c227a604aa058e832a7aee0cb6e9baef49f",
+          "existing_sha256": "f28d741f27453afdcf678c529ef26c227a604aa058e832a7aee0cb6e9baef49f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0043.txt",
+          "seed": "1431607103206900591",
+          "generated_sha256": "46aaab94b5ebb4c29cf998f58b85186ee3dc3591676a5245c92fdd23d58798de",
+          "existing_sha256": "46aaab94b5ebb4c29cf998f58b85186ee3dc3591676a5245c92fdd23d58798de",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0044.txt",
+          "seed": "5920831437348529903",
+          "generated_sha256": "375bf088f0f70e4a6cd9dea86cce6e9ba9043ad19bd79ae16bab2a328249b7d4",
+          "existing_sha256": "375bf088f0f70e4a6cd9dea86cce6e9ba9043ad19bd79ae16bab2a328249b7d4",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0045.txt",
+          "seed": "7716940605520735515",
+          "generated_sha256": "379120757276b67a5e3218f3a31b25a8145761d5c1f3d14fb40826065904dc0f",
+          "existing_sha256": "379120757276b67a5e3218f3a31b25a8145761d5c1f3d14fb40826065904dc0f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0046.txt",
+          "seed": "6561087496298892812",
+          "generated_sha256": "773f94dc10e85044ed74d4612de96e0784e17a004cec1f9e7e8b9fb8ae083b0c",
+          "existing_sha256": "773f94dc10e85044ed74d4612de96e0784e17a004cec1f9e7e8b9fb8ae083b0c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0047.txt",
+          "seed": "15589030037529214317",
+          "generated_sha256": "a384b48ec1c0fe060bc0f568c6a561df550c0ec6121a1dca57d44c109aa63f51",
+          "existing_sha256": "a384b48ec1c0fe060bc0f568c6a561df550c0ec6121a1dca57d44c109aa63f51",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0048.txt",
+          "seed": "7847413204070696202",
+          "generated_sha256": "9a9b52eaaf9546615bdc9a6930b291968fda9280adb0120272e2f560a8b2542f",
+          "existing_sha256": "9a9b52eaaf9546615bdc9a6930b291968fda9280adb0120272e2f560a8b2542f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0049.txt",
+          "seed": "4003978064130794057",
+          "generated_sha256": "77f020f690b7e2c69396b25196fcddbaada97c9484160a31a888bd2e2ff51222",
+          "existing_sha256": "77f020f690b7e2c69396b25196fcddbaada97c9484160a31a888bd2e2ff51222",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0050.txt",
+          "seed": "2228657203571637024",
+          "generated_sha256": "e10f3865405fe04bf215196186904b23510c4f00488ecbc31a5a5ffbab0b00c1",
+          "existing_sha256": "e10f3865405fe04bf215196186904b23510c4f00488ecbc31a5a5ffbab0b00c1",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0051.txt",
+          "seed": "16425064355697053579",
+          "generated_sha256": "ba7951930d2087c9f3087de885d3aed7f2f3860f31ba654a234bb72a74627e16",
+          "existing_sha256": "ba7951930d2087c9f3087de885d3aed7f2f3860f31ba654a234bb72a74627e16",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0052.txt",
+          "seed": "4658168690113684655",
+          "generated_sha256": "4babafebc5d94cd18c7b6fa850b082eaede0daf9800255ec49f9fc579a3eafd9",
+          "existing_sha256": "4babafebc5d94cd18c7b6fa850b082eaede0daf9800255ec49f9fc579a3eafd9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0053.txt",
+          "seed": "17471055024705217587",
+          "generated_sha256": "bc4190711912dc38acf5ca65d4fa76741f1d50a0ca68f0afd9cf19a4c203880e",
+          "existing_sha256": "bc4190711912dc38acf5ca65d4fa76741f1d50a0ca68f0afd9cf19a4c203880e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0054.txt",
+          "seed": "7531726127374850475",
+          "generated_sha256": "319c6754ae35f378d57d754597275cf886b35b0f8e5afd3b27e217b379a86b37",
+          "existing_sha256": "319c6754ae35f378d57d754597275cf886b35b0f8e5afd3b27e217b379a86b37",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0055.txt",
+          "seed": "7093378417013162246",
+          "generated_sha256": "4519b2f8f68b166d5373d8f713facc91fb9b13e0aa2b6e7341d4222a34da708d",
+          "existing_sha256": "4519b2f8f68b166d5373d8f713facc91fb9b13e0aa2b6e7341d4222a34da708d",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0056.txt",
+          "seed": "18221445723560746088",
+          "generated_sha256": "d464ae240437bd407d5b1fbea5a18baa4fcb382e65336ce648ab431b7bbe671d",
+          "existing_sha256": "d464ae240437bd407d5b1fbea5a18baa4fcb382e65336ce648ab431b7bbe671d",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0057.txt",
+          "seed": "5516677254606320290",
+          "generated_sha256": "ee2340ef0687dba6a0efb46ec757cdda58d53ee4771b983f3dbfd69a7626ca19",
+          "existing_sha256": "ee2340ef0687dba6a0efb46ec757cdda58d53ee4771b983f3dbfd69a7626ca19",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0058.txt",
+          "seed": "659521353966161191",
+          "generated_sha256": "ff5985d450f09b199f3697c398767204a409f230adb4cf1237e02132cd9ba8c0",
+          "existing_sha256": "ff5985d450f09b199f3697c398767204a409f230adb4cf1237e02132cd9ba8c0",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0059.txt",
+          "seed": "11718793420373566204",
+          "generated_sha256": "e4e905eb4b9a1cebcd89dd41644dbc5a083368e016670fe588ea4842f8675986",
+          "existing_sha256": "e4e905eb4b9a1cebcd89dd41644dbc5a083368e016670fe588ea4842f8675986",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0060.txt",
+          "seed": "2810610854512831506",
+          "generated_sha256": "d7e47aa48ef7445c78171797205fa04226a513ebf6c0687a50b19007b14e0664",
+          "existing_sha256": "d7e47aa48ef7445c78171797205fa04226a513ebf6c0687a50b19007b14e0664",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0061.txt",
+          "seed": "6382973598179189923",
+          "generated_sha256": "969fb3223f8e240b4b759480013c18b6c1f441f3cf116482ed96aa4f44485295",
+          "existing_sha256": "969fb3223f8e240b4b759480013c18b6c1f441f3cf116482ed96aa4f44485295",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0062.txt",
+          "seed": "798553458193971594",
+          "generated_sha256": "115fc8ec4debc2a07c3acb180ffd195fa2e7fcbce683fcf44055f964c93f0c57",
+          "existing_sha256": "115fc8ec4debc2a07c3acb180ffd195fa2e7fcbce683fcf44055f964c93f0c57",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0063.txt",
+          "seed": "18404998045500844405",
+          "generated_sha256": "725fd86caca490163ad857893f80c36657cf30d01f2064f36d0ad0206e954777",
+          "existing_sha256": "725fd86caca490163ad857893f80c36657cf30d01f2064f36d0ad0206e954777",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0064.txt",
+          "seed": "6139758948430557016",
+          "generated_sha256": "78eab08252ad5ebd257ee9ef0a365d02e0388611fbccd848dc237e8ff1085088",
+          "existing_sha256": "78eab08252ad5ebd257ee9ef0a365d02e0388611fbccd848dc237e8ff1085088",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0065.txt",
+          "seed": "16677739657937644794",
+          "generated_sha256": "58c67bc0c48caf3dcc9fe95aa45394a81fa2a08a2c17c3976509ccd8befa0dcb",
+          "existing_sha256": "58c67bc0c48caf3dcc9fe95aa45394a81fa2a08a2c17c3976509ccd8befa0dcb",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0066.txt",
+          "seed": "6180092458660049233",
+          "generated_sha256": "adb708bf5b292684f3eeb1ec006b87e6a8fb675beca87a0412bacd2fb6510c94",
+          "existing_sha256": "adb708bf5b292684f3eeb1ec006b87e6a8fb675beca87a0412bacd2fb6510c94",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0067.txt",
+          "seed": "9755096698364938212",
+          "generated_sha256": "2c5c7a343716c394a2046b5e598f6d6a73b383b6122dde072b678b441ca866f5",
+          "existing_sha256": "2c5c7a343716c394a2046b5e598f6d6a73b383b6122dde072b678b441ca866f5",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0068.txt",
+          "seed": "16566822894397717054",
+          "generated_sha256": "b59bc72f5301f9deffa672dfc60ba6f42bd47fda4e027c2798a991f8452b150c",
+          "existing_sha256": "b59bc72f5301f9deffa672dfc60ba6f42bd47fda4e027c2798a991f8452b150c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0069.txt",
+          "seed": "4769106513501198982",
+          "generated_sha256": "51a109373e8f85637653108c4c73eb11067d7ef61a2b4a4ea2eb6e727c96da57",
+          "existing_sha256": "51a109373e8f85637653108c4c73eb11067d7ef61a2b4a4ea2eb6e727c96da57",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0070.txt",
+          "seed": "3879622153691331806",
+          "generated_sha256": "e3ddcc7bb0fa339b5dd278e7b93ec84cd6d6aeb23bcf554cec948eadc30ec5fe",
+          "existing_sha256": "e3ddcc7bb0fa339b5dd278e7b93ec84cd6d6aeb23bcf554cec948eadc30ec5fe",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0071.txt",
+          "seed": "13309013298186644185",
+          "generated_sha256": "e219967f731683a950ebd33cecf4e18cac2963cd24a8da8223a04cd6c3f62986",
+          "existing_sha256": "e219967f731683a950ebd33cecf4e18cac2963cd24a8da8223a04cd6c3f62986",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0072.txt",
+          "seed": "2187653134433759417",
+          "generated_sha256": "ea09d7b2174934a87316b42f1a457c134ce5c7a081c02147a9e3386c7f6e63f4",
+          "existing_sha256": "ea09d7b2174934a87316b42f1a457c134ce5c7a081c02147a9e3386c7f6e63f4",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0073.txt",
+          "seed": "11934140504350707534",
+          "generated_sha256": "18384a8435c3ea2c4975d7a75f5eba86794bbdb24212097069ee1a25216b4c8c",
+          "existing_sha256": "18384a8435c3ea2c4975d7a75f5eba86794bbdb24212097069ee1a25216b4c8c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0074.txt",
+          "seed": "17841470290933426503",
+          "generated_sha256": "464896719539c5abd389dec5bf87a2ecbfe013414a4d0335c1a83752d3588e84",
+          "existing_sha256": "464896719539c5abd389dec5bf87a2ecbfe013414a4d0335c1a83752d3588e84",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0075.txt",
+          "seed": "11742101488072781612",
+          "generated_sha256": "ca97cd7f1fbcfd927406985c833f2ffd5cc68649baea0cad59364219b18c13cf",
+          "existing_sha256": "ca97cd7f1fbcfd927406985c833f2ffd5cc68649baea0cad59364219b18c13cf",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0076.txt",
+          "seed": "6708840961904689253",
+          "generated_sha256": "e5504550a1b0c8a0064a251acc9cc6daed2d075b6323116f5b65924727b8d0f6",
+          "existing_sha256": "e5504550a1b0c8a0064a251acc9cc6daed2d075b6323116f5b65924727b8d0f6",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0077.txt",
+          "seed": "338102927055166746",
+          "generated_sha256": "3bf20e4d34774b9dd03229cb2230b00603f7a637ed8ebff554dc6e6e5fe299d9",
+          "existing_sha256": "3bf20e4d34774b9dd03229cb2230b00603f7a637ed8ebff554dc6e6e5fe299d9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0078.txt",
+          "seed": "4127556239790324002",
+          "generated_sha256": "96ea834920e0ba69cd1f05ed26f4cef2a8afb057746e0361335be76b0302cb86",
+          "existing_sha256": "96ea834920e0ba69cd1f05ed26f4cef2a8afb057746e0361335be76b0302cb86",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0079.txt",
+          "seed": "14268681722213962065",
+          "generated_sha256": "18e338520274e39bd8a09fb83c4b7067aca6d808d4db44c57a465a67ba20406c",
+          "existing_sha256": "18e338520274e39bd8a09fb83c4b7067aca6d808d4db44c57a465a67ba20406c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0080.txt",
+          "seed": "631954807599231333",
+          "generated_sha256": "baa692f9b9846428a7d3b531f53325cb792a2bfe1439e7d1c9e7a2328c6bb15b",
+          "existing_sha256": "baa692f9b9846428a7d3b531f53325cb792a2bfe1439e7d1c9e7a2328c6bb15b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0081.txt",
+          "seed": "4004274886856770904",
+          "generated_sha256": "0ffbbfd3f005acae21c591be5eea22914e2cbff36ea0561206a220d59c9bf34c",
+          "existing_sha256": "0ffbbfd3f005acae21c591be5eea22914e2cbff36ea0561206a220d59c9bf34c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0082.txt",
+          "seed": "8637851900524665595",
+          "generated_sha256": "55bd4a0deb3f7d0d6c7b0ff264210e51ad4b76be4cc0d034b24b29966a051480",
+          "existing_sha256": "55bd4a0deb3f7d0d6c7b0ff264210e51ad4b76be4cc0d034b24b29966a051480",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0083.txt",
+          "seed": "1397786120228592378",
+          "generated_sha256": "13e27bdbbbd6af50e1a2202bf832f5a876d605f219204c30940e14a17ba8dc9e",
+          "existing_sha256": "13e27bdbbbd6af50e1a2202bf832f5a876d605f219204c30940e14a17ba8dc9e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0084.txt",
+          "seed": "7197702153116759062",
+          "generated_sha256": "a8c6fcd001df50fdd48bdf87586f9c2b1b9f36c6e29f6edb02c96a0c0c66b41e",
+          "existing_sha256": "a8c6fcd001df50fdd48bdf87586f9c2b1b9f36c6e29f6edb02c96a0c0c66b41e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0085.txt",
+          "seed": "7481255130751083061",
+          "generated_sha256": "0dc4184038d02591d6f3d8c40513323a9b9a26f6ab90329da67812e4647f2d41",
+          "existing_sha256": "0dc4184038d02591d6f3d8c40513323a9b9a26f6ab90329da67812e4647f2d41",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0086.txt",
+          "seed": "17364010092637449083",
+          "generated_sha256": "e76b6d75302f6f77bf08cb18c947491c306802c36d2582f19492b51e8896ac02",
+          "existing_sha256": "e76b6d75302f6f77bf08cb18c947491c306802c36d2582f19492b51e8896ac02",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0087.txt",
+          "seed": "11429093977779437847",
+          "generated_sha256": "92d36cd76b8b1199d967c9c623a597f3d8bf54dbba120fb253ffb1a81ddfe257",
+          "existing_sha256": "92d36cd76b8b1199d967c9c623a597f3d8bf54dbba120fb253ffb1a81ddfe257",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0088.txt",
+          "seed": "10357762352825463332",
+          "generated_sha256": "7b8475f037e9b4464e86b76692f31714492f0f4ced39ee053dfc34c02527d0f9",
+          "existing_sha256": "7b8475f037e9b4464e86b76692f31714492f0f4ced39ee053dfc34c02527d0f9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0089.txt",
+          "seed": "16963468934012516334",
+          "generated_sha256": "9597124aa3b6b06089a61cf128b4eaf91ea9bbb245b03ab42aa3b34c93ad3858",
+          "existing_sha256": "9597124aa3b6b06089a61cf128b4eaf91ea9bbb245b03ab42aa3b34c93ad3858",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0090.txt",
+          "seed": "40394609339569659",
+          "generated_sha256": "8be102ea17a066101c60323a19ae622ce812a36df994e1dd14e77851fea34c53",
+          "existing_sha256": "8be102ea17a066101c60323a19ae622ce812a36df994e1dd14e77851fea34c53",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0091.txt",
+          "seed": "7740444000326940685",
+          "generated_sha256": "c958e35ff70adb62a97687947ae5a131a471bfd888ac22903e3b6457fa3d7242",
+          "existing_sha256": "c958e35ff70adb62a97687947ae5a131a471bfd888ac22903e3b6457fa3d7242",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0092.txt",
+          "seed": "5282077755532138335",
+          "generated_sha256": "110aa7674e69306243a193456fd7631fa73d351a30ba62a68a6fc0c314b2a7e1",
+          "existing_sha256": "110aa7674e69306243a193456fd7631fa73d351a30ba62a68a6fc0c314b2a7e1",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0093.txt",
+          "seed": "14486857627047587930",
+          "generated_sha256": "87e5f8a6da13fe3da4b6ff557fd75d6278ef9f0217ef8071c5cec2d1150f5e3f",
+          "existing_sha256": "87e5f8a6da13fe3da4b6ff557fd75d6278ef9f0217ef8071c5cec2d1150f5e3f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0094.txt",
+          "seed": "15542188931550060356",
+          "generated_sha256": "2138ca38761dbefe7de2a74800f37b964493e7efc4805e543043ac3eba5129bb",
+          "existing_sha256": "2138ca38761dbefe7de2a74800f37b964493e7efc4805e543043ac3eba5129bb",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0095.txt",
+          "seed": "18061929605522148038",
+          "generated_sha256": "c880f2cfdba59c608aa2b3fca8b5796300dc504c3837bec70e04ba391a5ac3ad",
+          "existing_sha256": "c880f2cfdba59c608aa2b3fca8b5796300dc504c3837bec70e04ba391a5ac3ad",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0096.txt",
+          "seed": "4916751254746679490",
+          "generated_sha256": "6a6fa740a349e31f75d0ae52f9e3a07991ad0f25cd61fbc0ae9273efbdd51319",
+          "existing_sha256": "6a6fa740a349e31f75d0ae52f9e3a07991ad0f25cd61fbc0ae9273efbdd51319",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0097.txt",
+          "seed": "10906305243270007652",
+          "generated_sha256": "5864acb6cee9d81e9659b92f0f28f3f59ee24f25fd3d74a909f08d780d74423b",
+          "existing_sha256": "5864acb6cee9d81e9659b92f0f28f3f59ee24f25fd3d74a909f08d780d74423b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0098.txt",
+          "seed": "9370439278346077241",
+          "generated_sha256": "550549f44ab225a74eef238df60c873b1bf3f095ed85a6cab4c7b07719e69614",
+          "existing_sha256": "550549f44ab225a74eef238df60c873b1bf3f095ed85a6cab4c7b07719e69614",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0099.txt",
+          "seed": "16042616886022606105",
+          "generated_sha256": "99c92fef035c9230b96a8c20de800aa4ee234827e9ac1de7d99fc6a3491982ad",
+          "existing_sha256": "99c92fef035c9230b96a8c20de800aa4ee234827e9ac1de7d99fc6a3491982ad",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0100.txt",
+          "seed": "7563099398633280280",
+          "generated_sha256": "0d71aa7761b9928c26cf2cb6cd224b6d73e7d0d0f8c82ace25952d1689ae3963",
+          "existing_sha256": "0d71aa7761b9928c26cf2cb6cd224b6d73e7d0d0f8c82ace25952d1689ae3963",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0101.txt",
+          "seed": "5077953076611629979",
+          "generated_sha256": "1573fdd3cf142d67700446f6009f843eaad40ed9b0007beb67bca1f8366711b8",
+          "existing_sha256": "1573fdd3cf142d67700446f6009f843eaad40ed9b0007beb67bca1f8366711b8",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0102.txt",
+          "seed": "5057052413427113760",
+          "generated_sha256": "79fb3a61f7dc61b918183f5d19d910af4b84b1cf400a119142bb1b16491192ef",
+          "existing_sha256": "79fb3a61f7dc61b918183f5d19d910af4b84b1cf400a119142bb1b16491192ef",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0103.txt",
+          "seed": "14572784403554465368",
+          "generated_sha256": "50a12e603a6a833991df2433b74c3e8430e19d9c4e019396948ff6d3d77a2928",
+          "existing_sha256": "50a12e603a6a833991df2433b74c3e8430e19d9c4e019396948ff6d3d77a2928",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0104.txt",
+          "seed": "9466518012815511660",
+          "generated_sha256": "28c4f0dd74180ec97250ace6ee0fc7877a13c3727ea12cc5e4d8f6c682dc8b5b",
+          "existing_sha256": "28c4f0dd74180ec97250ace6ee0fc7877a13c3727ea12cc5e4d8f6c682dc8b5b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0105.txt",
+          "seed": "3005570901373507924",
+          "generated_sha256": "51f525e6c017866113a57cd978d693ad52beb3ea5e0036e6cb8a632c797ccbcb",
+          "existing_sha256": "51f525e6c017866113a57cd978d693ad52beb3ea5e0036e6cb8a632c797ccbcb",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0106.txt",
+          "seed": "6647771989106245235",
+          "generated_sha256": "6fa8b30b9a261a7c56cf5aef416928f4bfa06b2db2c39a20344753fb71a3d54f",
+          "existing_sha256": "6fa8b30b9a261a7c56cf5aef416928f4bfa06b2db2c39a20344753fb71a3d54f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0107.txt",
+          "seed": "5086323913762222037",
+          "generated_sha256": "55545ecde27aed21962df7452ec8c9e60c0b158b1052e91aed465123b4baa6a9",
+          "existing_sha256": "55545ecde27aed21962df7452ec8c9e60c0b158b1052e91aed465123b4baa6a9",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0108.txt",
+          "seed": "13253233345171933487",
+          "generated_sha256": "1c506ad02e66e1612382aa76694fbe590294b5df30f9de351f08c82d9e405115",
+          "existing_sha256": "1c506ad02e66e1612382aa76694fbe590294b5df30f9de351f08c82d9e405115",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0109.txt",
+          "seed": "12439717519136932332",
+          "generated_sha256": "929c49e61ed030b3c99a6d20ae437421ca6be02168ce6e98a0102214d6095b11",
+          "existing_sha256": "929c49e61ed030b3c99a6d20ae437421ca6be02168ce6e98a0102214d6095b11",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0110.txt",
+          "seed": "14122919219147996522",
+          "generated_sha256": "0ff5aa250782fda831aade91f2fabd50933b3e5bd097caacf05949f2c267f9b3",
+          "existing_sha256": "0ff5aa250782fda831aade91f2fabd50933b3e5bd097caacf05949f2c267f9b3",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0111.txt",
+          "seed": "17933711929451872733",
+          "generated_sha256": "2e13b7119c78ad61930c5584721f3d1cfce4976e8993bb013e3a0e3fcd1b6e0b",
+          "existing_sha256": "2e13b7119c78ad61930c5584721f3d1cfce4976e8993bb013e3a0e3fcd1b6e0b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0112.txt",
+          "seed": "8955552947117143039",
+          "generated_sha256": "1e7f37ba46cb7637001ee5adb36a0fc6e8e2d970c06390bcdd674f4ea7e84c20",
+          "existing_sha256": "1e7f37ba46cb7637001ee5adb36a0fc6e8e2d970c06390bcdd674f4ea7e84c20",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0113.txt",
+          "seed": "1269199167149819603",
+          "generated_sha256": "b3e5287c8cf1356d7755d8ef5eca53874020d1e977e0f8087930ce394c7a934b",
+          "existing_sha256": "b3e5287c8cf1356d7755d8ef5eca53874020d1e977e0f8087930ce394c7a934b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0114.txt",
+          "seed": "1272827706803807972",
+          "generated_sha256": "1f3c23bbe87f1f774655bbd90d1d4a5cb7d771595d5ec814167602ea00b713f7",
+          "existing_sha256": "1f3c23bbe87f1f774655bbd90d1d4a5cb7d771595d5ec814167602ea00b713f7",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0115.txt",
+          "seed": "3861882130275456243",
+          "generated_sha256": "5c69139fff1734faab3e7068ae07f17dad9a990d2c09a4ea3ccbeecfe583de2e",
+          "existing_sha256": "5c69139fff1734faab3e7068ae07f17dad9a990d2c09a4ea3ccbeecfe583de2e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0116.txt",
+          "seed": "865510092538965352",
+          "generated_sha256": "d5614838049b876103b88ec624230267c15ee8988eb3ae16961a496a2fae4532",
+          "existing_sha256": "d5614838049b876103b88ec624230267c15ee8988eb3ae16961a496a2fae4532",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0117.txt",
+          "seed": "5989777232009327886",
+          "generated_sha256": "e6f99f8094742135576ee5da811e9021771ccd87e924f8f3861c06a077912c8e",
+          "existing_sha256": "e6f99f8094742135576ee5da811e9021771ccd87e924f8f3861c06a077912c8e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0118.txt",
+          "seed": "16501512898175088545",
+          "generated_sha256": "1922dba33dfe9530b4fc59a3649062d0cbd31c16741a407b5a740b91d6449585",
+          "existing_sha256": "1922dba33dfe9530b4fc59a3649062d0cbd31c16741a407b5a740b91d6449585",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0119.txt",
+          "seed": "13718056661638484630",
+          "generated_sha256": "c744afa8096e19636fa54e5baf1536c5a548b33d2c63221708ba8ae81b91c78e",
+          "existing_sha256": "c744afa8096e19636fa54e5baf1536c5a548b33d2c63221708ba8ae81b91c78e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0120.txt",
+          "seed": "793505862093160735",
+          "generated_sha256": "d77ae3a080e4cb35d29e9cf18b77bc6db32c1e67adec05534ee6c9ac5ff531f5",
+          "existing_sha256": "d77ae3a080e4cb35d29e9cf18b77bc6db32c1e67adec05534ee6c9ac5ff531f5",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0121.txt",
+          "seed": "6930461857216125159",
+          "generated_sha256": "9234ca40bc36aa1264ac0b411c8719852d348561f70fedff682eb7e72c3475a2",
+          "existing_sha256": "9234ca40bc36aa1264ac0b411c8719852d348561f70fedff682eb7e72c3475a2",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0122.txt",
+          "seed": "6050384833818452175",
+          "generated_sha256": "0f9b3a4d78e7ec7eff1304f331793e1936ef97748fff2e5fccd0a4f97dd0cc11",
+          "existing_sha256": "0f9b3a4d78e7ec7eff1304f331793e1936ef97748fff2e5fccd0a4f97dd0cc11",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0123.txt",
+          "seed": "2861497017706905924",
+          "generated_sha256": "b68fc298491b6fcb562b441aa141718e4bdce73e73e554878785a202ff8d402d",
+          "existing_sha256": "b68fc298491b6fcb562b441aa141718e4bdce73e73e554878785a202ff8d402d",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0124.txt",
+          "seed": "5772753280307994179",
+          "generated_sha256": "7c93ed7eddfbc9e713111ad19654ddbf04fbd716313d9f584e122dde879e423f",
+          "existing_sha256": "7c93ed7eddfbc9e713111ad19654ddbf04fbd716313d9f584e122dde879e423f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0125.txt",
+          "seed": "4085177910922084568",
+          "generated_sha256": "a1da27f9fa4d4208bdba0ea79a68679be1a5b3666caefa5345f2b1b4ca9a6034",
+          "existing_sha256": "a1da27f9fa4d4208bdba0ea79a68679be1a5b3666caefa5345f2b1b4ca9a6034",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0126.txt",
+          "seed": "15321214036701572536",
+          "generated_sha256": "a6d3fd724c18e1c0c97572df4f14d1854f3f8cf55729958cca677d2e8a8e1d87",
+          "existing_sha256": "a6d3fd724c18e1c0c97572df4f14d1854f3f8cf55729958cca677d2e8a8e1d87",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0127.txt",
+          "seed": "8153263542920704960",
+          "generated_sha256": "5dce57e8e1c17b9a739b28eb29c4eebd5fa8efb1fe30557ef4153353389a3858",
+          "existing_sha256": "5dce57e8e1c17b9a739b28eb29c4eebd5fa8efb1fe30557ef4153353389a3858",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0128.txt",
+          "seed": "15131946671358649136",
+          "generated_sha256": "4a7b9d663ba52db52bce5c94a740130b5282827f7352311bbce56844e306bf51",
+          "existing_sha256": "4a7b9d663ba52db52bce5c94a740130b5282827f7352311bbce56844e306bf51",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0129.txt",
+          "seed": "8870209707942433984",
+          "generated_sha256": "a33862bfd05ce27516295345a56c9aaa25d8ac68d799349efaa3f01b409fe0a2",
+          "existing_sha256": "a33862bfd05ce27516295345a56c9aaa25d8ac68d799349efaa3f01b409fe0a2",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0130.txt",
+          "seed": "5105225287586081459",
+          "generated_sha256": "0387caabf7ab2b5e973ace9f555fd57bfe1b4d762d917a1b079bdb8a52c6c8e5",
+          "existing_sha256": "0387caabf7ab2b5e973ace9f555fd57bfe1b4d762d917a1b079bdb8a52c6c8e5",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0131.txt",
+          "seed": "17119308695220173571",
+          "generated_sha256": "7fb045f3f9d6b05a6d6ad75d68e580a7f87a83317c90f35ce5420d7b0217c190",
+          "existing_sha256": "7fb045f3f9d6b05a6d6ad75d68e580a7f87a83317c90f35ce5420d7b0217c190",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0132.txt",
+          "seed": "3960952203454712919",
+          "generated_sha256": "2e27441d624bd483fa5092cc6b00b123b05ff6933c20f4ef7468110b58f7dfac",
+          "existing_sha256": "2e27441d624bd483fa5092cc6b00b123b05ff6933c20f4ef7468110b58f7dfac",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0133.txt",
+          "seed": "12580356018519896968",
+          "generated_sha256": "4cc9b0714ca7e73112ec7bca4e3a3263bdcc5f31a4da9a62c5794abc2297433f",
+          "existing_sha256": "4cc9b0714ca7e73112ec7bca4e3a3263bdcc5f31a4da9a62c5794abc2297433f",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0134.txt",
+          "seed": "993819711416827142",
+          "generated_sha256": "16f3d2642ca9127f82d9bbf8b73ec49fd8db95c3a51e308d9222c815481a8f3b",
+          "existing_sha256": "16f3d2642ca9127f82d9bbf8b73ec49fd8db95c3a51e308d9222c815481a8f3b",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0135.txt",
+          "seed": "7690583235918485236",
+          "generated_sha256": "45a1075777421396ccf4038ff77b8d30766f4c6b5de835b349be23f55f8a8e37",
+          "existing_sha256": "45a1075777421396ccf4038ff77b8d30766f4c6b5de835b349be23f55f8a8e37",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0136.txt",
+          "seed": "1793579653778872920",
+          "generated_sha256": "19f71f04e827b085c7e6eaa7f823f1f476a4cb80e74ed7b2ed43dc7d337c200c",
+          "existing_sha256": "19f71f04e827b085c7e6eaa7f823f1f476a4cb80e74ed7b2ed43dc7d337c200c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0137.txt",
+          "seed": "7129793421934939261",
+          "generated_sha256": "2ad1d5d72c6fd214aafb76e087a4e163bb5b2e0074c5461dba304c38f9b52648",
+          "existing_sha256": "2ad1d5d72c6fd214aafb76e087a4e163bb5b2e0074c5461dba304c38f9b52648",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0138.txt",
+          "seed": "8227219283872072193",
+          "generated_sha256": "02f18ad756eeb6d7d1cc557e250300bb9504efea3323364510c9ae66b979f274",
+          "existing_sha256": "02f18ad756eeb6d7d1cc557e250300bb9504efea3323364510c9ae66b979f274",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0139.txt",
+          "seed": "3188465491270526594",
+          "generated_sha256": "2b681f57afd84fc3f369aeebfeb66a5ce2d06eb61b8b9c4e5489d1c63d1f8ecb",
+          "existing_sha256": "2b681f57afd84fc3f369aeebfeb66a5ce2d06eb61b8b9c4e5489d1c63d1f8ecb",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0140.txt",
+          "seed": "15872924276633746177",
+          "generated_sha256": "52e751aa1175ca71128f29c540168a57ce88e51c0b5e3502f4beb6b3afb08580",
+          "existing_sha256": "52e751aa1175ca71128f29c540168a57ce88e51c0b5e3502f4beb6b3afb08580",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0141.txt",
+          "seed": "2047132932691213401",
+          "generated_sha256": "c40c609c21fa9b5fb4f0d1af10894b8c66a7701fe79b44451a0728aeca575724",
+          "existing_sha256": "c40c609c21fa9b5fb4f0d1af10894b8c66a7701fe79b44451a0728aeca575724",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0142.txt",
+          "seed": "1384849364511747069",
+          "generated_sha256": "c1dec44aa9b2b3923f14e87038b6f91d5ee51ecc12d4037fe1fceb4de27fc60e",
+          "existing_sha256": "c1dec44aa9b2b3923f14e87038b6f91d5ee51ecc12d4037fe1fceb4de27fc60e",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0143.txt",
+          "seed": "15602842750796065795",
+          "generated_sha256": "11965a31e109c62e9ccf5a752aec34ccb8bf44f3667a0f5d7f474ede3bb56d3c",
+          "existing_sha256": "11965a31e109c62e9ccf5a752aec34ccb8bf44f3667a0f5d7f474ede3bb56d3c",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0144.txt",
+          "seed": "8427717562452886864",
+          "generated_sha256": "1c35747d53ffae4b491f7695e92950335ac16c14e4aff5bf3d052fde1110e2e0",
+          "existing_sha256": "1c35747d53ffae4b491f7695e92950335ac16c14e4aff5bf3d052fde1110e2e0",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0145.txt",
+          "seed": "6611519762099732829",
+          "generated_sha256": "01c7cc855e0f9de763e0800aba06a1a57e3f283a018025e5fcb523d58ef9f519",
+          "existing_sha256": "01c7cc855e0f9de763e0800aba06a1a57e3f283a018025e5fcb523d58ef9f519",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0146.txt",
+          "seed": "5972736355207070962",
+          "generated_sha256": "081bf1c2615001ca7236baa869c8c945ca63e49e1cd369b6762a49fe82e69455",
+          "existing_sha256": "081bf1c2615001ca7236baa869c8c945ca63e49e1cd369b6762a49fe82e69455",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0147.txt",
+          "seed": "18378229341355737786",
+          "generated_sha256": "a8a80ceff1f0395badc5a48bb75d5e196f4ee4133f702facf8041387a8d59008",
+          "existing_sha256": "a8a80ceff1f0395badc5a48bb75d5e196f4ee4133f702facf8041387a8d59008",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0148.txt",
+          "seed": "14937103076442691196",
+          "generated_sha256": "94c6015427f7d88b544452bd544dd2951bf50583ba25435e0b074140c0e9e6f4",
+          "existing_sha256": "94c6015427f7d88b544452bd544dd2951bf50583ba25435e0b074140c0e9e6f4",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        },
+        {
+          "file": "data/original_contest/ahc042/0149.txt",
+          "seed": "18240140584773101654",
+          "generated_sha256": "b100126db2373c43f0e3e8676c551aab2ced9e8984bd25bb09baa3d8c7a78308",
+          "existing_sha256": "b100126db2373c43f0e3e8676c551aab2ced9e8984bd25bb09baa3d8c7a78308",
+          "generated_bytes": 423,
+          "existing_bytes": 423,
+          "byte_identical": true
+        }
+      ],
+      "bundled_development_cases": [
+        {
+          "file": "data/ahc042/0000.txt",
+          "seed": "0",
+          "generated_sha256": "5cb9db3b200b430b873f19b7d46ee8d18d14cfdce6e8557282206b814abfbc97",
+          "existing_sha256": "5cb9db3b200b430b873f19b7d46ee8d18d14cfdce6e8557282206b814abfbc97",
+          "byte_identical": true
+        },
+        {
+          "file": "data/ahc042/0001.txt",
+          "seed": "1",
+          "generated_sha256": "621d57d56accd783635edd6dfb82e331348d9b395207e8d43bddd5a0129adec2",
+          "existing_sha256": "621d57d56accd783635edd6dfb82e331348d9b395207e8d43bddd5a0129adec2",
+          "byte_identical": true
+        },
+        {
+          "file": "data/ahc042/0002.txt",
+          "seed": "2",
+          "generated_sha256": "01e2ebdf80d2f156ee63f97251f5090faf9966b8185e4f5a6276d346b8e2f66e",
+          "existing_sha256": "01e2ebdf80d2f156ee63f97251f5090faf9966b8185e4f5a6276d346b8e2f66e",
+          "byte_identical": true
+        }
+      ],
+      "private_matches": 150,
+      "all_private_inputs_identical": true,
+      "all_bundled_development_inputs_identical": true,
+      "wasm_binaries_identical": false,
+      "js_bridges_identical": true,
+      "ale_archive_sha256": "cff8191b01d93c1790597f50ed8359c15ad172b52d82253b74d857b319d6f6ae",
+      "seed_strings_exactly_match_arbitrary_precision_metadata_parse": true,
+      "original_input_manifest_seeds_and_hashes_match": true,
+      "raw_metadata_file": "results/random_holdout/standings/ahc042-ale-data.json",
+      "raw_metadata_sha256": "6b736236f49af51dfb290e946fb165a84eb548f22b62cb276a9f5e14b97e3ea0",
+      "ale_bridge_member": "ahc042//visualization_server/cnhLtdRT.js",
+      "ale_wasm_member": "ahc042//visualization_server/cnhLtdRT_bg.wasm"
+    }
+  },
+  "all_checked_inputs_identical": true,
+  "total_private_input_comparisons": 300,
+  "total_bundled_development_input_comparisons": 6,
+  "total_mismatches": 0
+}

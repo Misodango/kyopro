@@ -1,0 +1,610 @@
+{
+  "runs": [
+    {
+      "case": 0,
+      "check": {
+        "valid": true,
+        "score": 3111,
+        "operations": 89,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 89,
+        "before_reduction": 89,
+        "seconds": 1.61154,
+        "passes": 5,
+        "depth": 102,
+        "expansions": 10943142
+      },
+      "wall": 1.6157715059998736
+    },
+    {
+      "case": 1,
+      "check": {
+        "valid": true,
+        "score": 3105,
+        "operations": 95,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 95,
+        "before_reduction": 99,
+        "seconds": 1.71913,
+        "passes": 5,
+        "depth": 99,
+        "expansions": 11878556
+      },
+      "wall": 1.7231928689998313
+    },
+    {
+      "case": 2,
+      "check": {
+        "valid": true,
+        "score": 3108,
+        "operations": 92,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 92,
+        "before_reduction": 93,
+        "seconds": 1.57788,
+        "passes": 5,
+        "depth": 93,
+        "expansions": 10811493
+      },
+      "wall": 1.5825476150002942
+    },
+    {
+      "case": 3,
+      "check": {
+        "valid": true,
+        "score": 3117,
+        "operations": 83,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 83,
+        "before_reduction": 83,
+        "seconds": 1.38897,
+        "passes": 5,
+        "depth": 87,
+        "expansions": 9392817
+      },
+      "wall": 1.3947705139999016
+    },
+    {
+      "case": 4,
+      "check": {
+        "valid": true,
+        "score": 3105,
+        "operations": 95,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 95,
+        "before_reduction": 95,
+        "seconds": 1.50834,
+        "passes": 5,
+        "depth": 95,
+        "expansions": 10313613
+      },
+      "wall": 1.5132671249994019
+    },
+    {
+      "case": 5,
+      "check": {
+        "valid": true,
+        "score": 3109,
+        "operations": 91,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 91,
+        "before_reduction": 91,
+        "seconds": 1.71675,
+        "passes": 5,
+        "depth": 104,
+        "expansions": 11822533
+      },
+      "wall": 1.720568976001232
+    },
+    {
+      "case": 6,
+      "check": {
+        "valid": true,
+        "score": 3103,
+        "operations": 97,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 97,
+        "before_reduction": 97,
+        "seconds": 1.57644,
+        "passes": 5,
+        "depth": 97,
+        "expansions": 11214252
+      },
+      "wall": 1.580429876999915
+    },
+    {
+      "case": 7,
+      "check": {
+        "valid": true,
+        "score": 3114,
+        "operations": 86,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 86,
+        "before_reduction": 90,
+        "seconds": 1.59178,
+        "passes": 5,
+        "depth": 99,
+        "expansions": 10537476
+      },
+      "wall": 1.5966859510008362
+    },
+    {
+      "case": 8,
+      "check": {
+        "valid": true,
+        "score": 3105,
+        "operations": 95,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 95,
+        "before_reduction": 95,
+        "seconds": 1.64907,
+        "passes": 5,
+        "depth": 97,
+        "expansions": 10774171
+      },
+      "wall": 1.6545024730003206
+    },
+    {
+      "case": 9,
+      "check": {
+        "valid": true,
+        "score": 3118,
+        "operations": 82,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 82,
+        "before_reduction": 84,
+        "seconds": 1.51036,
+        "passes": 5,
+        "depth": 89,
+        "expansions": 10099045
+      },
+      "wall": 1.5147828160006611
+    },
+    {
+      "case": 10,
+      "check": {
+        "valid": true,
+        "score": 3119,
+        "operations": 81,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 81,
+        "before_reduction": 81,
+        "seconds": 1.50109,
+        "passes": 5,
+        "depth": 90,
+        "expansions": 9676980
+      },
+      "wall": 1.5057295970000268
+    },
+    {
+      "case": 11,
+      "check": {
+        "valid": true,
+        "score": 3103,
+        "operations": 97,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 97,
+        "before_reduction": 97,
+        "seconds": 1.64833,
+        "passes": 5,
+        "depth": 98,
+        "expansions": 11060173
+      },
+      "wall": 1.6527008510001906
+    },
+    {
+      "case": 12,
+      "check": {
+        "valid": true,
+        "score": 3114,
+        "operations": 86,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 86,
+        "before_reduction": 89,
+        "seconds": 1.46093,
+        "passes": 5,
+        "depth": 92,
+        "expansions": 10514855
+      },
+      "wall": 1.4652748070002417
+    },
+    {
+      "case": 13,
+      "check": {
+        "valid": true,
+        "score": 3105,
+        "operations": 95,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 95,
+        "before_reduction": 96,
+        "seconds": 1.61792,
+        "passes": 5,
+        "depth": 96,
+        "expansions": 11423272
+      },
+      "wall": 1.6228633709997666
+    },
+    {
+      "case": 14,
+      "check": {
+        "valid": true,
+        "score": 3110,
+        "operations": 90,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 90,
+        "before_reduction": 93,
+        "seconds": 1.71742,
+        "passes": 5,
+        "depth": 98,
+        "expansions": 10827348
+      },
+      "wall": 1.7218254649997107
+    },
+    {
+      "case": 15,
+      "check": {
+        "valid": true,
+        "score": 3107,
+        "operations": 93,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 93,
+        "before_reduction": 95,
+        "seconds": 1.6609,
+        "passes": 5,
+        "depth": 106,
+        "expansions": 11090254
+      },
+      "wall": 1.6650479060008365
+    },
+    {
+      "case": 16,
+      "check": {
+        "valid": true,
+        "score": 3104,
+        "operations": 96,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 96,
+        "before_reduction": 96,
+        "seconds": 1.55438,
+        "passes": 5,
+        "depth": 103,
+        "expansions": 10788005
+      },
+      "wall": 1.5590194759988663
+    },
+    {
+      "case": 17,
+      "check": {
+        "valid": true,
+        "score": 3121,
+        "operations": 79,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 79,
+        "before_reduction": 79,
+        "seconds": 1.54282,
+        "passes": 5,
+        "depth": 99,
+        "expansions": 10045072
+      },
+      "wall": 1.5474115630004235
+    },
+    {
+      "case": 18,
+      "check": {
+        "valid": true,
+        "score": 3117,
+        "operations": 83,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 83,
+        "before_reduction": 83,
+        "seconds": 1.53372,
+        "passes": 5,
+        "depth": 89,
+        "expansions": 10135912
+      },
+      "wall": 1.5382031169992842
+    },
+    {
+      "case": 19,
+      "check": {
+        "valid": true,
+        "score": 3116,
+        "operations": 84,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 84,
+        "before_reduction": 84,
+        "seconds": 1.51763,
+        "passes": 5,
+        "depth": 95,
+        "expansions": 10332670
+      },
+      "wall": 1.5220611309996457
+    },
+    {
+      "case": 20,
+      "check": {
+        "valid": true,
+        "score": 3109,
+        "operations": 91,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 91,
+        "before_reduction": 91,
+        "seconds": 1.478,
+        "passes": 5,
+        "depth": 101,
+        "expansions": 10401881
+      },
+      "wall": 1.48244953700123
+    },
+    {
+      "case": 21,
+      "check": {
+        "valid": true,
+        "score": 3109,
+        "operations": 91,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 91,
+        "before_reduction": 91,
+        "seconds": 1.58083,
+        "passes": 5,
+        "depth": 102,
+        "expansions": 11240292
+      },
+      "wall": 1.585248651999791
+    },
+    {
+      "case": 22,
+      "check": {
+        "valid": true,
+        "score": 3111,
+        "operations": 89,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 89,
+        "before_reduction": 89,
+        "seconds": 1.57172,
+        "passes": 5,
+        "depth": 104,
+        "expansions": 11214354
+      },
+      "wall": 1.57726625199939
+    },
+    {
+      "case": 23,
+      "check": {
+        "valid": true,
+        "score": 3114,
+        "operations": 86,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 86,
+        "before_reduction": 89,
+        "seconds": 1.65135,
+        "passes": 5,
+        "depth": 97,
+        "expansions": 10892937
+      },
+      "wall": 1.6559704009996494
+    },
+    {
+      "case": 24,
+      "check": {
+        "valid": true,
+        "score": 3122,
+        "operations": 78,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 78,
+        "before_reduction": 79,
+        "seconds": 1.33833,
+        "passes": 5,
+        "depth": 89,
+        "expansions": 9354751
+      },
+      "wall": 1.3431491850005841
+    },
+    {
+      "case": 25,
+      "check": {
+        "valid": true,
+        "score": 3112,
+        "operations": 88,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 88,
+        "before_reduction": 88,
+        "seconds": 1.65285,
+        "passes": 5,
+        "depth": 100,
+        "expansions": 10635701
+      },
+      "wall": 1.657123943001352
+    },
+    {
+      "case": 26,
+      "check": {
+        "valid": true,
+        "score": 3105,
+        "operations": 95,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 95,
+        "before_reduction": 97,
+        "seconds": 1.72009,
+        "passes": 5,
+        "depth": 109,
+        "expansions": 11079200
+      },
+      "wall": 1.7244559610007855
+    },
+    {
+      "case": 27,
+      "check": {
+        "valid": true,
+        "score": 3109,
+        "operations": 91,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 91,
+        "before_reduction": 94,
+        "seconds": 1.70894,
+        "passes": 5,
+        "depth": 104,
+        "expansions": 11158576
+      },
+      "wall": 1.7136132129999169
+    },
+    {
+      "case": 28,
+      "check": {
+        "valid": true,
+        "score": 3114,
+        "operations": 86,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 86,
+        "before_reduction": 86,
+        "seconds": 1.31806,
+        "passes": 5,
+        "depth": 86,
+        "expansions": 9426290
+      },
+      "wall": 1.3225206890001573
+    },
+    {
+      "case": 29,
+      "check": {
+        "valid": true,
+        "score": 3113,
+        "operations": 87,
+        "remaining_oni": 0,
+        "removed_fuku": 0,
+        "solved": true
+      },
+      "stats": {
+        "operations": 87,
+        "before_reduction": 89,
+        "seconds": 1.56247,
+        "passes": 5,
+        "depth": 95,
+        "expansions": 10689392
+      },
+      "wall": 1.5668856240008608
+    }
+  ],
+  "sources": {
+    "specialized/ahc042.cpp": "e68a07f13e87ce72f7f92b2df24ed7b136c58bec40d8a975f878bbd48c13fb4f",
+    "include/beam_search.hpp": "81d01cf82d5b0f915430cfe5c1607168fed1b17bfc9d14c1897991c998dba6c7"
+  },
+  "status": "development_only_superseded_before_source_freeze",
+  "note": "Reducer index bound was corrected while this earlier binary was running; excluded from frozen validation."
+}

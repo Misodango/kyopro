@@ -1,0 +1,602 @@
+[
+  {
+    "case": 0,
+    "width": 1200,
+    "power": 0.5,
+    "check": {
+      "valid": true,
+      "score": 3104,
+      "operations": 96,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 96,
+      "seconds": 0.726876,
+      "depth": 96,
+      "expansions": 4135138
+    },
+    "wall": 0.7293490960000781
+  },
+  {
+    "case": 1,
+    "width": 1200,
+    "power": 0.5,
+    "check": {
+      "valid": true,
+      "score": 3106,
+      "operations": 94,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 94,
+      "seconds": 0.812202,
+      "depth": 94,
+      "expansions": 4319495
+    },
+    "wall": 0.8145831550009461
+  },
+  {
+    "case": 2,
+    "width": 1200,
+    "power": 0.5,
+    "check": {
+      "valid": true,
+      "score": 3106,
+      "operations": 94,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 94,
+      "seconds": 0.717879,
+      "depth": 94,
+      "expansions": 4021071
+    },
+    "wall": 0.7224007510012598
+  },
+  {
+    "case": 3,
+    "width": 1200,
+    "power": 0.5,
+    "check": {
+      "valid": true,
+      "score": 3112,
+      "operations": 88,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 88,
+      "seconds": 0.71887,
+      "depth": 88,
+      "expansions": 3617704
+    },
+    "wall": 0.7213349520006886
+  },
+  {
+    "case": 4,
+    "width": 1200,
+    "power": 0.5,
+    "check": {
+      "valid": true,
+      "score": 3105,
+      "operations": 95,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 95,
+      "seconds": 0.887567,
+      "depth": 95,
+      "expansions": 3749637
+    },
+    "wall": 0.8906795510010852
+  },
+  {
+    "case": 0,
+    "width": 1200,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 3093,
+      "operations": 107,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 107,
+      "seconds": 1.00693,
+      "depth": 107,
+      "expansions": 4723825
+    },
+    "wall": 1.011337452000589
+  },
+  {
+    "case": 1,
+    "width": 1200,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 3098,
+      "operations": 102,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 102,
+      "seconds": 0.814824,
+      "depth": 102,
+      "expansions": 5108355
+    },
+    "wall": 0.8176703669996641
+  },
+  {
+    "case": 2,
+    "width": 1200,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 3105,
+      "operations": 95,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 95,
+      "seconds": 0.720163,
+      "depth": 95,
+      "expansions": 4321541
+    },
+    "wall": 0.7232684259997768
+  },
+  {
+    "case": 3,
+    "width": 1200,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 3117,
+      "operations": 83,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 83,
+      "seconds": 0.623638,
+      "depth": 83,
+      "expansions": 3779887
+    },
+    "wall": 0.6262377339990053
+  },
+  {
+    "case": 4,
+    "width": 1200,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 3098,
+      "operations": 102,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 102,
+      "seconds": 0.703103,
+      "depth": 102,
+      "expansions": 4066996
+    },
+    "wall": 0.7055002680008329
+  },
+  {
+    "case": 0,
+    "width": 1200,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 3108,
+      "operations": 92,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 92,
+      "seconds": 0.732221,
+      "depth": 92,
+      "expansions": 4422131
+    },
+    "wall": 0.7347870119992876
+  },
+  {
+    "case": 1,
+    "width": 1200,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 3095,
+      "operations": 105,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 105,
+      "seconds": 0.917132,
+      "depth": 105,
+      "expansions": 5337770
+    },
+    "wall": 0.9194451889998163
+  },
+  {
+    "case": 2,
+    "width": 1200,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 3101,
+      "operations": 99,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 99,
+      "seconds": 0.718733,
+      "depth": 99,
+      "expansions": 4289524
+    },
+    "wall": 0.7210682900004031
+  },
+  {
+    "case": 3,
+    "width": 1200,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 3113,
+      "operations": 87,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 87,
+      "seconds": 0.789468,
+      "depth": 87,
+      "expansions": 3877863
+    },
+    "wall": 0.792328698998972
+  },
+  {
+    "case": 4,
+    "width": 1200,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 3101,
+      "operations": 99,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 99,
+      "seconds": 0.822727,
+      "depth": 99,
+      "expansions": 4328556
+    },
+    "wall": 0.8253868760002661
+  },
+  {
+    "case": 0,
+    "width": 1200,
+    "power": 1.0,
+    "check": {
+      "valid": true,
+      "score": 3106,
+      "operations": 94,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 94,
+      "seconds": 1.26864,
+      "depth": 94,
+      "expansions": 4987792
+    },
+    "wall": 1.2712337249995471
+  },
+  {
+    "case": 1,
+    "width": 1200,
+    "power": 1.0,
+    "check": {
+      "valid": true,
+      "score": 3102,
+      "operations": 98,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 98,
+      "seconds": 1.53888,
+      "depth": 98,
+      "expansions": 5279043
+    },
+    "wall": 1.541714310000316
+  },
+  {
+    "case": 2,
+    "width": 1200,
+    "power": 1.0,
+    "check": {
+      "valid": true,
+      "score": 3106,
+      "operations": 94,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 94,
+      "seconds": 1.30823,
+      "depth": 94,
+      "expansions": 4752078
+    },
+    "wall": 1.3115421299989976
+  },
+  {
+    "case": 3,
+    "width": 1200,
+    "power": 1.0,
+    "check": {
+      "valid": true,
+      "score": 3112,
+      "operations": 88,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 88,
+      "seconds": 0.978527,
+      "depth": 88,
+      "expansions": 4297416
+    },
+    "wall": 0.9815359800013539
+  },
+  {
+    "case": 4,
+    "width": 1200,
+    "power": 1.0,
+    "check": {
+      "valid": true,
+      "score": 3104,
+      "operations": 96,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 96,
+      "seconds": 1.0622,
+      "depth": 96,
+      "expansions": 4903284
+    },
+    "wall": 1.066361102000883
+  },
+  {
+    "case": 0,
+    "width": 2400,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 2818,
+      "operations": 382,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 382,
+      "seconds": 1.77607,
+      "depth": 61,
+      "expansions": 7303166
+    },
+    "wall": 1.7786914030002663
+  },
+  {
+    "case": 1,
+    "width": 2400,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 2817,
+      "operations": 383,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 383,
+      "seconds": 1.77604,
+      "depth": 49,
+      "expansions": 7013214
+    },
+    "wall": 1.7786997519997385
+  },
+  {
+    "case": 2,
+    "width": 2400,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 2801,
+      "operations": 399,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 399,
+      "seconds": 1.77577,
+      "depth": 49,
+      "expansions": 5804136
+    },
+    "wall": 1.7802821259992925
+  },
+  {
+    "case": 3,
+    "width": 2400,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 2871,
+      "operations": 329,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 329,
+      "seconds": 1.77498,
+      "depth": 55,
+      "expansions": 6437059
+    },
+    "wall": 1.7788823030005005
+  },
+  {
+    "case": 4,
+    "width": 2400,
+    "power": 0.65,
+    "check": {
+      "valid": true,
+      "score": 2880,
+      "operations": 320,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 320,
+      "seconds": 1.77676,
+      "depth": 71,
+      "expansions": 7259575
+    },
+    "wall": 1.7804580759984674
+  },
+  {
+    "case": 0,
+    "width": 2400,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 2818,
+      "operations": 382,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 382,
+      "seconds": 1.7754,
+      "depth": 47,
+      "expansions": 6167842
+    },
+    "wall": 1.7792285550003726
+  },
+  {
+    "case": 1,
+    "width": 2400,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 2817,
+      "operations": 383,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 383,
+      "seconds": 1.77561,
+      "depth": 44,
+      "expansions": 6499551
+    },
+    "wall": 1.780206993998945
+  },
+  {
+    "case": 2,
+    "width": 2400,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 2801,
+      "operations": 399,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 399,
+      "seconds": 1.77591,
+      "depth": 56,
+      "expansions": 7000692
+    },
+    "wall": 1.77944794799987
+  },
+  {
+    "case": 3,
+    "width": 2400,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 2871,
+      "operations": 329,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 329,
+      "seconds": 1.77717,
+      "depth": 65,
+      "expansions": 7336102
+    },
+    "wall": 1.7800120179999794
+  },
+  {
+    "case": 4,
+    "width": 2400,
+    "power": 0.8,
+    "check": {
+      "valid": true,
+      "score": 2880,
+      "operations": 320,
+      "remaining_oni": 0,
+      "removed_fuku": 0,
+      "solved": true
+    },
+    "stats": {
+      "operations": 320,
+      "seconds": 1.77587,
+      "depth": 66,
+      "expansions": 7464400
+    },
+    "wall": 1.7784181490005722
+  }
+]

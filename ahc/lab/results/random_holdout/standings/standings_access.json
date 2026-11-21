@@ -1,0 +1,20 @@
+[
+  {
+    "problem": "ahc028",
+    "requested_url": "https://atcoder.jp/contests/ahc028/standings/json",
+    "outcome": "redirected_to_sign_in",
+    "alternative": "public officially provided ALE-Bench ranking data or official detailed CSV"
+  },
+  {
+    "problem": "ahc042",
+    "requested_url": "https://atcoder.jp/contests/ahc042/standings/json",
+    "outcome": "redirected_to_sign_in",
+    "alternative": "public officially provided ALE-Bench ranking data or official detailed CSV"
+  },
+  {
+    "problem": "ahc051",
+    "requested_url": "https://atcoder.jp/contests/ahc051/standings/json",
+    "outcome": "redirected_to_sign_in",
+    "alternative": "public officially provided ALE-Bench ranking data or official detailed CSV"
+  }
+]
