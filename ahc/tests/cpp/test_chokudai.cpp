@@ -811,3 +811,74 @@ TEST(fractional_priorities_default_rank_is_double) {
         CHECK((ans.moves == std::vector<int>{1, 0, 0}));
     }
 }
+
+// ---------------------------------------------------------------- 展開の幅 (width)
+
+// width = W なら、1 パスで各深さから展開するのはちょうど W 個 (W + 1 個ではない)。
+// 3 分岐・深さ 3 の木の generate の呼び出し (引数 d は 1 始まり) を記録する。
+// width 1 の最初のパスは 1,2,3、width 2 の最初のパスは 1,2,2,3,3。
+TEST(width_is_expansions_per_depth_per_pass) {
+    struct WS {
+        cd::Key code;
+        ll score;
+    };
+    auto run = [](int width) {
+        std::vector<int> calls;
+        auto gen = [&calls](const WS& s, int d, auto emit) {
+            calls.push_back(d);
+            for (int a = 0; a < 3; ++a) emit(a, s.code * 3 + a + 1, s.score + a, double(a));
+        };
+        auto app = [](WS& s, int, cd::Key key, ll score) {
+            s.code = key;
+            s.score = score;
+        };
+        cd::Timer timer;
+        cd::Stats st;
+        cd::Answer<int, ll> fb{std::vector<int>(3, 0), 0};
+        cd::search(WS{0, 0}, timer, cd::Options{3, width, 10'000'000, 1e12}, fb, gen, app, st);
+        CHECK_EQ(st.expanded, calls.size());
+        return calls;
+    };
+    auto w1 = run(1);
+    auto w2 = run(2);
+    REQUIRE(w1.size() >= 3 && w2.size() >= 5);
+    CHECK((std::vector<int>(w1.begin(), w1.begin() + 3) == std::vector<int>{1, 2, 3}));
+    CHECK((std::vector<int>(w2.begin(), w2.begin() + 5) == std::vector<int>{1, 2, 2, 3, 3}));
+}
+
+// ---------------------------------------------------------------- 終了時の解放時間の見積もり
+
+// 1 つの State が大きい (sizeof 256 KiB) とき、保存した盤面の総バイト数から終了時の解放時間を見込み、
+// 残り時間が見込みを下回ったら探索を止める (見込み = 0.45 ms/MB、残り時間の半分まで)。
+// 根の展開に 60 ms かかり、400 個の子 (= 約 100 MB, 見込み 45 ms) を作る → 残り 40 ms 弱 < 45 ms で、2 回目の展開の前に止まる。
+// 見積もりが State の大きさを無視すると 2 回目を展開してしまう。
+// コピーは小さな欄だけを書き、巨大な配列には触れない (メモリは実際には使わない)。
+TEST(memory_estimate_stops_search_for_large_states) {
+    struct BigS {
+        char pad[256 * 1024];
+        cd::Key code;
+        ll score;
+        BigS(cd::Key c, ll s) : code(c), score(s) {}
+        BigS(const BigS& o) : code(o.code), score(o.score) {}
+        BigS& operator=(const BigS& o) {
+            code = o.code;
+            score = o.score;
+            return *this;
+        }
+    };
+    auto gen = [](const BigS& s, int, auto emit) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(60));
+        for (int a = 0; a < 400; ++a) emit(a, s.code * 400 + a + 1, s.score + a, double(a));
+    };
+    auto app = [](BigS& s, int, cd::Key key, ll score) {
+        s.code = key;
+        s.score = score;
+    };
+    const int depth = 5;
+    cd::Answer<int, ll> fb{std::vector<int>(depth, 0), 0};
+    cd::Stats st;
+    cd::Timer timer;
+    cd::search(BigS(0, 0), timer, cd::Options{depth, 1, 100000, timer.ms() + 100}, fb, gen, app, st);
+    CHECK_EQ(st.expanded, 1u);
+    CHECK_EQ(st.stored, 401);
+}

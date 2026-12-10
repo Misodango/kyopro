@@ -522,6 +522,56 @@ TEST(mid_search_timeout) {
     CHECK_EQ(r.stats.copied, t.applied.size());
 }
 
+// 親のループの途中で期限切れ (2 手番目の最初の親の generate が期限を越えて眠る): それまでに出た候補も
+// stats.candidates に数える (emit した総数と一致する)。1 手番目は完了したまま残る。
+TEST(timeout_inside_parent_loop_counts_candidates) {
+    Prob P;
+    P.M = 3; P.lo = 3; P.H = 0;  // どの盤面も 3 個出す
+    Options opt = make_opt(3, 3, 4);
+    opt.finish_margin = 0ms;
+    opt.deadline = Clock::now() + 250ms;
+    bool slept = false;
+    Hooks hooks;
+    hooks.on_generate = [&](int turn, Hash) {
+        if (turn == 2 && !slept) {
+            slept = true;
+            std::this_thread::sleep_for(500ms);
+        }
+    };
+    Trial t = run_trial(P, opt, 7, hooks);
+    CHECK(slept);
+    CHECK(t.res.timed_out);
+    CHECK(!t.res.complete);
+    CHECK_EQ(t.res.depth_reached, 1);
+    CHECK_EQ(t.calls, 2u);  // 根と、2 手番目の最初の親だけ
+    CHECK_EQ(t.emitted, 6u);
+    CHECK_EQ(t.res.stats.candidates, t.emitted);
+}
+
+// 最後の apply の途中 (1 個目ではなく 2 個目) で期限を越えたら、その層は完了にせず timed_out にする。
+// final_rank / depth_reached / final_trace は前の層のまま。
+TEST(timeout_during_last_apply_is_not_a_complete_layer) {
+    Prob P;
+    P.M = 3; P.lo = 3; P.H = 0;
+    Options opt = make_opt(3, 3, 2);
+    opt.finish_margin = 0ms;
+    opt.deadline = Clock::now() + 250ms;
+    int applies_in_last = 0;
+    Hooks hooks;
+    hooks.on_apply = [&](int turn) {
+        if (turn == 2 && ++applies_in_last == 2) std::this_thread::sleep_for(500ms);
+    };
+    Trial t = run_trial(P, opt, 7, hooks);
+    const auto& r = t.res;
+    CHECK_GE(applies_in_last, 2);
+    CHECK(r.timed_out);
+    CHECK(!r.complete);
+    CHECK_EQ(r.depth_reached, 1);
+    REQUIRE(r.final_rank.has_value());
+    auto path = r.restore(r.final_trace);
+    CHECK_EQ(path.size(), 1u);
+}
+
 // finish_margin に最初から入っている: 幅 1 に切り替わり、各手番で generate は 1 回 (親 0 だけ)。
 TEST(finish_margin_forced_from_start) {
     Prob P;

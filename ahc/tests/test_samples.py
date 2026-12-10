@@ -61,17 +61,17 @@ def sample_input(kind):
     return (SAMPLES_DIR / 'inputs' / f'{kind}.txt').read_text()
 
 
-def execute(case):
+def execute(case, timeout=240):
     """case = (name, mode, input, env) を実行して (CompletedProcess, 経過秒) を返す。"""
     name, mode, inp, env = case
     t0 = time.perf_counter()
-    r = common.run([binary(name, mode)], input=inp, env=env, timeout=240)
+    r = common.run([binary(name, mode)], input=inp, env=env, timeout=timeout)
     return r, time.perf_counter() - t0
 
 
-def execute_all(cases):
+def execute_all(cases, timeout=240):
     with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
-        return list(ex.map(execute, cases))
+        return list(ex.map(lambda c: execute(c, timeout), cases))
 
 
 def tail(s, n=600):
@@ -98,7 +98,8 @@ class SampleBase(unittest.TestCase):
                 self.verify(SAMPLES[name]['kind'], inp, r, f'{name} {mode} {label} env={env}')
 
     def run_reject(self, cases):
-        results = execute_all([c[1:] for c in cases])
+        # 壊れた入力を受け入れた実装は無限ループになり得るので、正常なら一瞬で終わる分だけ待つ。
+        results = execute_all([c[1:] for c in cases], timeout=30)
         for (label, name, mode, inp, env), (r, _) in zip(cases, results):
             with self.subTest(case=f'{name} {mode} {label}'):
                 self.assertEqual(r.returncode, 1,
@@ -188,6 +189,9 @@ def malformed_inputs(kind):
             ('target at (0,0)', V.fmt_goal(3, 3, [(1, 1), (0, 0)])),
             ('target at (0,0) first', V.fmt_goal(3, 3, [(0, 0)])),
             ('duplicate targets', V.fmt_goal(3, 3, ok + [(1, 1)])),
+            ('duplicate targets (inside the board)', V.fmt_goal(3, 3, [(1, 1), (2, 2), (1, 1)])),
+            ('duplicate targets (adjacent)', V.fmt_goal(3, 3, [(2, 1), (2, 1)])),
+            ('row == H', V.fmt_goal(3, 3, [(3, 2)])), ('column == W', V.fmt_goal(3, 3, [(2, 3)])),
             ('row outside', V.fmt_goal(3, 3, [(3, 0)])), ('column outside', V.fmt_goal(3, 3, [(0, 3)])),
             ('negative row', V.fmt_goal(3, 3, [(-1, 1)])), ('negative column', V.fmt_goal(3, 3, [(1, -1)])),
             ('truncated targets', '3 3 2\n1 1\n'), ('truncated mid-target', '3 3 2\n1 1\n2'),
@@ -250,6 +254,18 @@ class SampleTest(SampleBase):
             for label, inp in malformed_inputs(s['kind']):
                 cases.append((label, n, m, inp, SHORT))
         self.run_reject(cases)
+
+    def test_grid_keeps_fallback_on_tie(self):
+        # 予備解と同点の答えには置き換えない (厳密に良いときだけ採用)。3x2・T=1 で R (予備解) と D は同点 (8)。
+        # D の方が出口が多いので、最後の層の評価値が真の得点でない (出口を足す) と D が採用される。
+        # 予備解の得点が真の値より低く登録されていても D が採用される。
+        inp = '3 2 1\n5 3\n3 0\n0 0\n'
+        cases = [(n, m) for n, s, m in every_mode(kind='grid')]
+        results = execute_all([(n, m, inp, {'P_TL': 300}) for n, m in cases])
+        for (n, m), (r, _) in zip(cases, results):
+            with self.subTest(case=f'{n} {m}'):
+                self.verify('grid', inp, r, f'{n} {m}')
+                self.assertEqual(r.stdout, 'R\n', f'{n} {m}: the fallback must be kept on a tie')
 
     def test_random_small(self):
         # 性質 5: ランダムな小入力 20 個ずつ。正しく、予備解より悪くない。

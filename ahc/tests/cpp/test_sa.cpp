@@ -5,6 +5,7 @@
 #include <climits>
 #include <cmath>
 #include <stdexcept>
+#include <thread>
 #include <string>
 #include <vector>
 
@@ -668,6 +669,40 @@ TEST(weighted_index_behaviour) {
     CHECK_NEAR(cnt[0] / double(n), 0.6, 0.015);
     CHECK_NEAR(cnt[1] / double(n), 0.3, 0.015);
     CHECK_NEAR(cnt[2] / double(n), 0.1, 0.015);
+}
+
+// weighted_index: 重みの合計が 32 bit を超えても (2^32 ちょうどでも) 分布が歪まず、N を返さない。
+TEST(weighted_index_large_weights) {
+    Rng r = seeded(101);
+    const int n = 20000;
+    int cnt[3] = {};
+    for (int i = 0; i < n; ++i) ++cnt[weighted_index(r, std::array<unsigned, 2>{3000000000u, 3000000000u})];
+    CHECK_EQ(cnt[2], 0);
+    CHECK_NEAR(cnt[0] / double(n), 0.5, 0.03);
+    int cnt2[3] = {};
+    for (int i = 0; i < n; ++i) ++cnt2[weighted_index(r, std::array<unsigned, 2>{0x80000000u, 0x80000000u})];
+    CHECK_EQ(cnt2[2], 0);
+    CHECK_NEAR(cnt2[0] / double(n), 0.5, 0.03);
+}
+
+// anneal: steps を指定しても時計の期限は守る (steps が巨大でも期限で止まる)。
+TEST(anneal_steps_still_honours_deadline) {
+    struct Runaway {};
+    Timer timer;
+    Config cfg{timer.ms() + 30, 10, 1, 1, UINT_MAX};
+    long long calls = 0;
+    bool ran_away = false;
+    try {
+        anneal(timer, cfg, [&](double) {
+            // 期限を無視する実装が暴走しても、テストが終わるように 2000 回で打ち切る。
+            if (++calls >= 2000) throw Runaway{};
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        });
+    } catch (const Runaway&) { ran_away = true; }
+    CHECK(!ran_away);
+    CHECK_GT(calls, 0LL);
+    CHECK_LT(calls, 2000LL);
+    CHECK_GE(timer.ms(), cfg.limit_ms);
 }
 
 // temperature_for_loss(loss, p): exp(-loss / T) == p。

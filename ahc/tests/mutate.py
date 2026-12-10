@@ -13,7 +13,8 @@ ahc/templates を ahc/tests/build/mutants/<name>/templates にコピーして 1 
 `--tests` は選んだ変異の -k パターンを置き換える (別のテストが殺せるかを、ファイルを直さずに調べる用)。
 
 MUTATIONS の各要素: name, file (templates からの相対), old, new, tests (-k パターンのリスト), why、
-任意で extra=[(old, new), ...] (同じファイルへの追加の置換)、equivalent=True。
+任意で extra=[(old, new), ...] (同じファイルへの追加の置換)、equivalent=True、
+full=True (--quick を付けずに走らせる。sanitize ビルドでだけ見える変異用)。
 old は現在のテキストにちょうど 1 回現れること。
 """
 import argparse
@@ -129,7 +130,35 @@ MUTATIONS = [
     dict(name='grid_fallback', file='samples/beam_grid.cpp', old='if (best.best_rank && *best.best_rank > fallback) {',
          new='if (best.best_rank) {', tests=SAMPLES, why='ビームの答えが予備解より悪くても採用する'),
     dict(name='goal_simulate', file='samples/beam_goal.cpp', old='simulate(path) == static_cast<int>(path.size()) && ',
-         new='', tests=SAMPLES, why='目標を踏み終えていない手順を検算なしで答えにする'),
+         new='', tests=SAMPLES, equivalent=True,
+         why='等価: 検算が効くのは path.size() < fallback.size() のときだけ。STAY は踏み終えた盤面しか emit せず、'
+             '層はちょうど depth (= 予備解の手数) 回回るので、踏み終えていない手順の長さは必ず depth で、長さの条件が先に落とす。'
+             '踏み終えた手順は実手だけで構成され simulate(path) == path.size() が常に成り立つ。hash の衝突は dedup にしか影響しない'),
+    # ---- 査読で足した変異
+    dict(name='cd_est_ignores_state_size', file='chokudai.cpp', old='static_cast<double>(states.count) * sizeof(State)',
+         new='static_cast<double>(states.count)', tests=CHOKUDAI,
+         why='片付けの時間の見積もりが State の大きさを掛け忘れ、重い盤面で期限を超える'),
+    dict(name='cd_width_le', file='chokudai.cpp', old='count < opt.width &&', new='count <= opt.width &&', tests=CHOKUDAI,
+         why='1 パス・1 深さあたりの展開数が width + 1 になる'),
+    dict(name='bm_timeout_cand_stat', file='beam.cpp',
+         old='result.stats.candidates += candidates.size();\n                result.timed_out = true;',
+         new='result.timed_out = true;', tests=BEAM, why='親のループの途中で時間切れになると、それまでの候補数が stats に入らない'),
+    dict(name='bm_final_expired_chk', file='beam.cpp',
+         old='        if (expired()) { result.timed_out = true; return result; }\n        result.final_rank',
+         new='        result.final_rank', tests=BEAM, why='最後の apply の途中で期限が来ても、その層を完了として確定する'),
+    dict(name='sa_weighted_u32', file='sa.cpp', old='std::uint64_t{0})', new='0u)', tests=SA,
+         why='weighted_index の重みの合計が 32 bit で桁あふれし、分布が歪む / 合計が 0 になる'),
+    dict(name='sa_anneal_time_in_steps', file='sa.cpp', old='if (now >= cfg.limit_ms || (cfg.steps && done >= cfg.steps)) break;',
+         new='if ((cfg.steps && done >= cfg.steps) || (!cfg.steps && now >= cfg.limit_ms)) break;', tests=SA,
+         why='steps 指定でも時計の期限は守る、という規則が消える'),
+    dict(name='goal_dup', file='samples/goal_problem.hpp', old=' || target_at[cell] >= 0) return false;',
+         new=') return false;', tests=SAMPLES, why='目標マスの重複を入力検査が通し、目標が踏み終わらなくなる'),
+    dict(name='goal_oob_target', file='samples/goal_problem.hpp', old='tr[i] >= h || tc[i] < 0', new='tr[i] > h || tc[i] < 0',
+         tests=['test_samples.SampleTest.test_malformed_inputs'], full=True, why='行番号 H を入力検査が通し、target_at の範囲外に書く'),
+    dict(name='grid_depth', file='samples/beam_grid.cpp', old='turn == steps ? 0', new='turn == steps - 1 ? 0', tests=SAMPLES,
+         why='最終層でも出口の見積もりを足し、最終層の評価値が真の得点でなくなる'),
+    dict(name='cdgrid_fallback', file='samples/chokudai_grid.cpp', old='root.score + (turns ? points[neighbor(0, outward)] : 0)',
+         new='root.score', tests=SAMPLES, why='予備解の得点が手順の真の得点より低く登録され、悪い答えに置き換わり得る'),
     # ---- REGRESSIONS: 直したバグを入れ戻す
     dict(name='reg_shortlist_quadratic', file='beam.cpp', old='if (opt.shortlist > 0 && pos == 0) {',
          new='if (opt.shortlist > 0) {', tests=BEAM,
@@ -201,7 +230,7 @@ def run_one(m, patterns, timeout, keep):
     if problem:
         shutil.rmtree(MUTANTS / name, ignore_errors=True)
         return dict(name=name, status='stale', secs=0, detail=problem)
-    cmd = [sys.executable, str(HERE / 'run_all.py'), '--quick', '--templates', str(root)]
+    cmd = [sys.executable, str(HERE / 'run_all.py')] + ([] if m.get('full') else ['--quick']) + ['--templates', str(root)]
     for p in patterns:
         cmd += ['-k', p]
     t0 = time.time()
