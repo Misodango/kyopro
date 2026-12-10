@@ -108,8 +108,8 @@ struct Options {
     // 残りの層を幅 1 で回す時間より短いと間に合わない。完走の保証には try_widths で幅 1 の答えを先に作る。
     // 無効にするには .finish_margin = std::chrono::milliseconds(0)（= 0 とだけ書くとコンパイルエラー）。
     std::chrono::milliseconds finish_margin{20};
-    // 候補の上位を先に切り出す量。既定の重複除去（UniqueHash）では 0 以外なら、最初に幅の約 2 倍を部分整列して調べ、
-    // 重複で幅に届かなければ残りを一度に調べる。
+    // 候補の上位を先に切り出す量。既定の重複除去（UniqueHash）では 0 以外なら、最初は幅の約 2 倍を部分整列して調べ、
+    // 重複で幅に届かなければ前回の 2 倍以上を切り出して続ける。切り出しは対数回。
     // admit を自分で渡したときは、先に整列する候補数 = 幅 × 倍率。どちらも 0 で全候補を調べる。選ばれる盤面は同じ。
     int shortlist = 3;
 };
@@ -263,11 +263,12 @@ auto search(State const& root, Options opt, Generate generate, Apply apply,
                 picked.push_back(static_cast<int>(std::min_element(candidates.begin(), candidates.end(), better) - candidates.begin()));
             } else {
                 admit.reset(turn);
+                std::size_t chunk = 0;
                 for (std::size_t pos = 0, n = candidates.size(); pos < n && picked.size() < target_w;) {
                     std::size_t rem = target_w - picked.size(), end = n;
-                    if (opt.shortlist > 0 && pos == 0) {
-                        std::size_t chunk = std::max<std::size_t>(rem * 2, rem + 32);
-                        if (pos + chunk < n) { end = pos + chunk; std::nth_element(candidates.begin() + pos, candidates.begin() + end, candidates.end(), better); }
+                    if (opt.shortlist > 0) {
+                        chunk = std::max({rem * 2, rem + 32, chunk * 2}); // 毎回 2 倍以上にして、切り出しを対数回に抑える
+                        if (chunk < n - pos) { end = pos + chunk; std::nth_element(candidates.begin() + pos, candidates.begin() + end, candidates.end(), better); }
                     }
                     if (expired()) { result.timed_out = true; return result; }
                     for (std::size_t i = pos; i < end; ++i) {

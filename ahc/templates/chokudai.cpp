@@ -90,7 +90,11 @@ struct SeenMap {
         return {table[i].id, true};
     }
 };
+inline std::vector<void (*)()>& storage_releasers() { static std::vector<void (*)()> list; return list; }
 } // namespace detail
+// 任意。search が残した盤面の領域を今すぐ解放する（State によっては数百 ms かかる）。search の後に大きなメモリを
+// 使う処理をするときなど、時間に余裕がある所で呼ぶ。
+inline void release_memory() { for (auto release : detail::storage_releasers()) release(); }
 
 // 【問題ごと】最初に depth 手の合法解と真の得点を渡す。時間切れでも、この解かそれを改善した解が返る。
 // generate(親状態, 次の深さ, emit) は合法手ごとに emit(行動, key, 真の得点, 優先度) を呼ぶ。
@@ -100,6 +104,8 @@ struct SeenMap {
 // 時計は親の展開前に確認する。1 状態の候補が多い問題では generate の列挙中にも期限を確認する。
 // Rank は優先度の型（既定 double）。search<long long>(...) のように整数型を書くと、小数の優先度は警告なしに切り捨てられる。
 // State のデストラクタは次の search 呼び出しの冒頭で呼ばれ、最後の呼び出しの分は呼ばれない。
+// 同じ generate・apply で search を繰り返すと、前回の State の破棄が次の呼び出しの冒頭で起きる（重い State では数百 ms）。
+// 制限時間の直前に新しい search を始めない。先に release_memory() で捨てておくこともできる。
 template<class Rank = double, class State, class Action, class Score, class Generate, class Apply>
 Answer<Action, Score> search(const State& root, const Timer& timer, Options opt, Answer<Action, Score> best,
                              Generate generate, Apply apply, Stats& stats) {
@@ -121,6 +127,8 @@ Answer<Action, Score> search(const State& root, const Timer& timer, Options opt,
     // 「次の呼び出し」は同じ generate・apply（同じラムダ）での呼び出し。別の場所の search は、それぞれ最後の領域を終了まで持つ。
     struct Storage { detail::Pool<Node> nodes; detail::Pool<State> states; std::vector<int> free_states; std::vector<Level> levels; };
     static Storage* previous = nullptr;
+    [[maybe_unused]] static const bool registered =
+        (detail::storage_releasers().push_back([] { delete std::exchange(previous, nullptr); }), true);
     delete std::exchange(previous, nullptr);
     previous = new Storage;
     auto& nodes = previous->nodes;

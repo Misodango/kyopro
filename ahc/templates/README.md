@@ -8,7 +8,7 @@ acc で作った main.cpp の `// clang-format on` より下に、ファイル�
 |---|---|---|
 | `sa.cpp` | 焼きなまし (`ahc_sa`)。`anneal`、`search_forward`、`search_reversible`、`accept`、`tuned` | `samples/sa_tour.cpp`、`sa_tour_forward.cpp`、`sa_sequence.cpp` |
 | `beam.cpp` | ビームサーチ (`ahc_beam`)。`search<Move, double>`、`try_widths`、Zobrist hash | `samples/beam_grid.cpp`、`beam_goal.cpp` |
-| `chokudai.cpp` | chokudai サーチ (`ahc_chokudai`)。保存した盤面の量から終了処理の時間を見込んで早めに止める | `samples/chokudai_grid.cpp` |
+| `chokudai.cpp` | chokudai サーチ (`ahc_chokudai`)。保存した盤面の量から終了処理の時間を見込んで早めに止める。残した盤面は `release_memory()` で解放できる | `samples/chokudai_grid.cpp` |
 | `arg_index.hpp` | 条件を満たす候補から評価値が最小・最大の番号を選ぶ | |
 | `contest_start.hpp` | 時計を起動して入出力を設定する | |
 | `route_moves.hpp` | 経路に集荷と配達を順に挿すときの最小の増分を求める | |

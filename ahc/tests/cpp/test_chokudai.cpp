@@ -737,6 +737,74 @@ TEST(states_destroyed_at_next_call_not_at_return) {
     }
 }
 
+// release_memory(): search が残した State を今すぐ破棄する。2 回呼んでも安全で、その後の search も正しい。
+// Tag ごとに別のラムダ型になるので、別のインスタンス化として 1 回の release_memory() でまとめて解放されることも確かめる。
+namespace {
+template<int Tag> auto live_generate(const LiveProb& prob) {
+    return [&prob](const LiveS& s, int d, auto emit) {
+        for (int a = 0; a < 3; ++a) {
+            ll score = s.score + prob.rw[d - 1][s.last][a];
+            emit(a, s.code * 3 + a + 1, score, double(score));
+        }
+    };
+}
+template<int Tag> auto live_apply() {
+    return [](LiveS& s, int a, cd::Key key, ll score) {
+        s.last = a;
+        s.code = key;
+        s.score = score;
+    };
+}
+template<int Tag> cd::Answer<int, ll> live_search(const LiveS& root, const LiveProb& prob, int depth) {
+    cd::Answer<int, ll> fb{std::vector<int>(depth, 0), 0};
+    ll s = 0;
+    for (int t = 0; t < depth; ++t) s += prob.rw[t][0][0];
+    fb.score = s;
+    cd::Stats st;
+    cd::Timer timer;
+    return cd::search(root, timer, cd::Options{depth, 1, 1000, 1e12}, fb, live_generate<Tag>(prob), live_apply<Tag>(), st);
+}
+}  // namespace
+
+TEST(release_memory_destroys_retained_states) {
+    Rng rng(21);
+    LiveProb prob;
+    for (auto& a : prob.rw)
+        for (auto& b : a)
+            for (int& c : b) c = rng.uniform(-9, 9);
+    cd::release_memory();  // 前のテストが残した State を先に捨てる
+    LiveS root(0, 0, 0);
+    CHECK_EQ(LiveS::live, 1);
+    cd::release_memory();  // 何も残っていなくても安全
+    CHECK_EQ(LiveS::live, 1);
+    const int depth = 6;
+    ll fb_score = 0;  // live_search の初期解 (すべて手 0) の得点
+    for (int t = 0; t < depth; ++t) fb_score += prob.rw[t][0][0];
+    const ll expect = std::max(prob.brute(depth, 0, 0, 0), fb_score);
+    auto ans = live_search<1>(root, prob, depth);
+    CHECK_EQ(ans.score, expect);
+    CHECK_GT(LiveS::live - 1, 1);  // 保存した State が残っている
+    cd::release_memory();
+    CHECK_EQ(LiveS::live - 1, 0);  // すべて破棄された
+    cd::release_memory();          // 2 回目も安全
+    CHECK_EQ(LiveS::live - 1, 0);
+    // 解放後の search も正しい
+    auto again = live_search<1>(root, prob, depth);
+    CHECK_EQ(again.score, expect);
+    CHECK_EQ(again.moves, ans.moves);
+    CHECK_GT(LiveS::live - 1, 1);
+    cd::release_memory();
+    CHECK_EQ(LiveS::live - 1, 0);
+
+    // 2 つの別のインスタンス化: 1 回の release_memory() で両方解放される。
+    live_search<2>(root, prob, depth);
+    live_search<3>(root, prob, depth - 1);
+    const int both = LiveS::live - 1;
+    CHECK_GT(both, 2);
+    cd::release_memory();
+    CHECK_EQ(LiveS::live - 1, 0);
+}
+
 // R1 (任意): 重い State (50x50 の vector<vector<int>>) で既定のノード上限・limit_ms = 300 →
 // 解放時間のせいで期限を大きく越えない。時間計測 (AHC_TEST_TIMING=1) のときの release ビルドだけ。
 TEST(heavy_state_returns_within_limit) {
