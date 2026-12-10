@@ -185,7 +185,8 @@ def failing_ids(output):
     for line in output.splitlines():
         mt = re.match(r'(?:FAIL|ERROR): (\S+) \((\S+)\)(?: (.*))?', line)
         if mt:
-            ids.append(f'{mt.group(2)}.{mt.group(1)}' + (f' {mt.group(3)}' if mt.group(3) else ''))
+            tid = mt.group(2)
+            ids.append(tid[:-len(mt.group(1)) - 1] if tid.endswith('.' + mt.group(1)) else tid)
     return ids
 
 

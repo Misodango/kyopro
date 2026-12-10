@@ -520,6 +520,53 @@ TEST(search_forward_on_best_hook) {
     CHECK_EQ(stats2.improvements, stats.improvements);
 }
 
+// 同点 (score == best_score) は改善ではない: improvements / best_score / on_best / answer() は据え置き。
+namespace {
+struct TieMove { long long delta; };
+struct TieFwd {
+    long long score = 5, moves = 0, bests = 0;
+    long long answer() const { return moves; }
+    std::optional<TieMove> propose(Rng&) { return TieMove{0}; }
+    void apply(const TieMove& m) { ++moves; score += m.delta; }
+    void on_best(const TieMove&) { ++bests; }
+};
+struct TieRev {
+    long long score = 5, moves = 0, bests = 0;
+    long long answer() const { return moves; }
+    std::optional<TieMove> trial(Rng&) { return TieMove{0}; }
+    void commit(const TieMove& m) { ++moves; score += m.delta; }
+    void undo(const TieMove&) {}
+    void on_best(const TieMove&) { ++bests; }
+};
+}  // namespace
+
+TEST(search_ties_are_not_improvements) {
+    Timer timer;
+    {
+        Rng rng = seeded(60);
+        TieFwd st;
+        Stats stats;
+        long long ans = search_forward(st, timer, steps_cfg(0, 0, 256, 200), rng, stats);
+        CHECK_EQ(stats.accepted, 200u);
+        CHECK_EQ(st.moves, 200LL);
+        CHECK_EQ(stats.improvements, 0u);
+        CHECK_EQ(st.bests, 0LL);
+        CHECK_EQ(ans, 0LL);
+        CHECK(stats.best_score == 5);
+    }
+    {
+        Rng rng = seeded(61);
+        TieRev st;
+        Stats stats;
+        long long ans = search_reversible(st, timer, steps_cfg(0, 0, 256, 200), rng, stats);
+        CHECK_EQ(stats.accepted, 200u);
+        CHECK_EQ(stats.improvements, 0u);
+        CHECK_EQ(st.bests, 0LL);
+        CHECK_EQ(ans, 0LL);
+        CHECK(stats.best_score == 5);
+    }
+}
+
 // score / delta が double でも動く。
 TEST(search_forward_double_score) {
     Timer timer;
