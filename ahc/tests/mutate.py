@@ -29,6 +29,8 @@ import threading
 import time
 from pathlib import Path
 
+from run_all import NO_TESTS_STATUS  # noqa: E402  (-k が 1 本も選ばなかったときの終了コード)
+
 HERE = Path(__file__).resolve().parent
 TEMPLATES = HERE.parent / 'templates'
 MUTANTS = HERE / 'build' / 'mutants'
@@ -163,6 +165,9 @@ MUTATIONS = [
     dict(name='reg_shortlist_quadratic', file='beam.cpp', old='chunk = std::max({rem * 2, rem + 32, chunk * 2});',
          new='chunk = std::max({rem * 2, rem + 32, std::size_t{0}});', tests=BEAM,
          why='切り出しが倍々にならず、重複だらけの層で nth_element を毎回やり直し 2 乗時間になる (release 限定の速度ガード)'),
+    dict(name='reg_scan_rest_at_once', file='beam.cpp', old='if (opt.shortlist > 0) {\n                        chunk = std::max(',
+         new='if (opt.shortlist > 0 && pos == 0) {\n                        chunk = std::max(', tests=BEAM,
+         why='切り出しが最初の 1 回だけになり、幅に満たないと残り全部を 1 回で走査する (重複が中程度の層で stats.duplicates が桁違いに増える)'),
     dict(name='reg_finish_margin_empty', file='beam.cpp', old='if (i > 0 && !candidates.empty()) break;',
          new='if (i > 0) break;', tests=BEAM, why='最初の親が候補を出さないのに幅 1 の打ち切りで層が空になる'),
     dict(name='reg_try_widths_deduction', file='beam.cpp', old='WidthResults<RunAction, RunRank> best;',
@@ -255,6 +260,9 @@ def run_one(m, patterns, timeout, keep):
     ran = re.search(r'^Ran (\d+) tests?', out or '', re.M)
     if timed_out:
         status, detail = 'killed (timeout)', f'no result within {timeout} s'
+    elif proc.returncode == NO_TESTS_STATUS or 'に一致するテストがない' in (out or ''):
+        # run_all.py が「-k に一致するテストがない」で終わった。落ちたのではなく選択ゼロ
+        status, detail = 'error', 'no test was selected by ' + ' '.join(patterns)
     elif proc.returncode == 0:
         if not ran or int(ran.group(1)) == 0:
             status, detail = 'error', 'no test was selected by ' + ' '.join(patterns)

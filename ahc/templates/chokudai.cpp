@@ -157,6 +157,7 @@ Answer<Action, Score> search(const State& root, const Timer& timer, Options opt,
                     // 保存した盤面が多いと、プロセス終了時のメモリ回収（State のデストラクタは呼ばれない）に数百 ms かかる。
                     // 係数は手元（Ryzen 5 PRO 7530U）で測った約 0.3 ms/MB に余裕を足した 0.45 ms/MB。48 は 1 ノードあたりの
                     // ハッシュ表とキューの見積もり（バイト）。見込みは残り時間の半分までに抑える。
+                    // State が std::vector 等でヒープを持つと、その分はこの見積もりに入らず期限を越えうる。node_cap / P_NODES を下げるか、State を固定長にする。
                     const double est_mb = (static_cast<double>(states.count) * sizeof(State) +
                                            static_cast<double>(nodes.count) * (sizeof(Node) + 48)) * (1.0 / (1024.0 * 1024.0));
                     if (timer.ms() + std::min((opt.limit_ms - start_ms) * 0.5, est_mb * 0.45) >= opt.limit_ms) return;

@@ -41,6 +41,7 @@ SHEBANG = f'#!{sys.executable}\n'
 
 # 偽の解答。入力は seed 1 つ。P_X (既定 0) を読み "seed X" を出力する。
 # P_MODE: crash (exit 3) / empty (何も出さない) / sleep (30 秒寝る) / pidsleep (P_PIDFILE に pid を書いて 30 秒寝る)
+# basepid: P_X が無い (= 基準の実行) ときだけ P_PIDDIR/<pid> を作って 30 秒寝る (試行は即終了)
 # BASEFAIL=0,1: P_X が無い (= 基準の実行) ときだけそれらの seed で exit 3
 A_OUT = SHEBANG + '''
 import os, sys, time
@@ -58,7 +59,8 @@ if mode == 'pidsleep':
     with open(os.environ['P_PIDFILE'], 'w') as f:
         f.write(str(os.getpid()))
     time.sleep(30)
-if mode == 'pidsleep2' or (mode == 'trialpid' and 'P_X' in os.environ):
+if (mode == 'pidsleep2' or (mode == 'trialpid' and 'P_X' in os.environ)
+        or (mode == 'basepid' and 'P_X' not in os.environ)):
     # P_PIDDIR/<pid> を作って 30 秒寝る (起動した a.out を全部数えるため)
     open(os.path.join(os.environ['P_PIDDIR'], str(os.getpid())), 'w').close()
     time.sleep(30)
@@ -149,10 +151,11 @@ def wait_dead(pid: int, limit=3.0) -> bool:
 class SignalMixin:
     """子プロセスに SIGINT / SIGTERM を送って後始末を確かめる共通部分。"""
 
-    def check_signal(self, script, args, sig, *, expect_started_max=2):
+    def check_signal(self, script, args, sig, *, expect_started_max=2, expect_status=None, mode=None):
+        """sig を送り、5 秒以内の終了・子の後始末・Traceback なし・終了コード (expect_status) を確かめる。"""
         piddir = self.d / 'pids'
         piddir.mkdir()
-        p = spawn_session(script, f'MODE={self.mode}', f'PIDDIR={piddir}', *args, cwd=self.d)
+        p = spawn_session(script, f'MODE={mode or self.mode}', f'PIDDIR={piddir}', *args, cwd=self.d)
         self.addCleanup(lambda: p.poll() is None and (os.killpg(p.pid, signal.SIGKILL), p.wait()))
         pids = wait_pidfiles(piddir)
         self.addCleanup(lambda: [pid_alive(x) and os.kill(x, signal.SIGKILL) for x in
@@ -170,6 +173,9 @@ class SignalMixin:
         for pid in pids:
             self.assertTrue(wait_dead(pid), f'a.out pid {pid} survived')
         self.assertLessEqual(len(pids), expect_started_max, 'pending cases were not cancelled')
+        self.assertNotIn('Traceback', err)
+        if expect_status is not None:
+            self.assertEqual(p.returncode, expect_status, err)
         return out, err
 
 
@@ -440,10 +446,12 @@ class RunSignalPlain(SignalMixin, ContestCase):
     ARGS = ('-s', '0-5', '-j', '2', '--timeout', '20')
 
     def test_sigint_kills_children_and_exits(self):
-        self.check_signal(RUN_PY, self.ARGS, signal.SIGINT)
+        _, err = self.check_signal(RUN_PY, self.ARGS, signal.SIGINT, expect_status=130)
+        self.assertIn('中断', err)
 
     def test_sigterm_kills_children_and_exits(self):
-        self.check_signal(RUN_PY, self.ARGS, signal.SIGTERM)
+        _, err = self.check_signal(RUN_PY, self.ARGS, signal.SIGTERM, expect_status=143)
+        self.assertIn('中断', err)
 
 
 class RunInteractive(ContestCase):
@@ -483,10 +491,16 @@ class TuneCli(SignalMixin, ContestCase):
     def test_sigint_during_trials_reports_and_cleans_up(self):
         # base は即終了 (P_X なし)、試行は a.out が 30 秒寝る。SIGINT で 中断 と最良の表示、子も残らない
         out, err = self.check_signal(TUNE_PY, ('X=0:10', '-s', '0-5', '-j', '2', '-n', '5', '--timeout', '20'),
-                                     signal.SIGINT)
+                                     signal.SIGINT, expect_status=0)
         self.assertIn('中断', out)
         self.assertIn('既定値より良いものは見つからなかった', out)
         self.assertNotIn('Traceback', err)
+
+    def test_sigint_during_base_run_exits_cleanly(self):
+        # 基準の実行 (P_X なし) の最中に SIGINT: トレースバックなし、中断、130、a.out は残らない
+        _, err = self.check_signal(TUNE_PY, ('X=0:10', '-s', '0-5', '-j', '2', '-n', '5', '--timeout', '20'),
+                                   signal.SIGINT, expect_status=130, mode='basepid')
+        self.assertIn('中断', err)
 
     def test_end_to_end(self):
         # X=0:10 を 5 試行: 完走、tune.tsv に 5 行、スコアは X に比例して増えるので書き戻しが出る

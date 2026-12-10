@@ -1111,6 +1111,50 @@ TEST(stats_add) {
     CHECK_EQ(b.parents, 10u);
 }
 
+// ---------------------------------------------------------------- 重複 hash の作業量 (決定的な回帰テスト)
+
+// UniqueHash の既定の選び方は、残り幅の 2 倍ほどの塊を nth_element で切り出して重複を除き、
+// 幅に満たなければ塊を (少なくとも) 倍にして続ける。残り全部を 1 回で走査する版 (以前の修正) は、
+// 重複が中程度でも stats.duplicates が桁違いに増えて 2 倍ほど遅くなった。時間ではなく数え上げで確かめる:
+// 候補 200000 個を 3 個ずつ同じ hash にし、順位の隣どうしが組になるようにする (上位を取ると必ず重複する)。
+// 幅 1000 に要るのは上位 6000 個ほどで、duplicates は実測 3999 (どのビルドでも同じ)。残り全部を走査すると約 130000 になる。
+TEST(unique_hash_duplicate_work_stays_proportional_to_width) {
+    const int PARENTS = 200, CHILDREN = 1000, N = PARENTS * CHILDREN, GROUP = 3, WIDTH = 1000;
+    // 子の通し番号 g (0..N-1) を全単射 (7919 は N と互いに素) で順位 pos に写し、hash は pos / 3。
+    auto pos_of = [&](int parent, int j) { return static_cast<long long>(parent * CHILDREN + j) * 7919 % N; };
+    auto generate = [&](St const& s, int turn, int, auto&& emit) {
+        if (turn == 1) {
+            for (int p = 0; p < PARENTS; ++p) emit(0.0, 1000000 + static_cast<Hash>(p), Mv{1000000 + static_cast<Hash>(p), 0.0, s.key});
+        } else {
+            const int p = static_cast<int>(s.key - 1000000);
+            for (int j = 0; j < CHILDREN; ++j) {
+                const long long pos = pos_of(p, j);
+                const Hash h = static_cast<Hash>(pos / GROUP);
+                emit(static_cast<double>(pos), h, Mv{h, static_cast<double>(pos), s.key});
+            }
+        }
+    };
+    std::vector<HR> got;
+    auto apply = [&](St& s, int turn, auto const& c) {
+        if (turn == 2) got.emplace_back(c.hash, c.rank);
+        s.key = c.hash;
+        s.depth = turn;
+    };
+    auto r = search<Mv, double>(St{0, 0}, make_opt(WIDTH, 3, 2), generate, apply);
+    CHECK(r.complete);
+    CHECK_EQ(r.stats.candidates, static_cast<std::size_t>(PARENTS + N));
+    // 選ばれるのは、hash ごとの最良 rank (= 組の最大 pos) が大きい上位 WIDTH 組。
+    std::vector<HR> expect;
+    for (int h = (N - 1) / GROUP; expect.size() < static_cast<std::size_t>(WIDTH); --h)
+        expect.emplace_back(static_cast<Hash>(h), static_cast<double>(std::min(N - 1, h * GROUP + GROUP - 1)));
+    std::sort(got.begin(), got.end());
+    std::sort(expect.begin(), expect.end());
+    CHECK(got == expect);
+    // 作業量: 上限 15000 は、実測 (3999) の 3.7 倍で、全部を走査する版 (約 133000) よりずっと低い。
+    CHECK_MSG(r.stats.duplicates < 15000, "duplicates " << r.stats.duplicates);
+    std::cout << "  unique_hash_duplicate_work: duplicates " << r.stats.duplicates << std::endl;
+}
+
 // ---------------------------------------------------------------- R3(b) 性能ガード
 
 #if defined(__OPTIMIZE__) && !defined(_GLIBCXX_DEBUG) && !defined(BT_ASAN)

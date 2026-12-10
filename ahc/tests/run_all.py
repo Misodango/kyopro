@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+NO_TESTS_STATUS = 2  # -k が 1 本も選ばなかったときの終了コード (テスト失敗の 1 と区別する。mutate.py も参照)
 
 
 def iter_tests(suite):
@@ -36,7 +37,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--quick', action='store_true', help='軽量版 (g++ のみ・反復少なめ)')
     ap.add_argument('--timing', action='store_true', help='時間計測系のテストも走らせる')
-    ap.add_argument('-k', action='append', default=[], metavar='PATTERN', help='テスト id に含まれる文字列 (複数で OR)')
+    ap.add_argument('-k', action='append', default=[], metavar='PATTERN', help='テスト id に含まれる文字列 (大文字小文字を区別する部分一致、複数で OR)')
     ap.add_argument('-v', action='store_true')
     ap.add_argument('--cxx', help='コンパイラ (カンマ区切り)')
     ap.add_argument('--templates', help='テンプレートのディレクトリ (AHC_TEMPLATES_DIR)')
@@ -71,6 +72,10 @@ def main():
     suite = unittest.TestLoader().discover(str(HERE), pattern='test_*.py', top_level_dir=str(HERE))
     if a.k:
         filtered = unittest.TestSuite(t for t in iter_tests(suite) if any(p in t.id() for p in a.k))
+        if not any(True for _ in iter_tests(filtered)):
+            # 打ち間違いで「何も走らずに成功」にしない。mutate.py は終了コード NO_TESTS_STATUS を「選択ゼロ (error)」と読む
+            print(f'-k に一致するテストがない: {" ".join(a.k)}  (--list でテスト id を確認する)', file=sys.stderr)
+            return NO_TESTS_STATUS
         suite = filtered
     if a.list:
         for t in iter_tests(suite):

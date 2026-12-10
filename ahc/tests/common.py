@@ -5,7 +5,8 @@
 acc テンプレートとの結合 (bundle.py) をまとめる。テストは `import common` で使う。
 
 環境変数: AHC_TEMPLATES_DIR (テンプレの場所を差し替える), AHC_TEST_QUICK=1, AHC_TEST_TIMING=1,
-AHC_TEST_CXX (カンマ区切りのコンパイラ), AC_LIBRARY (AtCoder Library の場所)。
+AHC_TEST_CXX (カンマ区切りのコンパイラ), AC_LIBRARY (AtCoder Library の場所),
+AHC_TEST_MEM_LIMIT_MB (テスト用バイナリのメモリ上限 MB。既定 4096、0 で無効)。
 """
 from __future__ import annotations
 
@@ -16,7 +17,9 @@ import importlib.util
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
+import threading
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -146,6 +149,7 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
         h.update(b'\0')
     key = h.hexdigest()[:12]
     base = f'{name}-{mode}-{os.path.basename(cxx)}-{key}'
+    sanitized = any(f.startswith('-fsanitize') for f in flags)
     if src_path is None:  # 文字列ソースは鍵入りのパスへ原子的に書く (同名ジョブの並行実行で上書きし合わない)
         (BUILD / 'src').mkdir(parents=True, exist_ok=True)
         src_path = BUILD / 'src' / f'{name}-{key}.cpp'
@@ -160,6 +164,7 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
         out = None
     else:
         out = BUILD / 'bin' / base
+        _note_build(out, sanitized)
         if out.exists():
             return out
         tmp_out = BUILD / 'bin' / f'.{base}.{os.getpid()}.{threading_id()}.tmp'
@@ -180,8 +185,20 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
 
 
 def threading_id() -> int:
-    import threading
     return threading.get_ident()
+
+
+# サニタイザ付きでビルドしたバイナリ (compile_cpp が出力先を記録する)。run() はこれで上限の掛け方を変える
+_sanitized: set[str] = set()
+
+
+def _note_build(out: Path, sanitized: bool):
+    if sanitized:
+        _sanitized.add(str(out))
+
+
+def is_sanitizer_build(binary) -> bool:
+    return str(binary) in _sanitized
 
 
 @functools.lru_cache(maxsize=None)
@@ -200,18 +217,54 @@ def compile_many(jobs: list[dict]) -> list:
         return list(ex.map(one, jobs))
 
 
+def mem_limit_mb() -> int:
+    """テスト用バイナリのメモリ上限 (MB)。AHC_TEST_MEM_LIMIT_MB、既定 4096、0 で無効。"""
+    v = os.environ.get('AHC_TEST_MEM_LIMIT_MB', '').strip()
+    if not v:
+        return 4096
+    try:
+        n = int(v)
+        if n < 0:
+            raise ValueError
+    except ValueError:
+        raise ValueError(f'AHC_TEST_MEM_LIMIT_MB は 0 以上の整数 (MB): {v!r}') from None
+    return n
+
+
+def _with_asan_rss_limit(opts: str, mb: int) -> str:
+    """ASAN_OPTIONS に hard_rss_limit_mb を足す (利用者が指定していればそのまま)。"""
+    if 'hard_rss_limit_mb' in opts:
+        return opts
+    return f'{opts}:hard_rss_limit_mb={mb}' if opts else f'hard_rss_limit_mb={mb}'
+
+
 def run(cmd, input=None, env=None, timeout=60, cwd=None) -> subprocess.CompletedProcess:
     """text モードで実行して stdout/stderr を取る。
 
     継承した P_* 環境変数は除く (利用者のシェルの設定でテスト結果が変わらないように)。
     ASAN_OPTIONS=detect_leaks=0 などを (未設定なら) 補う。タイムアウトは TimeoutExpired。
+
+    メモリ上限 (mem_limit_mb): compile_cpp で作った通常ビルドのバイナリは、Linux では
+    `sh -c 'ulimit -v ...; exec "$0" "$@"'` 越しに実行して仮想メモリを制限する (exec するので pid・
+    標準入出力・終了コード・タイムアウトでの kill は直接実行と同じ。preexec_fn はスレッドから呼ぶと
+    fork 後にデッドロックしうるので使わない)。ASan は数 TB の仮想アドレス空間を予約するので
+    サニタイザ付きには ulimit を掛けず、ASAN_OPTIONS の hard_rss_limit_mb で物理メモリだけを制限する。
     """
     e = {k: v for k, v in os.environ.items() if not k.startswith('P_')}
     e.setdefault('ASAN_OPTIONS', 'detect_leaks=0')
     e.setdefault('UBSAN_OPTIONS', 'print_stacktrace=1:halt_on_error=1')
     for k, v in (env or {}).items():
         e[k] = str(v)
-    return subprocess.run([str(c) for c in cmd], input=input, env=e, timeout=timeout, cwd=cwd,
+    argv = [str(c) for c in cmd]
+    mb = mem_limit_mb()
+    if mb > 0:
+        e['ASAN_OPTIONS'] = _with_asan_rss_limit(e['ASAN_OPTIONS'], mb)
+        is_built = Path(argv[0]).is_absolute() and Path(argv[0]).parent == BUILD / 'bin'
+        if (sys.platform.startswith('linux') and is_built and Path(argv[0]).exists()
+                and not is_sanitizer_build(argv[0])):
+            # ulimit が失敗する (既にもっと低い硬い上限がある等) ときは、その上限のまま実行する
+            argv = ['/bin/sh', '-c', f'ulimit -v {mb * 1024} 2>/dev/null; exec "$0" "$@"'] + argv
+    return subprocess.run(argv, input=input, env=e, timeout=timeout, cwd=cwd,
                           text=True, capture_output=True)
 
 
