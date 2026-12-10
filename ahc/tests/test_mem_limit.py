@@ -169,7 +169,9 @@ class MemLimit(unittest.TestCase):
 
     def test_non_built_commands_are_not_wrapped(self):
         r = common.run([sys.executable, '-c', 'import resource;print(resource.getrlimit(resource.RLIMIT_AS)[0])'])
-        self.assertEqual(r.stdout.strip(), str(-1))
+        import resource  # Linux 専用のモジュール
+        # RLIM_INFINITY の表示は Python の版で -1 と 2**64-1 に分かれる (3.15.2 は後者)
+        self.assertEqual(int(r.stdout), resource.RLIM_INFINITY)
 
 
 if __name__ == '__main__':

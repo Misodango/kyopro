@@ -194,6 +194,8 @@ def run_one(seed, params, cmd, timeout):
             with _lock:
                 _children.discard(p)
     sec = time.time() - st
+    if _stopping:  # 中断で殺した子: 途中までの出力に vis を回さず、.err も上書きしない
+        return None, sec
     if not interactive:
         v = subprocess.run([os.path.join(TOOLS, "vis"), inp, outp],
                            capture_output=True, text=True, errors="replace")
