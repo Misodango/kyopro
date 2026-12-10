@@ -16,31 +16,74 @@ import concurrent.futures
 import json
 import os
 import re
+import shutil
+import signal
 import subprocess
 import sys
 import time
 
-SCORE_RE = re.compile(r"Score\s*=\s*(-?\d+(?:\.\d+)?)")
+SCORE_RE = re.compile(r"Score\s*=\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)")
 TOOLS = os.path.join("tools", "target", "release")
 
 
 def parse_seeds(spec):
+    """'0-3,7' -> [0, 1, 2, 3, 7]。不正な指定は ValueError。重複は最初のものだけ残す"""
     seeds = []
     for part in spec.split(","):
-        if "-" in part:
-            a, b = part.split("-")
-            seeds += range(int(a), int(b) + 1)
-        elif part:
-            seeds.append(int(part))
-    return seeds
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            if "-" in part:
+                a, b = part.split("-")
+                lo, hi = int(a), int(b)
+                if lo > hi:
+                    raise ValueError("empty range")
+                seeds += range(lo, hi + 1)
+            else:
+                seeds.append(int(part))
+        except ValueError:
+            raise ValueError("bad seed spec %r (例: 0-99 や 1,3,5-7)" % part) from None
+    return list(dict.fromkeys(seeds))
 
 
 def parse_params(kvs):
     d = {}
     for kv in kvs:
-        k, v = kv.split("=", 1)
+        k, sep, v = kv.partition("=")
+        if not sep or not k:
+            raise ValueError("param must be K=V: %r" % kv)
         d[k] = v
     return d
+
+
+def check_run_args(ap, a):
+    """seed / -j / --timeout / コマンド / vis を実行前に検査して (seeds, cmd) を返す。だめなら ap.error"""
+    try:
+        seeds = parse_seeds(a.seeds)
+    except ValueError as e:
+        ap.error(str(e))
+    if not seeds:
+        ap.error("no seeds in %r" % a.seeds)
+    if a.jobs < 1:
+        ap.error("-j must be >= 1")
+    if not a.timeout > 0:
+        ap.error("--timeout must be > 0")
+    cmd = a.cmd.split()
+    if not cmd:
+        ap.error("empty command (-c)")
+    prog = cmd[0]
+    if "/" in prog:
+        ok = os.path.isfile(prog) and os.access(prog, os.X_OK)
+    else:
+        ok = shutil.which(prog) is not None
+    if not ok:
+        ap.error("command not found or not executable: %s" % prog)
+    if not os.path.exists(os.path.join(TOOLS, "tester")):
+        vis = os.path.join(TOOLS, "vis")
+        if not os.path.exists(vis):
+            ap.error("%s がない (tools で cargo build -r を実行する)" % vis)
+    return seeds, cmd
 
 
 def run_one(seed, params, cmd, timeout):
@@ -56,16 +99,28 @@ def run_one(seed, params, cmd, timeout):
     st = time.time()
     try:
         with open(inp) as fin, open(outp, "w") as fout:
-            p = subprocess.run(([tester] if interactive else []) + cmd,
-                               stdin=fin, stdout=fout, stderr=subprocess.PIPE,
-                               env=env, timeout=timeout, text=True, errors="replace")
+            p = subprocess.Popen(([tester] if interactive else []) + cmd,
+                                 stdin=fin, stdout=fout, stderr=subprocess.PIPE,
+                                 env=env, text=True, errors="replace",
+                                 start_new_session=True)
+            try:
+                _, log = p.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                # tester の子 (a.out) まで含めてプロセスグループごと殺す
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)
+                except OSError:
+                    p.kill()
+                p.communicate()
+                raise
         sec = time.time() - st
-        log = p.stderr
         if not interactive:
             v = subprocess.run([os.path.join(TOOLS, "vis"), inp, outp],
                                capture_output=True, text=True, errors="replace")
             log += v.stdout + v.stderr
     except subprocess.TimeoutExpired:
+        with open(errp, "w") as f:  # 前回の古い .err を残さない
+            f.write("TIMEOUT after %g s\n" % timeout)
         return None, timeout
     with open(errp, "w") as f:
         f.write(log)
@@ -108,19 +163,28 @@ def main():
     ap.add_argument("-s", "--seeds", default="0-99")
     ap.add_argument("-j", "--jobs", type=int, default=6)
     ap.add_argument("-c", "--cmd", default="./a.out")
+    ap.add_argument("--timeout", type=float, default=10, metavar="SEC",
+                    help="1 ケースの制限時間 (秒、既定 10)")
     ap.add_argument("--save", help="runs/NAME.json に保存")
     ap.add_argument("--base", help="runs/NAME.json と比べる")
     ap.add_argument("--min", action="store_true", help="スコアが小さいほど良い問題")
     ap.add_argument("-v", action="store_true", help="seed ごとに表示")
     a = ap.parse_args()
 
-    seeds = parse_seeds(a.seeds)
-    res = evaluate(parse_params(a.params), seeds, a.cmd.split(), a.jobs)
-    scores = {s: r[0] for s, r in res.items()}
+    try:
+        params = parse_params(a.params)
+    except ValueError as e:
+        ap.error(str(e))
+    seeds, cmd = check_run_args(ap, a)
     base = None
     if a.base:
-        with open(os.path.join("runs", a.base + ".json")) as f:
+        bp = os.path.join("runs", a.base + ".json")
+        if not os.path.exists(bp):
+            ap.error("%s がない (先に --save %s で保存する)" % (bp, a.base))
+        with open(bp) as f:
             base = {int(k): v for k, v in json.load(f).items()}
+    res = evaluate(params, seeds, cmd, a.jobs, a.timeout)
+    scores = {s: r[0] for s, r in res.items()}
 
     for s in seeds:
         sc, sec = res[s]

@@ -17,23 +17,40 @@ import argparse
 import math
 import os
 import random
+import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from run import evaluate, parse_seeds, relative  # noqa: E402
+from run import check_run_args, evaluate, relative  # noqa: E402
 
 
 def parse_space(specs):
+    """K=lo:hi[:kind] / K=V を (space, fixed) にする。不正な指定は ValueError"""
     space, fixed = {}, {}
     for kv in specs:
-        k, v = kv.split("=", 1)
+        k, sep, v = kv.partition("=")
+        if not sep or not k:
+            raise ValueError("spec must be K=lo:hi[:lin|log|int] or K=V: %r" % kv)
         if ":" not in v:
             fixed[k] = v
             continue
         p = v.split(":")
-        lo, hi = float(p[0]), float(p[1])
+        if len(p) > 3:
+            raise ValueError("too many ':' in %r" % kv)
+        try:
+            lo, hi = float(p[0]), float(p[1])
+        except ValueError:
+            raise ValueError("lo/hi must be numbers: %r" % kv) from None
+        if not (math.isfinite(lo) and math.isfinite(hi)):
+            raise ValueError("lo/hi must be finite: %r" % kv)
         kind = p[2] if len(p) > 2 else "lin"
+        if kind not in ("lin", "log", "int"):
+            raise ValueError("unknown kind %r in %r (lin/log/int)" % (kind, kv))
+        if kind == "log" and not (lo > 0 and hi > 0):
+            raise ValueError("log needs lo, hi > 0: %r" % kv)
         space[k] = (lo, hi, kind)
+    if not space:
+        raise ValueError("探索する変数がない (K=lo:hi の形で 1 つは指定する)")
     return space, fixed
 
 
@@ -63,13 +80,17 @@ def main():
     ap.add_argument("-s", "--seeds", default="0-29")
     ap.add_argument("-j", "--jobs", type=int, default=6)
     ap.add_argument("-c", "--cmd", default="./a.out")
+    ap.add_argument("--timeout", type=float, default=10, metavar="SEC",
+                    help="1 ケースの制限時間 (秒、既定 10)")
     ap.add_argument("-n", "--trials", type=int, default=50)
     ap.add_argument("--min", action="store_true", help="スコアが小さいほど良い問題")
     a = ap.parse_args()
 
-    space, fixed = parse_space(a.specs)
-    seeds = parse_seeds(a.seeds)
-    cmd = a.cmd.split()
+    try:
+        space, fixed = parse_space(a.specs)
+    except ValueError as e:
+        ap.error(str(e))
+    seeds, cmd = check_run_args(ap, a)
     os.makedirs("runs", exist_ok=True)
     log = open(os.path.join("runs", "tune.tsv"), "a")
 
@@ -77,9 +98,15 @@ def main():
         return {s: r[0] for s, r in res.items()}
 
     print("base (code defaults) %s" % fmt(fixed))
-    base = score_of(evaluate(fixed, seeds, cmd, a.jobs))
-    if any(v is None for v in base.values()):
-        print("warn: base で失敗した seed があります", file=sys.stderr)
+    base = score_of(evaluate(fixed, seeds, cmd, a.jobs, a.timeout))
+    failed = [s for s in seeds if base[s] is None]
+    if failed:
+        print("warn: base で失敗した seed があります: %s" % " ".join(map(str, failed)),
+              file=sys.stderr)
+    if len(failed) == len(seeds):
+        sys.exit("base が全 seed で失敗したので基準にできない (コマンドと tools を確認する)")
+    if not any(base.values()):
+        sys.exit("base の score が全 seed で 0 なので基準にできない")
 
     best, best_rel = None, 1.0  # None = コードの既定値
     best_u = {k: random.random() for k in space}
@@ -95,7 +122,7 @@ def main():
                 for k in keys:
                     u[k] = min(1.0, max(0.0, u[k] + random.gauss(0, sigma)))
             params = {k: from_unit(u[k], *space[k]) for k in space}
-            sc = score_of(evaluate({**fixed, **params}, seeds, cmd, a.jobs))
+            sc = score_of(evaluate({**fixed, **params}, seeds, cmd, a.jobs, a.timeout))
             rel = relative(sc, base, a.min)
             fail = sum(v is None for v in sc.values())
             mark = ""
@@ -113,8 +140,15 @@ def main():
         return
     print("best rel %.4f (base 比)" % best_rel)
     print("別の seed でも確認する (seed 100-199 の基準は 1 回だけ保存すればよい):")
-    print("  python3 ~/kyopro/ahc/run.py -s 100-199 --save def")
-    print("  python3 ~/kyopro/ahc/run.py -s 100-199 --base def %s" % fmt(best))
+    run = "python3 ~/kyopro/ahc/run.py -s 100-199"
+    if a.min:
+        run += " --min"
+    if a.cmd != "./a.out":
+        run += " -c " + shlex.quote(a.cmd)
+    if a.timeout != 10:
+        run += " --timeout %g" % a.timeout
+    print(("  %s --save def %s" % (run, fmt(fixed))).rstrip())
+    print("  %s --base def %s" % (run, fmt({**fixed, **best})))
     print("コードの既定値に書き戻す:")
     for k, v in best.items():
         print('  param("%s", %.6g)' % (k, v))
