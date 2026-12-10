@@ -20,10 +20,50 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 
 SCORE_RE = re.compile(r"Score\s*=\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)")
 TOOLS = os.path.join("tools", "target", "release")
+
+# 実行中の子プロセス。Ctrl-C / SIGTERM / SIGHUP で全部殺すために持つ
+_POSIX = os.name == "posix"
+_lock = threading.Lock()
+_children = set()
+_stopping = False
+
+
+def _kill_group(p):
+    """p をプロセスグループごと殺す (POSIX 以外は p だけ)"""
+    try:
+        if hasattr(os, "killpg") and hasattr(signal, "SIGKILL"):
+            os.killpg(p.pid, signal.SIGKILL)
+        else:
+            p.kill()
+    except OSError:
+        try:
+            p.kill()
+        except OSError:
+            pass
+
+
+def kill_all_children():
+    """実行中の子を全部殺し、以降に始まるケースもすぐ殺させる"""
+    global _stopping
+    with _lock:
+        _stopping = True
+        for p in list(_children):
+            _kill_group(p)
+
+
+def install_signal_handlers():
+    """SIGTERM / SIGHUP も KeyboardInterrupt にして Ctrl-C と同じ後始末に流す (POSIX のみ)"""
+    def handler(signum, frame):
+        raise KeyboardInterrupt
+    for name in ("SIGTERM", "SIGHUP"):
+        sig = getattr(signal, name, None)
+        if sig is not None:
+            signal.signal(sig, handler)
 
 
 def parse_seeds(spec):
@@ -102,17 +142,21 @@ def run_one(seed, params, cmd, timeout):
             p = subprocess.Popen(([tester] if interactive else []) + cmd,
                                  stdin=fin, stdout=fout, stderr=subprocess.PIPE,
                                  env=env, text=True, errors="replace",
-                                 start_new_session=True)
+                                 start_new_session=_POSIX)
+            with _lock:
+                _children.add(p)
+                if _stopping:
+                    _kill_group(p)
             try:
                 _, log = p.communicate(timeout=timeout)
             except subprocess.TimeoutExpired:
                 # tester の子 (a.out) まで含めてプロセスグループごと殺す
-                try:
-                    os.killpg(p.pid, signal.SIGKILL)
-                except OSError:
-                    p.kill()
+                _kill_group(p)
                 p.communicate()
                 raise
+            finally:
+                with _lock:
+                    _children.discard(p)
         sec = time.time() - st
         if not interactive:
             v = subprocess.run([os.path.join(TOOLS, "vis"), inp, outp],
@@ -136,9 +180,20 @@ def evaluate(params, seeds, cmd, jobs, timeout=10):
         if not os.path.exists(os.path.join("tools", "in", "%04d.txt" % s)):
             sys.exit("tools/in/%04d.txt がない。tools で seq 0 199 > seeds.txt && cargo run -r --bin gen seeds.txt (100-199 だけ書くと 0000 から上書きされる)" % s)
     os.makedirs("out", exist_ok=True)
-    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+    global _stopping
+    with _lock:
+        _stopping = False
+    ex = concurrent.futures.ThreadPoolExecutor(jobs)
+    try:
         fs = {s: ex.submit(run_one, s, params, cmd, timeout) for s in seeds}
-        return {s: f.result() for s, f in fs.items()}
+        res = {s: f.result() for s, f in fs.items()}
+    except BaseException:
+        # Ctrl-C / SIGTERM など: 未着手を取り消し、走っている子を殺してから再送出
+        ex.shutdown(wait=False, cancel_futures=True)
+        kill_all_children()
+        raise
+    ex.shutdown()
+    return res
 
 
 def relative(scores, base, minimize):
@@ -170,6 +225,7 @@ def main():
     ap.add_argument("--min", action="store_true", help="スコアが小さいほど良い問題")
     ap.add_argument("-v", action="store_true", help="seed ごとに表示")
     a = ap.parse_args()
+    install_signal_handlers()
 
     try:
         params = parse_params(a.params)

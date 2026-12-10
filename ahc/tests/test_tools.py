@@ -58,6 +58,10 @@ if mode == 'pidsleep':
     with open(os.environ['P_PIDFILE'], 'w') as f:
         f.write(str(os.getpid()))
     time.sleep(30)
+if mode == 'pidsleep2' or (mode == 'trialpid' and 'P_X' in os.environ):
+    # P_PIDDIR/<pid> を作って 30 秒寝る (起動した a.out を全部数えるため)
+    open(os.path.join(os.environ['P_PIDDIR'], str(os.getpid())), 'w').close()
+    time.sleep(30)
 if mode == 'empty':
     sys.exit(0)
 x = os.environ.get('P_X', '0')
@@ -116,6 +120,23 @@ def pid_alive(pid: int) -> bool:
         return True
 
 
+def spawn_session(script, *args, cwd):
+    """script を新しいセッションで起動する (テストが端末の代わりにシグナルを送るため)。"""
+    import subprocess
+    return subprocess.Popen([sys.executable, str(script), *args], cwd=cwd, start_new_session=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+
+def wait_pidfiles(piddir: Path, limit=10.0):
+    end = time.time() + limit
+    while time.time() < end:
+        pids = [int(p.name) for p in piddir.iterdir()]
+        if pids:
+            return pids
+        time.sleep(0.05)
+    return []
+
+
 def wait_dead(pid: int, limit=3.0) -> bool:
     end = time.time() + limit
     while time.time() < end:
@@ -123,6 +144,33 @@ def wait_dead(pid: int, limit=3.0) -> bool:
             return True
         time.sleep(0.05)
     return not pid_alive(pid)
+
+
+class SignalMixin:
+    """子プロセスに SIGINT / SIGTERM を送って後始末を確かめる共通部分。"""
+
+    def check_signal(self, script, args, sig, *, expect_started_max=2):
+        piddir = self.d / 'pids'
+        piddir.mkdir()
+        p = spawn_session(script, f'MODE={self.mode}', f'PIDDIR={piddir}', *args, cwd=self.d)
+        self.addCleanup(lambda: p.poll() is None and (os.killpg(p.pid, signal.SIGKILL), p.wait()))
+        pids = wait_pidfiles(piddir)
+        self.addCleanup(lambda: [pid_alive(x) and os.kill(x, signal.SIGKILL) for x in
+                                 [int(q.name) for q in piddir.iterdir()]])
+        self.assertTrue(pids, 'a.out did not start')
+        time.sleep(0.3)
+        t0 = time.time()
+        os.kill(p.pid, sig)
+        try:
+            out, err = p.communicate(timeout=5)
+        except Exception:
+            self.fail('process did not exit within 5 s after signal')
+        self.assertLess(time.time() - t0, 5)
+        pids = [int(q.name) for q in piddir.iterdir()]
+        for pid in pids:
+            self.assertTrue(wait_dead(pid), f'a.out pid {pid} survived')
+        self.assertLessEqual(len(pids), expect_started_max, 'pending cases were not cancelled')
+        return out, err
 
 
 class ContestCase(unittest.TestCase):
@@ -387,6 +435,17 @@ class RunCli(ContestCase):
         self.assertIn('TIMEOUT', err)
 
 
+class RunSignalPlain(SignalMixin, ContestCase):
+    mode = 'pidsleep2'
+    ARGS = ('-s', '0-5', '-j', '2', '--timeout', '20')
+
+    def test_sigint_kills_children_and_exits(self):
+        self.check_signal(RUN_PY, self.ARGS, signal.SIGINT)
+
+    def test_sigterm_kills_children_and_exits(self):
+        self.check_signal(RUN_PY, self.ARGS, signal.SIGTERM)
+
+
 class RunInteractive(ContestCase):
     interactive = True
 
@@ -414,7 +473,21 @@ class RunInteractive(ContestCase):
         self.assertIn('cases 1  fail 1', r.stdout)
 
 
-class TuneCli(ContestCase):
+class RunSignalInteractive(RunSignalPlain):
+    interactive = True
+
+
+class TuneCli(SignalMixin, ContestCase):
+    mode = 'trialpid'
+
+    def test_sigint_during_trials_reports_and_cleans_up(self):
+        # base は即終了 (P_X なし)、試行は a.out が 30 秒寝る。SIGINT で 中断 と最良の表示、子も残らない
+        out, err = self.check_signal(TUNE_PY, ('X=0:10', '-s', '0-5', '-j', '2', '-n', '5', '--timeout', '20'),
+                                     signal.SIGINT)
+        self.assertIn('中断', out)
+        self.assertIn('既定値より良いものは見つからなかった', out)
+        self.assertNotIn('Traceback', err)
+
     def test_end_to_end(self):
         # X=0:10 を 5 試行: 完走、tune.tsv に 5 行、スコアは X に比例して増えるので書き戻しが出る
         r = self.tune_py('X=0:10', '-s', '0-2', '-n', '5', '-j', '3')

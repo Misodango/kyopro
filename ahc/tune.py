@@ -21,7 +21,7 @@ import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from run import check_run_args, evaluate, relative  # noqa: E402
+from run import check_run_args, evaluate, install_signal_handlers, relative  # noqa: E402
 
 
 def parse_space(specs):
@@ -85,6 +85,7 @@ def main():
     ap.add_argument("-n", "--trials", type=int, default=50)
     ap.add_argument("--min", action="store_true", help="スコアが小さいほど良い問題")
     a = ap.parse_args()
+    install_signal_handlers()
 
     try:
         space, fixed = parse_space(a.specs)
@@ -106,7 +107,7 @@ def main():
     if len(failed) == len(seeds):
         sys.exit("base が全 seed で失敗したので基準にできない (コマンドと tools を確認する)")
     if not any(base.values()):
-        sys.exit("base の score が全 seed で 0 なので基準にできない")
+        sys.exit("基準 (base) のスコアが全 seed で 0 なので相対評価ができない")
 
     best, best_rel = None, 1.0  # None = コードの既定値
     best_u = {k: random.random() for k in space}
