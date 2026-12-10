@@ -31,6 +31,7 @@ _POSIX = os.name == "posix"
 _lock = threading.Lock()
 _children = set()
 _stopping = False
+_last_signal = None  # 最後に受けた SIGTERM / SIGHUP の番号 (なければ None = SIGINT 扱い)
 
 
 def _kill_group(p):
@@ -59,11 +60,27 @@ def kill_all_children():
 def install_signal_handlers():
     """SIGTERM / SIGHUP も KeyboardInterrupt にして Ctrl-C と同じ後始末に流す (POSIX のみ)"""
     def handler(signum, frame):
+        global _last_signal
+        _last_signal = signum
         raise KeyboardInterrupt
     for name in ("SIGTERM", "SIGHUP"):
         sig = getattr(signal, name, None)
         if sig is not None:
             signal.signal(sig, handler)
+
+
+def interrupted_status():
+    """中断したときの終了コード 128 + シグナル番号 (記録がなければ SIGINT = 130)"""
+    return 128 + (_last_signal if _last_signal is not None else int(signal.SIGINT))
+
+
+def run_cli(main):
+    """main() を実行し、中断されたらトレースバックなしで「中断」を出して 128+シグナル で終わる"""
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("中断", file=sys.stderr)
+        sys.exit(interrupted_status())
 
 
 def parse_seeds(spec):
@@ -275,4 +292,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run_cli(main)
