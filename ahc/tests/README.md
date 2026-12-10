@@ -9,7 +9,8 @@
 | `common.py` | 共通部品 (コンパイルのキャッシュ・並列ビルド・実行・bundle の呼び出し) |
 | `cpp/check.hpp` | C++ 用の小さなテストフレームワーク (`TEST` / `CHECK_*` / `REQUIRE` / `ScopedEnv`) |
 | `cpp/test_framework.cpp` | `check.hpp` 自身のテスト |
-| `test_cpp_units.py` | `cpp/test_*.cpp` を sanitize+g++ / release+g++ / release+clang++ でビルドして実行 |
+| `cpp/test_sa.cpp` | `templates/sa.cpp` のテスト (param/tuned/Rng/accept と素朴な判定式の等価性/anneal のスケジュール/search_forward/search_reversible/weighted_index/UndoLog) |
+| `test_cpp_units.py` | `cpp/test_*.cpp` を sanitize+g++ / release+g++ / release+clang++ でビルドして実行 (ファイルごとに `test_xxx` メソッドを動的生成。選んだファイルだけビルドする) |
 | `test_bundle.py` | `templates/scripts/bundle.py` (include 展開、`#pragma once` 除去、`--acc`、samples) |
 
 テストを足したらこの表にも 1 行足す。
@@ -21,6 +22,7 @@ python3 ahc/tests/run_all.py              # 全部
 python3 ahc/tests/run_all.py --quick      # g++ のみ・軽量
 python3 ahc/tests/run_all.py --timing     # 時間計測系のテストも
 python3 ahc/tests/run_all.py -k bundle -v # id に bundle を含むものだけ (-k は複数可)
+python3 ahc/tests/run_all.py -k sa -v     # C++ テスト 1 ファイル (cpp/test_sa.cpp) だけビルドして実行。-k cpp_units で C++ 全部
 python3 ahc/tests/run_all.py --clean      # build/ を消して最初から
 python3 ahc/tests/run_all.py --templates /path/to/copy   # 手を入れたコピーを検査 (AHC_TEMPLATES_DIR)
 ```

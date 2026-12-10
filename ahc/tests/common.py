@@ -123,7 +123,7 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
                 syntax_only=False):
     """C++ をコンパイルしてバイナリのパスを返す (syntax_only なら None)。
 
-    source: .cpp の Path、または C++ ソースの文字列 (BUILD/src/{name}.cpp に書く)。
+    source: .cpp の Path、または C++ ソースの文字列 (BUILD/src/{name}-{key}.cpp に書く)。
     std: MODES[mode] の -std= を上書き (例 'c++23')。
     キャッシュ鍵はコンパイラ・バージョン・フラグ・ソース・テンプレ全体と check.hpp の内容。
     失敗したら CompileError。並列に呼んでも安全 (一時名に書いて os.replace)。
@@ -137,12 +137,8 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
         src_path = source
         text = source.read_text(encoding='utf-8')
     else:
+        src_path = None
         text = source
-        (BUILD / 'src').mkdir(parents=True, exist_ok=True)
-        src_path = BUILD / 'src' / f'{name}.cpp'
-        tmp = src_path.with_name(f'.{name}.{os.getpid()}.{id(text)}.tmp')
-        tmp.write_text(text, encoding='utf-8')
-        os.replace(tmp, src_path)
     h = hashlib.sha256()
     for part in (cxx, _version(cxx), '\0'.join(flags), 'syntax' if syntax_only else 'bin', text,
                  _tree_hash(str(templates_dir())), _tree_hash_file(TESTS / 'cpp' / 'check.hpp')):
@@ -150,6 +146,12 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
         h.update(b'\0')
     key = h.hexdigest()[:12]
     base = f'{name}-{mode}-{os.path.basename(cxx)}-{key}'
+    if src_path is None:  # 文字列ソースは鍵入りのパスへ原子的に書く (同名ジョブの並行実行で上書きし合わない)
+        (BUILD / 'src').mkdir(parents=True, exist_ok=True)
+        src_path = BUILD / 'src' / f'{name}-{key}.cpp'
+        tmp = src_path.with_name(f'.{src_path.name}.{os.getpid()}.{threading_id()}.tmp')
+        tmp.write_text(text, encoding='utf-8')
+        os.replace(tmp, src_path)
     if syntax_only:
         stamp = BUILD / 'bin' / (base + '.syntax-ok')
         if stamp.exists():
