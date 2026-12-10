@@ -9,6 +9,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import shlex
+import shutil
 import signal
 import stat
 import sys
@@ -40,7 +42,7 @@ tune_mod = _load('ahc_tune_under_test', TUNE_PY)
 SHEBANG = f'#!{sys.executable}\n'
 
 # 偽の解答。入力は seed 1 つ。P_X (既定 0) を読み "seed X" を出力する。
-# P_MODE: crash (exit 3) / empty (何も出さない) / sleep (30 秒寝る) / pidsleep (P_PIDFILE に pid を書いて 30 秒寝る)
+# P_MODE: errsleep (stderr に partial-debug を出して 30 秒寝る) / crash (exit 3) / empty (何も出さない) / sleep (30 秒寝る) / pidsleep (P_PIDFILE に pid を書いて 30 秒寝る)
 # basepid: P_X が無い (= 基準の実行) ときだけ P_PIDDIR/<pid> を作って 30 秒寝る (試行は即終了)
 # BASEFAIL=0,1: P_X が無い (= 基準の実行) ときだけそれらの seed で exit 3
 A_OUT = SHEBANG + '''
@@ -54,6 +56,10 @@ if mode == 'crash':
     sys.stderr.write('boom\\n')
     sys.exit(3)
 if mode == 'sleep':
+    time.sleep(30)
+if mode == 'errsleep':
+    sys.stderr.write('partial-debug\\n')
+    sys.stderr.flush()
     time.sleep(30)
 if mode == 'pidsleep':
     with open(os.environ['P_PIDFILE'], 'w') as f:
@@ -154,6 +160,7 @@ class SignalMixin:
     def check_signal(self, script, args, sig, *, expect_started_max=2, expect_status=None, mode=None):
         """sig を送り、5 秒以内の終了・子の後始末・Traceback なし・終了コード (expect_status) を確かめる。"""
         piddir = self.d / 'pids'
+        shutil.rmtree(piddir, ignore_errors=True)  # 繰り返し呼ばれても空から始める
         piddir.mkdir()
         p = spawn_session(script, f'MODE={mode or self.mode}', f'PIDDIR={piddir}', *args, cwd=self.d)
         self.addCleanup(lambda: p.poll() is None and (os.killpg(p.pid, signal.SIGKILL), p.wait()))
@@ -163,7 +170,8 @@ class SignalMixin:
         self.assertTrue(pids, 'a.out did not start')
         time.sleep(0.3)
         t0 = time.time()
-        os.kill(p.pid, sig)
+        for sg in (sig if isinstance(sig, (tuple, list)) else (sig,)):
+            os.kill(p.pid, sg)  # 複数なら間を空けず連続で送る
         try:
             out, err = p.communicate(timeout=5)
         except Exception:
@@ -175,7 +183,10 @@ class SignalMixin:
         self.assertLessEqual(len(pids), expect_started_max, 'pending cases were not cancelled')
         self.assertNotIn('Traceback', err)
         if expect_status is not None:
-            self.assertEqual(p.returncode, expect_status, err)
+            if isinstance(expect_status, (tuple, list)):
+                self.assertIn(p.returncode, expect_status, err)
+            else:
+                self.assertEqual(p.returncode, expect_status, err)
         return out, err
 
 
@@ -345,9 +356,9 @@ class RunCli(ContestCase):
         self.assertIn('win 0  lose 5', r.stdout)
 
     def test_crash_mode_all_fail_but_summary(self):
-        # a.out が異常終了: 全 seed FAIL、要約は出て終了コード 0
+        # a.out が異常終了: 全 seed FAIL、要約は出て終了コード 1
         r = self.run_py('-s', '0-2', 'MODE=crash')
-        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.returncode, 1, r.stderr)  # 全滅は終了コード 1 (P7)
         self.assertEqual(r.stdout.count('FAIL'), 3)
         self.assertIn('cases 3  fail 3  mean 0.0  sum 0', r.stdout)
         self.assertIn('boom', (self.d / 'out' / '0001.err').read_text())
@@ -381,7 +392,7 @@ class RunCli(ContestCase):
         t0 = time.time()
         r = self.run_py('-s', '0', '--timeout', '0.5', 'MODE=sleep', timeout=25)
         self.assertLess(time.time() - t0, 15)
-        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.returncode, 1, r.stderr)  # 全滅は 1 (P7)
         self.assertIn('FAIL', r.stdout)
         self.assertIn('cases 1  fail 1', r.stdout)
         self.assertIn('max time 0.50s', r.stdout)
@@ -431,7 +442,7 @@ class RunCli(ContestCase):
         (self.d / 'out').mkdir()
         (self.d / 'out' / '0000.err').write_text('STALE\n')
         r = self.run_py('-s', '0', '--timeout', '1.5', 'MODE=pidsleep', f'PIDFILE={pidfile}', timeout=25)
-        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.returncode, 1, r.stderr)  # 全滅は 1 (P7)
         self.assertTrue(pidfile.exists(), 'a.out did not start')
         pid = int(pidfile.read_text())
         self.addCleanup(lambda: pid_alive(pid) and os.kill(pid, signal.SIGKILL))
@@ -439,6 +450,66 @@ class RunCli(ContestCase):
         err = (self.d / 'out' / '0000.err').read_text()
         self.assertNotIn('STALE', err)
         self.assertIn('TIMEOUT', err)
+
+
+    def test_p2_bad_save_base_names_rejected_before_run(self):
+        # P2: --save / --base の名前は実行前に検査する (実行後に保存で失敗して結果を失わない)
+        for args in (['--save', 'a/b'], ['--save', ''], ['--base', 'a/b'], ['--base', ''],
+                     ['--save', os.sep + 'x']):
+            with self.subTest(args=args):
+                r = self.run_py('-s', '0-1', *args)
+                self.assert_clean_failure(r, args[0])
+                self.assertNotIn('cases', r.stdout)
+                self.assertFalse((self.d / 'out').exists(), 'ran before validating')
+
+    def test_p2_save_creates_runs_dir_up_front(self):
+        r = self.run_py('-s', '0-1', '--save', 'ok')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((self.d / 'runs' / 'ok.json').exists())
+
+    def test_p3_timeout_keeps_partial_stderr(self):
+        # P3: タイムアウトまでに出た stderr も .err に残す (先頭は TIMEOUT 行)
+        r = self.run_py('-s', '0', '--timeout', '1.5', 'MODE=errsleep', timeout=25)
+        self.assertIn('fail 1', r.stdout)
+        err = (self.d / 'out' / '0000.err').read_text()
+        self.assertTrue(err.startswith('TIMEOUT after 1.5 s\n'), err)
+        self.assertIn('partial-debug', err)
+
+    def test_p5_infinite_or_huge_timeout_rejected(self):
+        for v in ('inf', '-inf', 'nan', '1e9', '86401', '0'):
+            with self.subTest(v=v):
+                r = self.run_py('-s', '0', '--timeout', v)
+                self.assert_clean_failure(r, '--timeout')
+                self.assertFalse((self.d / 'out').exists())
+        r = self.run_py('-s', '0', '--timeout', '86400')
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_p6_param_after_options(self):
+        # P6: オプションの後ろの K=V も受ける。前に書いた形も同じ結果
+        a = self.run_py('X=2', 'Y=1', '-s', '0-3', '-v')
+        b = self.run_py('-s', '0-3', 'X=2', '-v', 'Y=1')
+        c = self.run_py('-v', '-s', '0-3', 'X=2', 'Y=1', '--min')
+        for r in (a, b, c):
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('cases 4  fail 0  mean 17.0  sum 68', r.stdout)
+        self.assertEqual([ln.split()[0] for ln in a.stdout.splitlines()[:4]],
+                         [ln.split()[0] for ln in b.stdout.splitlines()[:4]])
+        self.assertEqual((self.d / 'out' / '0001.txt').read_text().split(), ['1', '2'])
+        r = self.run_py('-s', '0', 'bad')  # K=V でない引数は今までどおり clean に拒否
+        self.assert_clean_failure(r, 'K=V')
+
+    def test_p7_all_failed_exits_1_and_does_not_save(self):
+        # P7: 全滅は stderr に message、保存しない、終了コード 1。一部失敗は今までどおり 0
+        r = self.run_py('-s', '0-2', 'MODE=crash', '--save', 'allbad')
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn('Traceback', r.stderr)
+        self.assertIn('失敗', r.stderr)
+        self.assertNotIn('saved', r.stdout)
+        self.assertFalse((self.d / 'runs' / 'allbad.json').exists())
+        self.assertEqual(r.stdout.count('FAIL'), 3)
+        r = self.run_py('-s', '0-3', 'MODE=none', env={'BASEFAIL': '1,2'})  # P_X なし = 1,2 だけ失敗
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('fail 2', r.stdout)
 
 
 class RunSignalPlain(SignalMixin, ContestCase):
@@ -452,6 +523,18 @@ class RunSignalPlain(SignalMixin, ContestCase):
     def test_sigterm_kills_children_and_exits(self):
         _, err = self.check_signal(RUN_PY, self.ARGS, signal.SIGTERM, expect_status=143)
         self.assertIn('中断', err)
+
+    def test_p4_two_signals_back_to_back(self):
+        # P4: (SIGINT と SIGTERM が同時なら Python は番号順に処理するので、終了コードは 130 か 143)
+        # 2 発目が数 ms 以内に来ても後始末が中断されない (トレースバックなし、子は残らない、終了コード固定)
+        cases = [((signal.SIGINT, signal.SIGINT), 130)] * 2 + [
+            ((signal.SIGTERM, signal.SIGINT), (130, 143)),
+            ((signal.SIGINT, signal.SIGTERM), (130, 143)),
+            ((signal.SIGTERM, signal.SIGTERM), 143)]
+        for i, (sigs, status) in enumerate(cases):
+            with self.subTest(i=i, sigs=[int(x) for x in sigs]):
+                _, err = self.check_signal(RUN_PY, self.ARGS, sigs, expect_status=status)
+                self.assertIn('中断', err)
 
 
 class RunInteractive(ContestCase):
@@ -472,7 +555,7 @@ class RunInteractive(ContestCase):
         # P2: tester の子 (a.out) もタイムアウトで殺す (以前は孤児になって走り続けた)
         pidfile = self.d / 'pid'
         r = self.run_py('-s', '0', '--timeout', '1.5', 'MODE=pidsleep', f'PIDFILE={pidfile}', timeout=25)
-        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.returncode, 1, r.stderr)  # 全滅は 1 (P7)
         self.assertTrue(pidfile.exists(), 'a.out did not start')
         pid = int(pidfile.read_text())
         self.addCleanup(lambda: pid_alive(pid) and os.kill(pid, signal.SIGKILL))
@@ -491,10 +574,61 @@ class TuneCli(SignalMixin, ContestCase):
     def test_sigint_during_trials_reports_and_cleans_up(self):
         # base は即終了 (P_X なし)、試行は a.out が 30 秒寝る。SIGINT で 中断 と最良の表示、子も残らない
         out, err = self.check_signal(TUNE_PY, ('X=0:10', '-s', '0-5', '-j', '2', '-n', '5', '--timeout', '20'),
-                                     signal.SIGINT, expect_status=0)
+                                     signal.SIGINT, expect_status=130)
         self.assertIn('中断', out)
         self.assertIn('既定値より良いものは見つからなかった', out)
         self.assertNotIn('Traceback', err)
+
+    def test_sigterm_during_trials_reports_and_exits_143(self):
+        # P1: SIGTERM でも最良を表示して 143 (wrapper が中断を判別できる)
+        out, err = self.check_signal(TUNE_PY, ('X=0:10', '-s', '0-5', '-j', '2', '-n', '5', '--timeout', '20'),
+                                     signal.SIGTERM, expect_status=143)
+        self.assertIn('中断', out)
+        self.assertIn('既定値より良いものは見つからなかった', out)
+
+    def test_p4_two_signals_during_trials(self):
+        # P4: 試行中に連続シグナル: 最良の表示は出て、終了コードは最初のシグナル、子も残らない
+        args = ('X=0:10', '-s', '0-5', '-j', '2', '-n', '5', '--timeout', '20')
+        for i, (sigs, status) in enumerate([((signal.SIGINT, signal.SIGINT), 130),
+                                            ((signal.SIGTERM, signal.SIGINT), (130, 143))]):
+            with self.subTest(i=i, sigs=[int(x) for x in sigs]):
+                out, _ = self.check_signal(TUNE_PY, args, sigs, expect_status=status)
+                self.assertIn('中断', out)
+                self.assertIn('既定値より良いものは見つからなかった', out)
+
+    def test_p6_param_after_options(self):
+        r = self.tune_py('X=0:10', '-s', '0-1', '-n', '2', 'Y=3', '--min', 'Z=4')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('Y=3', r.stdout)
+        self.assertIn('Z=4', r.stdout)
+        r = self.tune_py('X=0:10', '-s', '0-1', '-n', '1', '-q')  # 不明なオプションは今までどおり拒否
+        self.assert_clean_failure(r, 'unrecognized')
+
+    def test_p8_followup_forwards_jobs_and_quotes_params(self):
+        r = self.tune_py('X=0:10', 'Y=a b', 'Z=$HOME', '-s', '0-2', '-n', '3', '-j', '3',
+                         env={'HOME': str(self.d)})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        cmds = [ln for ln in r.stdout.splitlines() if ' -s 100-199' in ln]
+        self.assertEqual(len(cmds), 2, r.stdout)
+        run_py = shlex.quote(str(RUN_PY))
+        for c in cmds:
+            self.assertIn('python3 %s -s 100-199 -j 3 ' % run_py, c)  # ~/kyopro ではないので絶対パス
+            self.assertIn("'Y=a b'", c)
+            self.assertIn("'Z=$HOME'", c)
+            self.assertEqual(shlex.split(c)[1], str(RUN_PY))
+        self.assertIn('X=', cmds[1])
+        # 既定の -j 6 は付けない
+        r = self.tune_py('X=0:10', '-s', '0-1', '-n', '2')
+        self.assertNotIn(' -j ', [ln for ln in r.stdout.splitlines() if ' -s 100-199' in ln][0])
+
+    def test_p8_followup_uses_tilde_form_when_script_lives_in_home(self):
+        home = self.d / 'home'
+        (home / 'kyopro').mkdir(parents=True)
+        (home / 'kyopro' / 'ahc').symlink_to(TOOLS_DIR)
+        r = self.cli(home / 'kyopro' / 'ahc' / 'tune.py', 'X=0:10', '-s', '0-1', '-n', '2',
+                     env={'HOME': str(home)})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('python3 ~/kyopro/ahc/run.py -s 100-199 --save def', r.stdout)
 
     def test_sigint_during_base_run_exits_cleanly(self):
         # 基準の実行 (P_X なし) の最中に SIGINT: トレースバックなし、中断、130、a.out は残らない
@@ -509,8 +643,8 @@ class TuneCli(SignalMixin, ContestCase):
         self.assertEqual(len((self.d / 'runs' / 'tune.tsv').read_text().splitlines()), 5)
         self.assertEqual(r.stdout.count('rel '), 5 + 1)  # 試行 5 + "best rel"
         self.assertIn('param("X",', r.stdout)
-        self.assertIn('run.py -s 100-199 --save def', r.stdout)
-        self.assertIn('run.py -s 100-199 --base def X=', r.stdout)
+        self.assertIn('run.py -s 100-199 -j 3 --save def', r.stdout)
+        self.assertIn('run.py -s 100-199 -j 3 --base def X=', r.stdout)
 
     def test_p3_timeout_option_accepted(self):
         r = self.tune_py('X=0:10', '-s', '0-1', '-n', '1', '--timeout', '5')

@@ -21,7 +21,8 @@ import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from run import check_run_args, evaluate, install_signal_handlers, relative, run_cli  # noqa: E402
+from run import (check_run_args, evaluate, install_signal_handlers, interrupted_status,  # noqa: E402
+                 relative, run_cli)  # noqa: E402
 
 
 def parse_space(specs):
@@ -69,9 +70,28 @@ def from_unit(u, lo, hi, kind):
     return int(round(x)) if kind == "int" else x
 
 
+def _item(k, v):
+    return "%s=%.6g" % (k, v) if isinstance(v, float) else "%s=%s" % (k, v)
+
+
 def fmt(params):
-    return " ".join("%s=%.6g" % (k, v) if isinstance(v, float) else "%s=%s" % (k, v)
-                    for k, v in params.items())
+    return " ".join(_item(k, v) for k, v in params.items())
+
+
+def fmt_args(params):
+    """shell にそのまま貼れる K=V (各要素を quote する)"""
+    return " ".join(shlex.quote(_item(k, v)) for k, v in params.items())
+
+
+def run_py_command():
+    """案内する run.py の起動形。~/kyopro/ahc/run.py が実体ならその表記、違えば絶対パス"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")
+    home = os.path.expanduser("~/kyopro/ahc/run.py")
+    try:
+        same = os.path.samefile(path, home)
+    except OSError:
+        same = False
+    return "python3 " + ("~/kyopro/ahc/run.py" if same else shlex.quote(path))
 
 
 def main():
@@ -84,7 +104,7 @@ def main():
                     help="1 ケースの制限時間 (秒、既定 10)")
     ap.add_argument("-n", "--trials", type=int, default=50)
     ap.add_argument("--min", action="store_true", help="スコアが小さいほど良い問題")
-    a = ap.parse_args()
+    a = ap.parse_intermixed_args()  # オプションの後ろの K=V も受ける
     install_signal_handlers()
 
     try:
@@ -111,6 +131,7 @@ def main():
 
     best, best_rel = None, 1.0  # None = コードの既定値
     best_u = {k: random.random() for k in space}
+    interrupted = False
     try:
         for t in range(a.trials):
             # 序盤は広く、終盤は最良の近くを細かく
@@ -134,22 +155,33 @@ def main():
             log.flush()
     except KeyboardInterrupt:
         print("\n中断")
+        interrupted = True
 
+    try:
+        report(a, fixed, best, best_rel)
+    finally:
+        if interrupted:  # 最良は表示したうえで、中断したことを終了コードで伝える
+            sys.exit(interrupted_status())
+
+
+def report(a, fixed, best, best_rel):
     print("=" * 60)
     if best is None:
         print("既定値より良いものは見つからなかった")
         return
     print("best rel %.4f (base 比)" % best_rel)
     print("別の seed でも確認する (seed 100-199 の基準は 1 回だけ保存すればよい):")
-    run = "python3 ~/kyopro/ahc/run.py -s 100-199"
+    run = run_py_command() + " -s 100-199"
+    if a.jobs != 6:
+        run += " -j %d" % a.jobs
     if a.min:
         run += " --min"
     if a.cmd != "./a.out":
         run += " -c " + shlex.quote(a.cmd)
     if a.timeout != 10:
         run += " --timeout %g" % a.timeout
-    print(("  %s --save def %s" % (run, fmt(fixed))).rstrip())
-    print("  %s --base def %s" % (run, fmt({**fixed, **best})))
+    print(("  %s --save def %s" % (run, fmt_args(fixed))).rstrip())
+    print("  %s --base def %s" % (run, fmt_args({**fixed, **best})))
     print("コードの既定値に書き戻す:")
     for k, v in best.items():
         print('  param("%s", %.6g)' % (k, v))
