@@ -8,16 +8,22 @@ ahc/templates を ahc/tests/build/mutants/<name>/templates にコピーして 1 
 `run_all.py --quick --templates <copy> -k <patterns>` を子プロセスで走らせる。
   killed   テストが落ちた (狙い通り)        SURVIVED  テストが通った (テスト不足か等価変異)
   stale    old の文字列が 1 回ちょうどは見つからない (テンプレートが変わった。old を直すか消す)
-  equivalent  観測できる挙動が変わらない変異 (実行しない)   error  テストが 1 本も選ばれなかった等
+  equivalent  観測できる挙動が変わらない変異 (実行しない。ただし old が 1 回ちょうど見つからなければ stale)
+  error  テストが 1 本も選ばれなかった、または変異がコンパイルできなかった (expect_compile_error を付けていないもの)
 終了コード: 全ての非等価変異が killed なら 0、そうでなければ 1。
 `--tests` は選んだ変異の -k パターンを置き換える (別のテストが殺せるかを、ファイルを直さずに調べる用)。
 
 MUTATIONS の各要素: name, file (templates からの相対), old, new, tests (-k パターンのリスト), why、
 任意で extra=[(old, new), ...] (同じファイルへの追加の置換)、equivalent=True、
-full=True (--quick を付けずに走らせる。sanitize ビルドでだけ見える変異用)。
+full=True (--quick を付けずに走らせる。sanitize ビルドでだけ見える変異用)、
+expect_compile_error=True (コンパイルエラーで落ちるのが狙いの変異。付けていない変異が run_all.py の出力に
+ビルド失敗 (CompileError) を出したら、本来の挙動テストが走っていないので error にする)。
 old は現在のテキストにちょうど 1 回現れること。
+Ctrl-C (SIGINT / SIGTERM / SIGHUP) で、走っている run_all.py をプロセスグループごと殺して「中断」を出し、128+シグナル番号で終わる。
+子の run_all.py には環境変数 AHC_UPDATE_GOLDEN を渡さない (golden を変異後の出力で上書きしないため)。
 """
 import argparse
+import atexit
 import concurrent.futures
 import os
 import re
@@ -29,6 +35,7 @@ import threading
 import time
 from pathlib import Path
 
+import common
 from run_all import NO_TESTS_STATUS  # noqa: E402  (-k が 1 本も選ばなかったときの終了コード)
 
 HERE = Path(__file__).resolve().parent
@@ -49,7 +56,8 @@ def guard(name, file, macro):
     return dict(name=name, file=file,
                 old=f'#ifndef {macro}\n#define {macro}\n', new='#pragma once\n',
                 extra=[(f'#endif // {macro}', '')],
-                tests=PASTE, why='ガードを #pragma once にすると、手で貼った main.cpp で警告 (-Werror) になる')
+                tests=PASTE, expect_compile_error=True,
+                why='ガードを #pragma once にすると、手で貼った main.cpp で警告 (-Werror) になる')
 
 
 MUTATIONS = [
@@ -130,7 +138,8 @@ MUTATIONS = [
          tests=HELPERS, why='集荷を先に挿すと配達の隙間番号がずれる'),
     # ---- samples
     dict(name='grid_fallback', file='samples/beam_grid.cpp', old='if (best.best_rank && *best.best_rank > fallback) {',
-         new='if (best.best_rank) {', tests=SAMPLES, why='ビームの答えが予備解より悪くても採用する'),
+         new='(void)fallback;  // 比較だけを消す (未使用警告 -Werror でビルドが落ちないように)\n    if (best.best_rank) {',
+         tests=SAMPLES, why='ビームの答えが予備解より悪くても (同点でも) 採用する'),
     dict(name='goal_simulate', file='samples/beam_goal.cpp', old='simulate(path) == static_cast<int>(path.size()) && ',
          new='', tests=SAMPLES, equivalent=True,
          why='等価: 検算が効くのは path.size() < fallback.size() のときだけ。STAY は踏み終えた盤面しか emit せず、'
@@ -172,6 +181,7 @@ MUTATIONS = [
          new='if (i > 0) break;', tests=BEAM, why='最初の親が候補を出さないのに幅 1 の打ち切りで層が空になる'),
     dict(name='reg_try_widths_deduction', file='beam.cpp', old='WidthResults<RunAction, RunRank> best;',
          new='WidthResults<RunAction, std::conditional_t<std::is_void_v<Rank>, int, Rank>> best;', tests=BEAM,
+         expect_compile_error=True,
          why='型引数を省略した try_widths で Rank が void/int になる'),
     dict(name='reg_search_rank_default', file='beam.cpp', old='template<class Move, class Rank, class State',
          new='template<class Move, class Rank = int, class State', tests=COMPILE_FAIL,
@@ -201,19 +211,89 @@ def say(line):
         print(line, flush=True)
 
 
+def mutate_text(m, text):
+    """text に変異を当てる。(新しい text, None)、old が 1 回ちょうどでなければ (None, 理由)。"""
+    for old, new in [(m['old'], m['new'])] + list(m.get('extra', [])):
+        n = text.count(old)
+        if n != 1:
+            return None, f'old text found {n} times in {m["file"]}: {old[:70]!r}'
+        text = text.replace(old, new)
+    return text, None
+
+
 def apply_mutation(m, root):
     """root/<file> を書き換える。old が 1 回ちょうどでなければ理由の文字列を返す (成功なら None)。"""
     path = root / m['file']
     if not path.is_file():
         return f'file not found: {m["file"]}'
-    text = path.read_text(encoding='utf-8')
-    for old, new in [(m['old'], m['new'])] + list(m.get('extra', [])):
-        n = text.count(old)
-        if n != 1:
-            return f'old text found {n} times in {m["file"]}: {old[:70]!r}'
-        text = text.replace(old, new)
+    text, problem = mutate_text(m, path.read_text(encoding='utf-8'))
+    if problem:
+        return problem
     path.write_text(text, encoding='utf-8')
     return None
+
+
+# 変異のコンパイル失敗: common.compile_cpp は "compile failed: <コンパイラ> ..." の CompileError を投げる。
+# unittest の出力では traceback の最後の行 (`common.CompileError: compile failed: ...`) や、テストが
+# self.fail(str(err)) した行 (`AssertionError: compile failed: ...`) として行頭に出る。
+# test_compile_fail.py の正常系は assertRaises で受け、診断の本文しか比べないので出力に出ない。
+BUILD_FAILURE_RE = re.compile(r'^(?:[\w.]+: )?' + re.escape(common.COMPILE_FAILED) + r'\S+ ', re.M)
+
+
+def has_build_failure(output):
+    return bool(BUILD_FAILURE_RE.search(output or ''))
+
+
+def child_env():
+    """子の run_all.py に渡す環境。AHC_UPDATE_GOLDEN があると GoldenTest が本物の golden を変異後の出力で上書きして通ってしまう。"""
+    return {k: v for k, v in os.environ.items() if k != 'AHC_UPDATE_GOLDEN'}
+
+
+# 実行中の子 (run_all.py)。Ctrl-C / SIGTERM / SIGHUP で全部殺すために持つ (ahc/run.py と同じ方式)
+_lock = threading.Lock()
+_children = set()
+_stopping = False
+_last_signal = None
+
+
+def kill_group(p):
+    try:
+        os.killpg(p.pid, signal.SIGKILL)
+    except OSError:
+        try:
+            p.kill()
+        except OSError:
+            pass
+
+
+def kill_all_children():
+    """実行中の子をプロセスグループごと殺し、以降に始まるものもすぐ殺させる"""
+    global _stopping
+    with _lock:
+        _stopping = True
+        for p in list(_children):
+            kill_group(p)
+
+
+def install_signal_handlers():
+    """SIGINT / SIGTERM / SIGHUP を KeyboardInterrupt にする。最初の 1 回のあとは何もしないハンドラにして、
+    後始末の最中に 2 発目が来ても中断されない (SIG_IGN にしないのは受信済みの 2 発目が OSError になるため)。
+    SIGINT が無視で継承されていても (バックグラウンド起動など) 上書きして拾う。"""
+    sigs = [getattr(signal, n) for n in ('SIGINT', 'SIGTERM', 'SIGHUP') if hasattr(signal, n)]
+
+    def ignore(signum, frame):
+        pass
+
+    def handler(signum, frame):
+        global _last_signal
+        for sig in sigs:
+            signal.signal(sig, ignore)
+        if _last_signal is None:
+            _last_signal = signum
+            atexit.register(lambda: [signal.signal(x, signal.SIG_IGN) for x in sigs])
+        raise KeyboardInterrupt
+    for sig in sigs:
+        signal.signal(sig, handler)
 
 
 def failing_ids(output):
@@ -229,6 +309,12 @@ def failing_ids(output):
 def run_one(m, patterns, timeout, keep):
     name = m['name']
     if m.get('equivalent'):
+        # 実行はしないが、old が消えていたら (テンプレートが変わっていたら) stale と報告する
+        path = TEMPLATES / m['file']
+        problem = (mutate_text(m, path.read_text(encoding='utf-8'))[1] if path.is_file()
+                   else f'file not found: {m["file"]}')
+        if problem:
+            return dict(name=name, status='stale', secs=0, detail=problem)
         return dict(name=name, status='equivalent', secs=0, detail=m['why'])
     root = MUTANTS / name / 'templates'
     shutil.rmtree(MUTANTS / name, ignore_errors=True)
@@ -242,17 +328,21 @@ def run_one(m, patterns, timeout, keep):
         cmd += ['-k', p]
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                            start_new_session=True)
+                            start_new_session=True, env=child_env())
+    with _lock:
+        _children.add(proc)
+        if _stopping:
+            kill_group(proc)
     timed_out = False
     try:
         out, _ = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
         timed_out = True
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+        kill_group(proc)
         out, _ = proc.communicate()
+    finally:
+        with _lock:
+            _children.discard(proc)
     secs = time.time() - t0
     (MUTANTS / name).mkdir(parents=True, exist_ok=True)
     if keep:
@@ -268,12 +358,16 @@ def run_one(m, patterns, timeout, keep):
             status, detail = 'error', 'no test was selected by ' + ' '.join(patterns)
         else:
             status, detail = 'SURVIVED', f'{ran.group(1)} tests passed'
+    elif has_build_failure(out) and not m.get('expect_compile_error'):
+        # ビルドが失敗しただけで、狙った挙動のテストは走っていない。killed と数えない
+        status, detail = 'error', 'the mutant does not compile (add expect_compile_error=True if that is the intent)'
     else:
         ids = failing_ids(out or '')
         status, detail = 'killed', '; '.join(dict.fromkeys(ids))[:300] or 'tests failed (exit %d)' % proc.returncode
     if not keep:
         shutil.rmtree(MUTANTS / name, ignore_errors=True)
-    return dict(name=name, status=status, secs=secs, detail=detail)
+    return dict(name=name, status=status, secs=secs, detail=detail,
+                compile_error=status.startswith('killed') and has_build_failure(out))
 
 
 def main():
@@ -300,17 +394,32 @@ def main():
         return 1
 
     t0 = time.time()
-    results = []
 
     def job(m):
         r = run_one(m, a.tests or m['tests'], a.timeout, a.keep)
         label = {'killed': 'killed   ', 'killed (timeout)': 'killed (timeout) ', 'SURVIVED': 'SURVIVED ',
                  'stale': 'stale    ', 'equivalent': 'equivalent ', 'error': 'error    '}[r['status']]
-        say(f'{label}{r["name"]}  ({r["secs"]:.1f} s)  {r["detail"] if r["status"] != "killed" else "by " + r["detail"]}')
+        if not _stopping:  # 中断で殺された変異は表示しない
+            detail = 'by ' + r['detail'] if r['status'] == 'killed' else r['detail']
+            via = '  [compile error]' if r.get('compile_error') else ''
+            say(f'{label}{r["name"]}  ({r["secs"]:.1f} s)  {detail}{via}')
         return r
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
-        results = list(ex.map(job, chosen))
+    install_signal_handlers()
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.j))
+    try:
+        futures = [ex.submit(job, m) for m in chosen]
+        # 無期限に待つとシグナルがワーカースレッド宛のとき起きない。短いタイムアウトで待ち直して必ず拾う
+        pending = set(futures)
+        while pending:
+            _, pending = concurrent.futures.wait(pending, timeout=0.1)
+        results = [f.result() for f in futures]
+    except BaseException:
+        # Ctrl-C / SIGTERM など: 未着手を取り消し、走っている子 (とその子孫) を殺してから再送出
+        ex.shutdown(wait=False, cancel_futures=True)
+        kill_all_children()
+        raise
+    ex.shutdown()
     if not a.keep:
         try:
             (MUTANTS).rmdir()
@@ -325,8 +434,20 @@ def main():
     bad = [r['name'] for r in results if r['status'] in ('SURVIVED', 'stale', 'error')]
     if bad:
         print('not killed: ' + ', '.join(bad))
+    via_compile = [r['name'] for r in results if r.get('compile_error')]
+    if via_compile:
+        print('killed through a compile error (expect_compile_error): ' + ', '.join(via_compile))
     return 1 if bad else 0
 
 
+def cli():
+    """main() を実行する。中断されたらトレースバックなしで「中断」を出し、128+シグナル番号を返す。"""
+    try:
+        return main()
+    except KeyboardInterrupt:
+        print('中断', file=sys.stderr)
+        return 128 + (_last_signal if _last_signal is not None else int(signal.SIGINT))
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(cli())

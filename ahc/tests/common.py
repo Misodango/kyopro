@@ -26,6 +26,7 @@ REPO = Path(__file__).resolve().parents[2]
 AHC = REPO / 'ahc'
 TESTS = AHC / 'tests'
 BUILD = TESTS / 'build'
+INCLUDE_DIR = REPO / 'include'  # acc/cpp/main.cpp が LOCAL のとき読む include/debug_print.hpp などの場所
 
 MODES = {
     'release': ['-std=c++20', '-O2'],
@@ -97,6 +98,9 @@ def warn_flags(cxx) -> list[str]:
     return f
 
 
+COMPILE_FAILED = 'compile failed: '  # CompileError のメッセージの先頭 (mutate.py が run_all.py の出力からビルド失敗を見分けるのに使う)
+
+
 class CompileError(Exception):
     """コンパイル失敗。str() にコマンド全体とコンパイラの stderr が入る。"""
 
@@ -122,13 +126,27 @@ def _tree_hash(root: str) -> str:
     return h.hexdigest()
 
 
+@functools.lru_cache(maxsize=None)
+def _all_files_hash(root: str) -> str:
+    """root 以下の全ファイル (拡張子を問わない。ACL の atcoder/all も入る) の相対パスと内容のハッシュ。"""
+    h = hashlib.sha256()
+    r = Path(root)
+    if r.is_dir():
+        for p in sorted(r.rglob('*')):
+            if p.is_file():
+                h.update(str(p.relative_to(r)).encode())
+                h.update(b'\0')
+                h.update(p.read_bytes())
+    return h.hexdigest()
+
+
 def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), include_dirs=(),
                 syntax_only=False):
     """C++ をコンパイルしてバイナリのパスを返す (syntax_only なら None)。
 
     source: .cpp の Path、または C++ ソースの文字列 (BUILD/src/{name}-{key}.cpp に書く)。
     std: MODES[mode] の -std= を上書き (例 'c++23')。
-    キャッシュ鍵はコンパイラ・バージョン・フラグ・ソース・テンプレ全体と check.hpp の内容。
+    キャッシュ鍵はコンパイラ・バージョン・フラグ・ソース・テンプレ全体・check.hpp・include/ 全体・使う AtCoder Library (stub を含む) の内容。
     失敗したら CompileError。並列に呼んでも安全 (一時名に書いて os.replace)。
     """
     flags = list(MODES[mode])
@@ -144,7 +162,8 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
         text = source
     h = hashlib.sha256()
     for part in (cxx, _version(cxx), '\0'.join(flags), 'syntax' if syntax_only else 'bin', text,
-                 _tree_hash(str(templates_dir())), _tree_hash_file(TESTS / 'cpp' / 'check.hpp')):
+                 _tree_hash(str(templates_dir())), _tree_hash_file(TESTS / 'cpp' / 'check.hpp'),
+                 _all_files_hash(str(INCLUDE_DIR)), _all_files_hash(str(ac_library_dir() / 'atcoder'))):
         h.update(part.encode())
         h.update(b'\0')
     key = h.hexdigest()[:12]
@@ -176,7 +195,7 @@ def compile_cpp(source, name, mode='release', cxx='g++', std=None, extra=(), inc
     if r.returncode != 0:
         if out is not None:
             tmp_out.unlink(missing_ok=True)
-        raise CompileError(f'compile failed: {" ".join(cmd)}\n{r.stderr}{r.stdout}')
+        raise CompileError(f'{COMPILE_FAILED}{" ".join(cmd)}\n{r.stderr}{r.stdout}')
     if syntax_only:
         stamp.write_text(r.stderr)
         return None
@@ -293,4 +312,4 @@ def bundle(path, acc=True) -> str:
 
 
 def acc_include_flags() -> list[str]:
-    return ['-isystem', str(ac_library_dir()), '-isystem', str(REPO / 'include')]
+    return ['-isystem', str(ac_library_dir()), '-isystem', str(INCLUDE_DIR)]

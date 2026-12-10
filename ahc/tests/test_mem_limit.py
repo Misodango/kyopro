@@ -5,7 +5,6 @@
 どちらでも stdin / stdout / 終了コード / タイムアウトは直接実行と同じでなければならない。
 """
 import os
-import shutil
 import subprocess
 import sys
 import time
@@ -47,7 +46,12 @@ int main(int argc, char** argv) {
             return 7;
         }
     }
-    if (mode == "sleep") { sleep(30); return 0; }
+    if (mode == "sleep") {  // 自分の pid を (バッファに残さず) 出してから寝る。テストは他の実行と区別するのにこれを使う
+        std::printf("%d\n", static_cast<int>(getpid()));
+        std::fflush(stdout);
+        sleep(30);
+        return 0;
+    }
     if (mode == "exit3") return 3;
     std::string line;
     std::getline(std::cin, line);
@@ -140,13 +144,24 @@ class MemLimit(unittest.TestCase):
 
     def test_timeout_still_kills_the_binary(self):
         t0 = time.time()
-        with self.assertRaises(subprocess.TimeoutExpired):
-            self.run_with(None, self.rel, 'sleep', timeout=1)
+        with self.assertRaises(subprocess.TimeoutExpired) as cm:
+            self.run_with(None, self.rel, 'sleep', timeout=2)
         self.assertLess(time.time() - t0, 10)
-        # sh ではなく exec 後のバイナリそのものが殺されるので、sleep が残らない
-        if shutil.which('pgrep'):
-            out = subprocess.run(['pgrep', '-f', 'memlimit_prog-release'], capture_output=True, text=True)
-            self.assertEqual(out.stdout.strip(), '')
+        # sh ではなく exec 後のバイナリそのものが殺されるので、sleep が残らない。
+        # pgrep -f では別の実行中の同名プロセスに当たるので、バイナリ自身が出した pid だけを確かめる
+        out = cm.exception.stdout
+        out = out.decode() if isinstance(out, bytes) else (out or '')
+        self.assertTrue(out.strip(), '子が pid を出す前に打ち切られた')
+        pid = int(out.split()[0])
+        for _ in range(50):  # kill 直後は消えるまで少しかかりうる
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                break
+            time.sleep(0.1)
+        else:
+            os.kill(pid, 9)  # 後始末 (他のテストに残さない)
+            self.fail(f'タイムアウト後も pid {pid} が生きている')
 
     def test_missing_binary_still_raises_oserror(self):
         with self.assertRaises(OSError):

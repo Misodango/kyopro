@@ -3,6 +3,7 @@
 各ケースは bad (コンパイルが失敗すべき) と good (直した版、成功すべき) の対。good が通ることで、
 bad の失敗が typo ではなく意図した理由によることを確かめる。診断に must_mention の文字列が入ることも見る。
 """
+import re
 import unittest
 
 import common
@@ -60,6 +61,19 @@ def compile_syntax(src, name, cxx):
     return common.compile_cpp(src, name, cxx=cxx, syntax_only=True, include_dirs=[common.templates_dir()])
 
 
+DIAG = re.compile(r'^.*?:\d+:(?:\d+:)? (?:error|note): (.*)$')
+
+
+def diagnostics(exc) -> str:
+    """CompileError から、`error:` / `note:` の診断本文だけを取り出す (行頭のファイル名と行:列は捨てる)。
+
+    行頭の `build/src/compilefail_<case>_bad-<key>.cpp:行:列:` はケース名を含み、mention の語
+    (search, try_widths, admission) をそれだけで含んでしまうため。g++ は呼び出し先の名前を note に出す。
+    コマンド行 (compile failed: ...) と、ソースの引用行も見ない。
+    """
+    return '\n'.join(m.group(1) for m in map(DIAG.match, str(exc).splitlines()) if m)
+
+
 class CompileFail(unittest.TestCase):
     def check_case(self, key):
         bad, good, mention = CASES[key]
@@ -68,9 +82,20 @@ class CompileFail(unittest.TestCase):
                 compile_syntax(good, f'compilefail_{key}_good', cxx)  # 失敗したら CompileError でテスト失敗
                 with self.assertRaises(common.CompileError) as cm:
                     compile_syntax(bad, f'compilefail_{key}_bad', cxx)
-                # コマンド行にはファイル名 (ケース名) が入るので、'error' を含む診断の行だけを見る。
-                errors = '\n'.join(l for l in str(cm.exception).splitlines() if 'error' in l and 'compile failed' not in l)
-                self.assertIn(mention, errors)
+                self.assertIn(mention, diagnostics(cm.exception))
+
+
+class DiagnosticsFilter(unittest.TestCase):
+    def test_unrelated_error_in_a_bad_source_does_not_satisfy_mention(self):
+        for key, (bad, _good, mention) in CASES.items():
+            # bad を、全く別の誤り (未宣言の関数) だけを持つソースに差し替える。ファイル名は同じ命名規則
+            unrelated = PRELUDE + 'int main() { totally_unrelated_error(); }\n'
+            for cxx in common.compilers():
+                with self.subTest(case=key, cxx=cxx):
+                    with self.assertRaises(common.CompileError) as cm:
+                        compile_syntax(unrelated, f'compilefail_{key}_bad', cxx)
+                    self.assertIn(mention, str(cm.exception))  # 以前の見方 (パス込み) ではすり抜けていた
+                    self.assertNotIn(mention, diagnostics(cm.exception))
 
 
 def _add(key):
