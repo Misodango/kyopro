@@ -2,7 +2,7 @@
 // 入力　H W T、続いて H×W 個の得点（2 <= H*W <= 400）。入力例は inputs/grid.txt。
 // (0,0) から上下左右に T 手動き、初めて訪れたマスの得点を集める。出力は UDLR の T 文字。
 // 手元で動かす　g++ -std=c++20 -O2 beam_grid.cpp && ./a.out < inputs/grid.txt
-// 提出するときは、下の #include の行を beam.cpp の中身に置き換える（scripts/bundle.py でもよい）。
+// 提出するときは、下の #include の行を beam.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_grid.cpp -o main.cpp でもよい）。
 #include "../beam.cpp"
 
 namespace {

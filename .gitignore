@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/acc/
+!/.github/
 !/ahc/
 !/include/
 # 学校サーバ用 (ホスト名などを含むので公開しない)

@@ -2,7 +2,7 @@
 // 問題はユークリッド巡回路。入力　N と N 個の x y。出力は 0 始まりの訪問順。入力例は inputs/tour.txt。
 // 目的は距離の最小化なので、score = -距離 として最大化する。
 // 手元で動かす　g++ -std=c++20 -O2 sa_tour.cpp && ./a.out < inputs/tour.txt
-// 提出するときは、下の #include の行を sa.cpp の中身に置き換える（scripts/bundle.py でもよい）。
+// 提出するときは、下の #include の行を sa.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/sa_tour.cpp -o main.cpp でもよい）。
 #include "../sa.cpp"
 
 // 状態はグローバル変数に置く。
