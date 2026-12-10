@@ -45,7 +45,7 @@ int main() {
         s.pos = neighbor(s.pos, d); s.seen.set(s.pos); s.key = key; s.score = score;
     };
     cd::Stats stats;
-    auto answer = cd::search<long long>(root, timer, cd::tuned(turns), std::move(fallback), generate, apply, stats);
+    auto answer = cd::search(root, timer, cd::tuned(turns), std::move(fallback), generate, apply, stats);
     // 【問題ごと】完成済みの最良解をジャッジ形式で出力する。探索量は P_STATS=1 で標準エラーへ。
     for (int d : answer.moves) std::cout << "UDLR"[d];
     std::cout << '\n';

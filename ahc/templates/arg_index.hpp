@@ -1,5 +1,6 @@
 // 出典 https://github.com/Misodango/kyopro/blob/main/ahc/templates/arg_index.hpp
-#pragma once
+#ifndef AHC_ARG_INDEX_HPP
+#define AHC_ARG_INDEX_HPP
 #include <functional>
 #include <optional>
 #include <type_traits>
@@ -30,6 +31,7 @@ int select(int count, Score& score, Allowed& allowed, Better better) {
 
 // 【問題ごと】候補 0..count-1 の評価値と、選んでよい条件を渡します。
 // 同点なら先の番号、合法な候補がなければ -1 を返します。各合法候補の評価は1回です。
+// 評価値に NaN を返さない（NaN との比較は常に偽なので、最初に評価した候補が NaN だとそれが選ばれる）。
 template<class Score, class Allowed = detail::All>
 int argmin_index(int count, Score&& score, Allowed&& allowed = {}) {
     return detail::select(count, score, allowed, std::less<>{});
@@ -41,3 +43,4 @@ int argmax_index(int count, Score&& score, Allowed&& allowed = {}) {
     return detail::select(count, score, allowed, std::greater<>{});
 }
 } // namespace ahc_choice
+#endif // AHC_ARG_INDEX_HPP

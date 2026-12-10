@@ -98,6 +98,8 @@ struct SeenMap {
 // 同じ深さ・key で点数が同じか低い経路を捨てる。残り資源など将来の手を変える情報も key に含める。
 // Zobrist hash はまれに衝突する。状態を一意な整数で表せる問題では、その整数を key に使える。
 // 時計は親の展開前に確認する。1 状態の候補が多い問題では generate の列挙中にも期限を確認する。
+// Rank は優先度の型（既定 double）。search<long long>(...) のように整数型を書くと、小数の優先度は警告なしに切り捨てられる。
+// State のデストラクタは次の search 呼び出しの冒頭で呼ばれ、最後の呼び出しの分は呼ばれない。
 template<class Rank = double, class State, class Action, class Score, class Generate, class Apply>
 Answer<Action, Score> search(const State& root, const Timer& timer, Options opt, Answer<Action, Score> best,
                              Generate generate, Apply apply, Stats& stats) {
@@ -113,11 +115,20 @@ Answer<Action, Score> search(const State& root, const Timer& timer, Options opt,
         bool operator<(const Entry& other) const { return rank != other.rank ? rank < other.rank : id > other.id; }
     };
     struct Level { std::priority_queue<Entry> queue; detail::SeenMap seen; };
-    detail::Pool<Node> nodes;
-    detail::Pool<State> states;
-    std::vector<int> free_states;
+    // 保存した盤面は search から戻るときに破棄しない。vector などを持つ State は破棄だけで 100 ms 以上
+    // かかることがあり（50x50 の vector<vector<int>> を 7 万個で約 100 ms）、期限を越える。
+    // 前回の呼び出しの領域は次の呼び出しの冒頭で解放し、最後の呼び出しの領域はプロセス終了時に OS が回収する。
+    // 「次の呼び出し」は同じ generate・apply（同じラムダ）での呼び出し。別の場所の search は、それぞれ最後の領域を終了まで持つ。
+    struct Storage { detail::Pool<Node> nodes; detail::Pool<State> states; std::vector<int> free_states; std::vector<Level> levels; };
+    static Storage* previous = nullptr;
+    delete std::exchange(previous, nullptr);
+    previous = new Storage;
+    auto& nodes = previous->nodes;
+    auto& states = previous->states;
+    auto& free_states = previous->free_states;
+    auto& levels = previous->levels;
+    levels.resize(1);
     nodes.push({-1, states.push(State(root)), std::nullopt, Score{}});
-    std::vector<Level> levels(1);
     levels[0].queue.push({Rank{}, 0});
     stats.stored = 1;
     int best_parent = -1;
@@ -135,14 +146,12 @@ Answer<Action, Score> search(const State& root, const Timer& timer, Options opt,
                 }
                 for (int count = 0; count < opt.width && !levels[d].queue.empty();) {
                     // 確保済みメモリと要素数から終了時の解放時間を見込み、期限前に探索を止める。
-                    // 保存した盤面が多いと、search から戻るときやプロセス終了時のメモリ回収に数百 ms かかる。
+                    // 保存した盤面が多いと、プロセス終了時のメモリ回収（State のデストラクタは呼ばれない）に数百 ms かかる。
                     // 係数は手元（Ryzen 5 PRO 7530U）で測った約 0.3 ms/MB に余裕を足した 0.45 ms/MB。48 は 1 ノードあたりの
-                    // ハッシュ表とキューの見積もり（バイト）。vector などを持つ State は 1 個 0.1 µs の破棄を足す。
-                    // 見込みは残り時間の半分までに抑える。
+                    // ハッシュ表とキューの見積もり（バイト）。見込みは残り時間の半分までに抑える。
                     const double est_mb = (static_cast<double>(states.count) * sizeof(State) +
                                            static_cast<double>(nodes.count) * (sizeof(Node) + 48)) * (1.0 / (1024.0 * 1024.0));
-                    const double non_triv_ms = std::is_trivially_destructible_v<State> ? 0.0 : static_cast<double>(states.count) * 0.00010;
-                    if (timer.ms() + std::min((opt.limit_ms - start_ms) * 0.5, est_mb * 0.45 + non_triv_ms) >= opt.limit_ms) return;
+                    if (timer.ms() + std::min((opt.limit_ms - start_ms) * 0.5, est_mb * 0.45) >= opt.limit_ms) return;
                     if (stats.stored == opt.node_cap && d + 1 < opt.depth) break;
                     int parent = levels[d].queue.top().id;
                     levels[d].queue.pop();

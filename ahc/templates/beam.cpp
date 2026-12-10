@@ -17,11 +17,12 @@
 //   using namespace ahc_beam;   Timer timer;   // timer は入力を読む前に作る
 //   Options opt{.depth = 層の数, .deadline = timer.deadline()};
 //   auto run = [&](int width) { opt.width = width; return search<Move, double>(root, opt, generate, apply); };
-//   auto best = try_widths<Move, double>({1, positive_param("WIDTH", 100)}, run);
+//   auto best = try_widths({1, positive_param("WIDTH", 100)}, run);
 //   if (best.passes > 0) { best.path が最初の手から順に並んだ手順。best.best_rank がその評価値 }
 //   passes == 0（どの幅も完走しなかった）ときに出す予備解を、探索の前に用意しておく。
-// 評価値の型（上の double）は search と try_widths の両方に必ず書く。省略すると int になり、小数の評価値が
-// 警告なしに切り捨てられる。try_widths は幅 1 の答えを先に作るので、広い幅が時間切れになっても答えが残る。
+// 評価値の型（上の double）は search に必ず書く（省略するとコンパイルエラー）。try_widths の型引数は省略でき、
+// run の戻り値から決まる（try_widths<Move, double> と書いてもよい）。
+// try_widths は幅 1 の答えを先に作るので、広い幅が時間切れになっても答えが残る。
 // 焼きなまし（sa.cpp）と同じファイルに貼るときは、using namespace を片方だけにする（beam_then_climb.cpp）。
 #ifndef AHC_BEAM_TEMPLATE_CPP
 #define AHC_BEAM_TEMPLATE_CPP
@@ -69,7 +70,8 @@ struct Timer {
     double ms() const { return std::chrono::duration<double, std::milli>(Clock::now() - start).count(); }
     // 作ってから ms ミリ秒後の時刻。引数を省くと 2000 - time_reserve_ms で、P_TL で上書きできる。
     // 引数を渡すと、その値をそのまま使う（余裕も P_TL も効かない）。制限が 3 秒の問題なら
-    // deadline(3000 - time_reserve_ms)、ビームの後に別の探索をするなら deadline(1000) のように渡す。
+    // deadline(param("TL", 3000 - time_reserve_ms))（tune.py / run.py の TL=... が効くように param を通す）、
+    // ビームの後に別の探索をするなら deadline(1000) のように渡す。
     Clock::time_point deadline(double ms = param("TL", 2000 - time_reserve_ms)) const {
         if (!(ms > 0)) return start;
         using Ticks = std::chrono::duration<long double, Clock::period>;
@@ -102,11 +104,12 @@ struct Zobrist {
 struct Options {
     int depth = 100, width = 500; // depth は層の数（generate を呼ぶ回数）、width は各層に残す盤面の数
     Clock::time_point deadline = Clock::time_point::max(); // timer.deadline() を渡す。過ぎたら timed_out で返る
-    // 期限まで残りこれ以下になったら、幅 1 に絞って最後の層まで進める。残りの層を幅 1 で回す時間より
-    // 短いと間に合わない。完走の保証には try_widths で幅 1 の答えを先に作る。
+    // 期限まで残りこれ以下になったら、幅 1 に絞って最後の層まで進める（候補が 1 つ出るまでは親を順に展開する）。
+    // 残りの層を幅 1 で回す時間より短いと間に合わない。完走の保証には try_widths で幅 1 の答えを先に作る。
     // 無効にするには .finish_margin = std::chrono::milliseconds(0)（= 0 とだけ書くとコンパイルエラー）。
     std::chrono::milliseconds finish_margin{20};
-    // 候補の上位を先に切り出す量。既定の重複除去（UniqueHash）では 0 以外なら幅の約 2 倍ずつ切り出す。
+    // 候補の上位を先に切り出す量。既定の重複除去（UniqueHash）では 0 以外なら、最初に幅の約 2 倍を部分整列して調べ、
+    // 重複で幅に届かなければ残りを一度に調べる。
     // admit を自分で渡したときは、先に整列する候補数 = 幅 × 倍率。どちらも 0 で全候補を調べる。選ばれる盤面は同じ。
     int shortlist = 3;
 };
@@ -214,7 +217,8 @@ struct UniqueHash {
 // 答えは restore(保存した trace) の末尾に最後の手を足したもの。try_widths は各回の結果を捨てるので、
 // この restore は run の中で行う。
 // better は候補の優先順、admit は層内での採否、project は履歴に残す行動を決める（通常は既定のまま）。
-template<class Move, class Rank = int, class State, class Generate, class Apply,
+// Rank は評価値の型。search<Move, double> のように必ず書く（省略するとコンパイルエラー）。
+template<class Move, class Rank, class State, class Generate, class Apply,
          class Better = HigherRank, class Admit = UniqueHash, class Project = std::identity>
 auto search(State const& root, Options opt, Generate generate, Apply apply,
             Better better = {}, Admit admit = {}, Project project = {}) {
@@ -239,7 +243,7 @@ auto search(State const& root, Options opt, Generate generate, Apply apply,
             }
             if (opt.finish_margin.count() > 0 && opt.deadline - now <= opt.finish_margin) {
                 opt.width = 1;
-                if (i > 0) break;
+                if (i > 0 && !candidates.empty()) break;
             }
             ++result.stats.parents;
             generate(current[i].state, turn, current[i].trace, [&](Rank rank, Hash hash, Move move) {
@@ -261,12 +265,13 @@ auto search(State const& root, Options opt, Generate generate, Apply apply,
                 admit.reset(turn);
                 for (std::size_t pos = 0, n = candidates.size(); pos < n && picked.size() < target_w;) {
                     std::size_t rem = target_w - picked.size(), end = n;
-                    if (opt.shortlist > 0) {
+                    if (opt.shortlist > 0 && pos == 0) {
                         std::size_t chunk = std::max<std::size_t>(rem * 2, rem + 32);
                         if (pos + chunk < n) { end = pos + chunk; std::nth_element(candidates.begin() + pos, candidates.begin() + end, candidates.end(), better); }
                     }
                     if (expired()) { result.timed_out = true; return result; }
                     for (std::size_t i = pos; i < end; ++i) {
+                        if (((i - pos) & 1023) == 1023 && expired()) { result.timed_out = true; return result; }
                         auto [slot, fresh] = admit.insert_or_get(candidates[i].hash, static_cast<int>(picked.size()));
                         if (fresh) picked.push_back(static_cast<int>(i));
                         else { ++result.stats.duplicates; if (better(candidates[i], candidates[picked[slot]])) picked[slot] = static_cast<int>(i); }
@@ -323,18 +328,26 @@ auto search(State const& root, Options opt, Generate generate, Apply apply,
 // 任意部品。幅を変えて順に探索し、完走したもののうち final_rank が最良の手順を返す。
 // 先頭を幅 1 にすると、広い幅が時間切れになっても幅 1 の答えが残る（時間切れの回は捨てて打ち切る）。
 // final_rank で比べるので、最後の層の評価値を真の得点にしておく。passes == 0 なら完走した回がない（depth が 0 のときも 0）。
-// 評価値の型は search と同じものを try_widths<Move, double> のように書く（省略すると int に切り捨てられる）。
+// 型引数は省略でき、run の戻り値から決まる（try_widths<Move, double> と書いてもよい）。
+// 書くなら search と同じ型にする。違うとコンパイルエラー。
 // 例　auto run = [&](int width) { opt.width = width; return search<Move, double>(root, opt, generate, apply); };
-//     auto best = try_widths<Move, double>({1, positive_param("WIDTH", 100)}, run);   // best.path が手順
+//     auto best = try_widths({1, positive_param("WIDTH", 100)}, run);   // best.path が手順
 template<class Action, class Rank> struct WidthResults {
     std::vector<Action> path;
     std::optional<Rank> first_rank, best_rank;
     int best_width = 0, passes = 0;
     Stats stats;
 };
-template<class Action, class Rank = int, class Run, class IsBetter = std::greater<>>
+template<class Action = void, class Rank = void, class Run, class IsBetter = std::greater<>>
 auto try_widths(std::initializer_list<int> widths, Run run, IsBetter is_better = {}) {
-    WidthResults<Action,Rank> best;
+    using RunResult = std::remove_cvref_t<std::invoke_result_t<Run&, int>>;
+    using RunRank = typename std::remove_cvref_t<decltype(std::declval<RunResult&>().final_rank)>::value_type;
+    using RunAction = typename std::remove_cvref_t<decltype(std::declval<RunResult const&>().restore(0))>::value_type;
+    static_assert(std::is_void_v<Rank> || std::is_same_v<Rank, RunRank>,
+                  "try_widths<Move, Rank> の Rank は search と同じ型にする（型引数は省略できる）");
+    static_assert(std::is_void_v<Action> || std::is_same_v<Action, RunAction>,
+                  "try_widths<Move> の Move は search の Move（project を渡したときはその戻り値の型）と同じにする");
+    WidthResults<RunAction, RunRank> best;
     for (int width : widths) {
         auto r = run(width);
         best.stats += r.stats;
@@ -353,6 +366,7 @@ auto try_widths(std::initializer_list<int> widths, Run run, IsBetter is_better =
 
 // 任意部品（このブロックは削除できる）。同じ終点には異なる hash を K 個まで残す。
 // 探索を呼ぶごとに admission(...) で新しい判定関数を作る。セル配列は探索間で再利用する。
+// 返す判定関数は this を指すので、名前を付けた EndpointDiversity から呼ぶ（一時オブジェクトからはコンパイルエラー）。
 template<std::size_t K> class EndpointDiversity {
     static_assert(K > 0);
     struct Bucket { std::uint64_t stamp = 0; std::size_t size = 0; std::array<Hash, K> hashes{}; };
@@ -360,7 +374,7 @@ template<std::size_t K> class EndpointDiversity {
     std::uint64_t stamp = 0;
 public:
     explicit EndpointDiversity(std::size_t count) : buckets(count) {}
-    auto admission(auto endpoint) {
+    auto admission(auto endpoint) & {
         return [this, endpoint, last_turn = 0](int turn, auto const& c) mutable {
             if (turn != last_turn) { last_turn = turn; ++stamp; }
             auto& b = buckets[endpoint(c)]; // 問題ごとに終点を [0, count) の整数に変換する

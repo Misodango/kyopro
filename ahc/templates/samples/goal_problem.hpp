@@ -1,7 +1,8 @@
 // 例題「目標を全部踏む」の共通部分。beam_goal.cpp、sa_sequence.cpp、beam_then_climb.cpp が使う。
 // 入力　H W K、続いて K 行の目標マス r c（(0,0) 以外、重複なし、K <= 64）。入力例は inputs/goal.txt。
 // (0,0) から上下左右に動き、目標マスを全部踏む。盤の外には出られない。手数を最小化する。出力は UDLR の文字列。
-#pragma once
+#ifndef AHC_GOAL_PROBLEM_HPP
+#define AHC_GOAL_PROBLEM_HPP
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -72,3 +73,4 @@ inline void print_moves(const std::vector<int>& dirs) {
     std::cout << '\n';
 }
 } // namespace goal
+#endif // AHC_GOAL_PROBLEM_HPP

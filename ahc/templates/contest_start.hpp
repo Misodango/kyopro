@@ -1,5 +1,6 @@
 // 出典 https://github.com/Misodango/kyopro/blob/main/ahc/templates/contest_start.hpp
-#pragma once
+#ifndef AHC_CONTEST_START_HPP
+#define AHC_CONTEST_START_HPP
 #include <iostream>
 
 namespace ahc_io {
@@ -13,3 +14,4 @@ Timer contest_start() {
     return timer;
 }
 } // namespace ahc_io
+#endif // AHC_CONTEST_START_HPP

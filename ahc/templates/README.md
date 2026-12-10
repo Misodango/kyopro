@@ -7,7 +7,7 @@ acc で作った main.cpp の `// clang-format on` より下に、ファイル�
 | ファイル | 内容 | 例 |
 |---|---|---|
 | `sa.cpp` | 焼きなまし (`ahc_sa`)。`anneal`、`search_forward`、`search_reversible`、`accept`、`tuned` | `samples/sa_tour.cpp`、`sa_tour_forward.cpp`、`sa_sequence.cpp` |
-| `beam.cpp` | ビームサーチ (`ahc_beam`)。`search<Move, double>`、`try_widths<Move, double>`、Zobrist hash | `samples/beam_grid.cpp`、`beam_goal.cpp` |
+| `beam.cpp` | ビームサーチ (`ahc_beam`)。`search<Move, double>`、`try_widths`、Zobrist hash | `samples/beam_grid.cpp`、`beam_goal.cpp` |
 | `chokudai.cpp` | chokudai サーチ (`ahc_chokudai`)。保存した盤面の量から終了処理の時間を見込んで早めに止める | `samples/chokudai_grid.cpp` |
 | `arg_index.hpp` | 条件を満たす候補から評価値が最小・最大の番号を選ぶ | |
 | `contest_start.hpp` | 時計を起動して入出力を設定する | |
@@ -21,5 +21,5 @@ g++ -std=c++20 -O2 beam_grid.cpp && ./a.out < inputs/grid.txt
 P_WIDTH=2000 ./a.out < inputs/grid.txt   # 環境変数 P_<名前> で param(...) の値を変える
 ```
 
-- 評価値の型は `search<Move, double>` と `try_widths<Move, double>` の両方に書く。省略すると int になり、小数の評価値が警告なしに切り捨てられる。
+- 評価値の型は `search<Move, double>` のように必ず書く（省略するとコンパイルエラー）。`try_widths` の型引数は省略でき、`run` の戻り値から決まる（`try_widths<Move, double>` と書いてもよい）。
 - chokudai の `P_NODES` を 100 万以上にするときは、一度提出して時間を確かめる。終了処理の見込み (0.45 ms/MB) は手元の PC で決めた値。

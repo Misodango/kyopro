@@ -1,5 +1,6 @@
 // 出典 https://github.com/Misodango/kyopro/blob/main/ahc/templates/route_moves.hpp
-#pragma once
+#ifndef AHC_ROUTE_MOVES_HPP
+#define AHC_ROUTE_MOVES_HPP
 #include <cstddef>
 #include <limits>
 #include <stdexcept>
@@ -68,3 +69,4 @@ void insert_pair(Path& path, Item pickup, Item delivery, Insertion<Cost> where) 
     path.insert(path.begin() + where.pickup_gap + 1, pickup);
 }
 } // namespace ahc_route
+#endif // AHC_ROUTE_MOVES_HPP
