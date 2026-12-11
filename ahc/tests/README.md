@@ -17,7 +17,7 @@
 | `cpp/test_helpers.cpp` | `arg_index.hpp` / `route_moves.hpp` / `contest_start.hpp` のテスト (argmin/argmax と NaN、best_ordered_insertion を全探索と比較、insert_pair、include guard の二重 include、contest_start の Timer) |
 | `test_compile_fail.py` | コンパイルできてはいけない使い方 (`search<Move>` の Rank 省略、`try_widths` の型引数の不一致、`EndpointDiversity::admission` を一時オブジェクトに呼ぶ) が失敗し、直した版が通ること。診断は `error:` / `note:` の本文だけを見る (ファイル名にケース名が入るため)。構文チェックのみなので `--quick` でも走る |
 | `validators.py` | samples/ の例題 (巡回路・グリッド・目標を踏む) の入力生成と出力検証 (C++ と独立な純 Python) |
-| `test_samples.py` | `templates/samples/` の 7 本を release (+ sanitize) でビルドして走らせる end-to-end テスト。入力例・anytime (P_TL 0/1/5)・端の入力・壊れた入力 (終了コード 1)・同点で予備解を保つこと・ランダム小入力・決定性・P_CHECK/P_STATS・パラメータの両端・時間 (`--timing`)・golden |
+| `test_samples.py` | `templates/samples/` の例題 7 本 (説明書の AHC002 の例と beam_skeleton.cpp は `test_manual.py`) を release (+ sanitize) でビルドして走らせる end-to-end テスト。入力例・anytime (P_TL 0/1/5)・端の入力・壊れた入力 (終了コード 1)・同点で予備解を保つこと・ランダム小入力・決定性・P_CHECK/P_STATS・パラメータの両端・時間 (`--timing`)・golden |
 | `golden/` | `test_samples.py` の承認テスト用。`<sample>__<input>.out` が期待する標準出力、`*.in` が生成済みのランダム入力 |
 | `test_paste.py` | テンプレを acc/cpp/main.cpp の `// clang-format on` の下に貼った形のテスト (生のテキストの貼り付け・6 個全部の貼り付け・サンプルの bundle --acc を g++/clang++ × c++20/23 × LOCAL の有無でコンパイル、acc の有無で出力が変わらないこと、各名前空間の `using namespace` 後の無修飾呼び出し、acc のマクロとの名前衝突の検査) |
 | `test_originals.py` | 元のテンプレート (ahc/sa.cpp, beam.cpp, chokudai.cpp) を `bash ahc/check.sh` で検査 (本物の AtCoder Library が要る。quick では省略) |

@@ -74,7 +74,8 @@
   a { color: var(--accent); }
   code { font-family: var(--font-code); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
   .cmd, .code { position: relative; background: var(--code-bg); border-radius: 6px; }
-  .cmd pre, .code pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.6 var(--font-code); }
+  .cmd pre, .code pre { margin: 0; padding: 34px 14px 12px; overflow-x: auto; font: 13px/1.6 var(--font-code); }
+  code, pre, .path { font-variant-ligatures: none; } /* != や == を合字にせず、打つとおりに見せる */
   .cmd pre .c { color: var(--muted); }
   .code pre code { background: none; padding: 0; border-radius: 0; font: inherit; overflow-wrap: normal; }
   .cmd button, .code button {
@@ -141,13 +142,31 @@
   @media (min-width: 900px) {
     .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 760px) {
+  .toc { display: none; }
+  .toc > summary {
+    cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); list-style: none;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px;
+  }
+  .toc > summary::-webkit-details-marker { display: none; }
+  .toc > summary::before { content: "▸"; display: inline-block; width: 1.2em; }
+  .toc[open] > summary::before { content: "▾"; }
+  .toc p { margin: 12px 0 6px; color: var(--muted); letter-spacing: .08em; font-size: 11px; font-weight: 700; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); font-size: 13px; }
+  .toc a { color: var(--fg); text-decoration: none; display: block; padding: 6px 8px; border-left: 2px solid var(--line); }
+  .toc a:hover, .toc a:focus-visible { border-left-color: var(--accent); color: var(--accent); outline: none; }
+  @media (max-width: 899px) {
     .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    nav { position: static; max-height: none; overflow-y: visible; }
-    nav ol { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .wrap > nav { display: none; }
+    .toc { display: block; }
     header h1 { font-size: 24px; }
   }
   @media (max-width: 600px) {
+    .tbl table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; }
+    table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.stack tr { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 4px 0; margin-bottom: 10px; }
+    table.stack td { border: 0; padding: 4px 12px; min-width: 0; }
+    table.stack td::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+    table.stack td:first-child { font-weight: 500; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 2px; }
     figure.flow ol { flex-direction: column; padding-right: 0; gap: 26px; }
     figure.flow li { flex: none; }
     figure.flow li::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); }
@@ -173,6 +192,17 @@
       <h1>ビームサーチと焼きなましの説明書</h1>
       <p>ahc/templates の beam.cpp（<code>ahc_beam</code>）と sa.cpp（<code>ahc_sa</code>）の使い方です。問題ごとに書く部品、評価値と真の得点の分け方、時間の使い方、コンパイルエラーの直し方を、動くコードで説明します。置き場所は <span class="path">~/kyopro/ahc/templates/</span>。run.py と tune.py は <a href="../usage.html">usage.html</a> にあります。</p>
     </header>
+
+    <details class="toc"><summary>目次</summary>
+    <p>はじめに</p>
+    <ol><li><a href="#choose">どれを使うか</a></li><li><a href="#common">貼り方と共通の部品</a></li></ol>
+    <p>ビームサーチ</p>
+    <ol><li><a href="#beam-flow">1 層の流れ</a></li><li><a href="#beam-parts">書く 4 つの部品</a></li><li><a href="#beam-call">呼び方</a></li><li><a href="#beam-rank">評価値と真の得点</a></li><li><a href="#beam-hash">hash</a></li><li><a href="#beam-end">手数が決まらない問題</a></li><li><a href="#beam-time">時間と幅</a></li><li><a href="#beam-result">結果の読み方</a></li><li><a href="#beam-extra">任意の引数</a></li><li><a href="#beam-errors">コンパイルエラー</a></li><li><a href="#beam-check">チェックリスト</a></li><li><a href="#beam-example">例：AHC002</a></li></ol>
+    <p>焼きなまし</p>
+    <ol><li><a href="#sa-flow">1 手の流れ</a></li><li><a href="#sa-styles">3 つの書き方</a></li><li><a href="#sa-temp">温度</a></li><li><a href="#sa-gain">点差の符号と型</a></li><li><a href="#sa-undo">棄却したら戻す</a></li><li><a href="#sa-best">最良解</a></li><li><a href="#sa-time">期限と poll</a></li><li><a href="#sa-parts">任意の部品</a></li><li><a href="#sa-errors">コンパイルエラー</a></li><li><a href="#sa-check">チェックリスト</a></li><li><a href="#sa-example">例：巡回路</a></li></ol>
+    <p>道具と困ったとき</p>
+    <ol><li><a href="#tools">調整と確認の道具</a></li><li><a href="#trouble">困ったとき</a></li></ol>
+    </details>
 
 <section id="choose">
 <h2>どれを使うか：解を 1 手ずつ作るならビーム、完成した解を直すなら焼きなまし</h2>
@@ -527,9 +557,9 @@ int main() {
 <h3>重い State はコピーが効く</h3>
 <p>採った候補の数だけ State がコピーされます。コピーしたバイト数はおよそ <code>stats.copied × sizeof(State)</code> です。beam_ahc002_penalty.cpp の 0000 番（WIDTH 1000、<code>depth = N * N</code>）では <code>copied</code> が 2487972、<code>sizeof(State)</code> が 352 で、約 0.88 GB になります。State に大きな配列や <code>vector</code> を持たせるときは、この数を見積もってから幅を決めます。</p>
 <h3>幅と時間の実測（AHC002）</h3>
-<p>公式入力 100 ケース、最後の選び方を真の得点に直した版（W1 9.2486）、このコンテナで 4 プロセス並列です。</p>
-<div class="tbl"><table><thead><tr><th>WIDTH</th><th>平均点</th><th>最大時間</th></tr></thead><tbody><tr><td>842</td><td>23951</td><td>0.33 秒</td></tr><tr><td>2000</td><td>25275</td><td>0.79 秒</td></tr><tr><td>4000</td><td>26368</td><td>1.86 秒</td></tr><tr><td>8000</td><td>26811</td><td>1.87 秒</td></tr></tbody></table></div>
-<p>4000 以上は期限いっぱいまで使い、<code>finish_margin</code> で後半を幅 1 で進めています。このような設定は、遅い日に間に合わず幅 1 の答えに戻るおそれがあります。AtCoder の実行環境とは速さが違うので、期限に余裕を残します。beam_ahc002_penalty.cpp で WIDTH 8000 を 5 回測ると、平均点は 21811、25902、26411、26702、26702 とばらつきました（WIDTH 1000 は 3 回とも 24036.7）。期限いっぱいで走る設定は、時間のばらつきがそのまま点に出ます。</p>
+<p>公式入力 100 ケース、beam_ahc002_penalty.cpp（W1 9.2486）、g++ -O2、このコンテナで 4 プロセス並列、各 1 回です。WA はどれも 0 でした。</p>
+<div class="tbl"><table><thead><tr><th>WIDTH</th><th>平均点</th><th>最大時間</th></tr></thead><tbody><tr><td>1000</td><td>24036.7</td><td>0.39 秒</td></tr><tr><td>2000</td><td>25244.7</td><td>0.68 秒</td></tr><tr><td>4000</td><td>26424.1</td><td>1.45 秒</td></tr><tr><td>8000</td><td>26702.0</td><td>1.87 秒</td></tr></tbody></table></div>
+<p>8000 は期限（1860 ms）いっぱいまで使い、最後は <code>finish_margin</code> で幅 1 に絞って最後の層まで進めています。CPU を 2 倍に混ませた（8 プロセス並列）ときも平均 26695.6 で、幅 1 の答えに戻ったケースはありませんでした。それでも、残りの層を <code>finish_margin</code> の 20 ms で回しきれないほど遅い環境では <code>timed_out</code> になり、幅 1 の答えに戻ります。AtCoder の実行環境とは速さが違うので、期限に余裕のある幅を選びます。</p>
 </section>
 
 <section id="beam-result"><h2>結果の読み方：Result、WidthResults、Stats</h2>
@@ -786,12 +816,12 @@ int main() {
 <p>公式入力 100 ケース、g++ 13 の <code>-O2</code>、このコンテナで 4 プロセス並列。各 3 回測り、点は毎回同じです。最大時間は 3 回のうちの最大です。</p>
 <div class="tbl"><table><thead><tr><th>プログラム</th><th>WA</th><th>平均点</th><th>最大時間</th></tr></thead><tbody><tr><td>beam_ahc002.cpp（WIDTH 1000）</td><td>0</td><td>22942.8</td><td>0.34 秒</td></tr><tr><td>beam_ahc002_penalty.cpp（WIDTH 1000、W1 9.2486）</td><td>0</td><td>24036.7</td><td>0.37 秒</td></tr><tr><td>beam_ahc002_trace.cpp（WIDTH 1000。<a href="#beam-end">直し方 2</a>）</td><td>0</td><td>23192.8</td><td>0.10 秒</td></tr></tbody></table></div>
 <h3>動かし方</h3>
-<div class="cmd"><pre>g++ -std=c++20 -O2 -Wall -Wextra -I ahc/templates/samples beam_ahc002_penalty.cpp
+<div class="cmd"><pre>g++ -std=c++20 -O2 -Wall -Wextra ahc/templates/samples/beam_ahc002_penalty.cpp
 ./a.out &lt; 0000.txt
 P_STATS=1 P_WIDTH=2000 P_W1=5 ./a.out &lt; 0000.txt &gt; /dev/null
-python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp -I ahc/templates/samples beam_ahc002_penalty.cpp -o main.cpp
+python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_ahc002_penalty.cpp -o main.cpp
 g++ -std=gnu++20 -O2 -I ac-library main.cpp</pre></div>
-<p><code>0000.txt</code> は公式の入力ファイルです。<code>P_STATS=1</code> は、探索の結果（完走した回数、選ばれた幅、評価値、予備解の得点）を標準エラーに出します。</p>
+<p>リポジトリのルートで打つ形です。samples の中のファイルは <code>#include "../beam.cpp"</code> がそのまま見つかるので、<code>-I</code> は要りません。<code>0000.txt</code> は公式の入力ファイルです。<code>P_STATS=1</code> は、探索の結果（完走した回数、選ばれた幅、評価値、予備解の得点）を標準エラーに出します。</p>
 </section>
 <section id="sa-flow">
 <h2>焼きなましの 1 手は「近傍 → 点差 → 受理 → 戻す → 最良」の順に進む</h2>
@@ -1223,7 +1253,7 @@ void on_best(const Move&amp;) { ++bests; }         // 最良解が更新され�
 <tr><td>search_* で score を更新しない</td><td>状態は進むのに、初期解が返る（10906 のまま、improvements 0）</td><td>apply（commit）で <code>score += m.delta</code></td></tr>
 <tr><td>Timer を入力の後に作った</td><td>期限 1000 ms の実行が、入力 600 ms で 1600 ms</td><td>main の最初、入力の前に作る（<a href="#common">共通の節</a>）</td></tr>
 <tr><td>ラムダの引数を <code>int</code> にした</td><td><code>[&amp;](int t)</code> は温度を int に切り捨て、<code>[&amp;](double t, int progress)</code> は progress が常に 0。どちらも警告なしでコンパイルが通る（<code>-Wall -Wextra</code>）</td><td>どちらも <code>double</code> で受ける</td></tr>
-<tr><td>重い近傍なのに poll が既定のまま</td><td>1 手 1 ms で期限 500 ms が 562 ms</td><td><code>tuned(…, poll = 1)</code>（<a href="#sa-time">時間と統計</a>）</td></tr>
+<tr><td>重い近傍なのに poll が既定のまま</td><td>1 手 1 ms で期限 500 ms が 562 ms</td><td>poll を 1 にする：<code>tuned(期限, hot, cold, 1)</code>（<a href="#sa-time">時間と統計</a>）</td></tr>
 <tr><td>罰則の重みを変えたのに score を計算し直さない</td><td>重みが変わった手の gain に、偽の点差が混ざる</td><td>重みが変わったら score も計算し直す（<a href="#sa-temp">progress</a>）</td></tr>
 </tbody></table></div>
 </section>
@@ -1372,7 +1402,7 @@ python3 ahc/tests/run_all.py -k manual -v</pre></div>
 <tbody>
 <tr><td>ビーム：出力が空、<code>best.passes == 0</code></td><td><code>depth</code> を決め打ちしたが、手数が <code>depth</code> より前に尽きた。探索が完走扱いにならず、予備解もない。</td><td>何もしない手を出すか、途中の最良を保存する。予備解を探索の前に用意する。→ <a href="#beam-end">手数が決まっていない問題</a></td></tr>
 <tr><td>ビーム：WA（同じタイルや同じマスを再訪する）</td><td>最初のマス（タイル）を通った扱いにしていない。または <code>apply</code> が盤面を更新し忘れている。</td><td><code>root</code> の盤面と hash を子と同じ作り方にする。→ <a href="#beam-example">例：AHC002</a>、<a href="#beam-hash">hash</a></td></tr>
-<tr><td>ビーム：WA（出力に変な文字、範囲外）</td><td>何もしない手（<code>dir = -1</code>）を出力から除いていない。または <code>"UDLR"[move]</code> と Move で引いた。</td><td><code>m.dir != STOP</code> のものだけ <code>"UDLR"[m.dir]</code> で出力する。→ <a href="#beam-end">手数が決まっていない問題</a>、<a href="#beam-errors">コンパイルエラー早見表</a></td></tr>
+<tr><td>ビーム：WA（出力に変な文字、範囲外）</td><td>何もしない手（<code>dir = -1</code>）を出力から除いていない。<code>"UDLR"[-1]</code> は配列の外を読む。</td><td><code>m.dir != STOP</code> のものだけ <code>"UDLR"[m.dir]</code> で出力する。→ <a href="#beam-end">手数が決まっていない問題</a></td></tr>
 <tr><td>ビーム：WA（動けない手を含む途中の答え）</td><td><code>timed_out</code> や候補が尽きた回の <code>final_trace</code> を、そのまま出している。</td><td><code>try_widths</code> を使う（完走した回だけ数える）。自分で <code>search</code> の結果を使うなら <code>complete</code> を確かめる。→ <a href="#beam-result">結果の読み方</a></td></tr>
 <tr><td>ビーム：思ったより点が低い。<code>best_rank</code> と出力の得点が違う</td><td>評価値と真の得点が混ざっている（罰や見積もりを真の得点に写した）。</td><td>真の得点を別に持ち、最後の層の評価値を真の得点にする。答えを頭から打ち直して、<code>best_rank</code> と比べる。→ <a href="#beam-rank">評価値と真の得点は別物</a></td></tr>
 <tr><td>ビーム：幅を上げても点が変わらない。<code>copied</code> が層の数と同じ</td><td>hash が定数に近い。各層に 1 個しか残っていない。</td><td>hash を盤面から作る。<code>assert</code> で照合する。→ <a href="#beam-hash">hash</a></td></tr>
@@ -1390,9 +1420,9 @@ python3 ahc/tests/run_all.py -k manual -v</pre></div>
 <tr><td>焼きなまし：出力が、実行中に見えた最良より悪い</td><td>anneal の型で、改善時の保存を忘れて最後の状態を出している</td><td>改善したときに最良解を保存し、それを出力する。<a href="#sa-best">最良解は自分で残す</a></td></tr>
 <tr><td>焼きなまし：差分で持った点数と、最初から計算し直した点数が合わない</td><td>棄却したときに、盤面かキャッシュを戻していない。または gain の計算が、更新した後の状態を読んでいる</td><td>棄却の分岐で戻す。<code>P_CHECK=1</code> で検算を入れる。<a href="#sa-undo">棄却したら全部戻す</a></td></tr>
 <tr><td>焼きなまし：点は伸びるが、出力が不正（制約違反、書式の崩れ）</td><td>最良解に、罰則つきの score で保存した違法な解が入っている。または出力に最後の状態を使っている</td><td>最良は罰則なしの本当の目的で、合法な解だけ保存する。<a href="#sa-best">最良解</a>、<a href="#sa-undo">棄却したら全部戻す</a></td></tr>
-<tr><td>焼きなまし：TLE（期限を超える）</td><td>Timer を入力の後に作った。1 手が重いのに poll が既定の 256。step の中の探索で期限を見ていない。出力の余裕を引いていない</td><td>Timer を入力の前に作る。重い近傍は <code>tuned(…, poll = 1)</code>。<a href="#sa-time">時間と統計</a>、<a href="#common">共通の節</a></td></tr>
+<tr><td>焼きなまし：TLE（期限を超える）</td><td>Timer を入力の後に作った。1 手が重いのに poll が既定の 256。step の中の探索で期限を見ていない。出力の余裕を引いていない</td><td>Timer を入力の前に作る。重い近傍は poll を 1 にする（<code>tuned(期限, hot, cold, 1)</code>）。<a href="#sa-time">時間と統計</a>、<a href="#common">共通の節</a></td></tr>
 <tr><td>焼きなまし：コンパイルエラーが sa.cpp の中の行（<code>else step(t);</code>、<code>state.score</code> など）に出る</td><td>ラムダの引数の形、または State のメンバ（score、answer、propose、apply、trial、commit、undo、Move の delta）が合っていない</td><td><code>required from here</code> の行が自分の呼び出し位置。最初のエラーだけを読む。<a href="#sa-errors">コンパイルエラー</a></td></tr>
-<tr><td>焼きなまし：山登りにしたつもりが、悪化も受理している</td><td>cold か hot が 0 でない。<code>P_T0</code>、<code>P_T1</code> が環境に残っている</td><td><code>tuned(期限, 0, 0)</code>（どちらかが 0 なら温度は常に 0）。<a href="#sa-temp">山登りと progress</a></td></tr>
+<tr><td>焼きなまし：山登りにしたつもりが、悪化も受理している</td><td>hot と cold がどちらも正になっている（温度が 0 になるのは、どちらかが 0 以下のとき）。<code>P_T0</code>、<code>P_T1</code> が環境に残っていて、書いた値を上書きしている。</td><td><code>tuned(期限, 0, 0)</code>（どちらかが 0 なら温度は常に 0）。<a href="#sa-temp">山登りと progress</a></td></tr>
 <tr><td>焼きなまし：tune.py で良かった値が、本番で効かない / 悪くなる</td><td>書き戻していない（ジャッジに環境変数はない）。または TL を短くして探した値が、長い期限でずれた</td><td><code>tuned</code> の数字を書き換え、元の TL で別の seed を確かめる。<a href="#sa-temp">tuned と環境変数</a></td></tr>
 <tr><td>焼きなまし：罰則の重みを時間で変えると点が跳ねる、最良が悪化する</td><td>重みが変わったのに今の score を計算し直していない。または罰則つきの score で最良を比べている</td><td>重みが変わったら score を計算し直す。最良は本当の目的で比べる。<a href="#sa-temp">progress</a>、<a href="#sa-best">最良解</a></td></tr>
 <tr><td>焼きなまし：整数の点で、悪化したはずの手が必ず受理される / 点が飛ぶ</td><td>符号なしの型で引いた（3 − 5 が 4294967294）。または大きな値を先に double にして桁が落ちた</td><td>符号付きの型で引いてから double にする。<a href="#sa-gain">点差の符号と型</a></td></tr>
@@ -1426,6 +1456,21 @@ python3 ahc/tests/run_all.py -k manual -v</pre></div>
       } catch (e) { fallback(); }
     });
     box.appendChild(btn);
+  });
+  document.querySelectorAll("table").forEach(function (tb) {
+    var ths = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (h) { return h.textContent.trim(); });
+    if (ths.length < 3) return;
+    var cells = tb.querySelectorAll("tbody td");
+    var total = 0;
+    cells.forEach(function (c) { total += c.textContent.length; });
+    if (!cells.length || total / cells.length < 12) return; /* 数字の表は縦積みにしない */
+    tb.classList.add("stack");
+    tb.querySelectorAll("tbody tr").forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (c, i) { c.setAttribute("data-l", ths[i] || ""); });
+    });
+  });
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    a.addEventListener("click", function () { document.querySelector(".toc").removeAttribute("open"); });
   });
 </script>
 </body>
