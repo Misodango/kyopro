@@ -24,7 +24,7 @@
 | `test_tools.py` | `ahc/run.py` と `ahc/tune.py` を偽のコンテストディレクトリ (偽の a.out / vis / tester) で動かすテスト (seed や K=V の解析、指数表記のスコア、時間切れでプロセスグループごと終了、実行前の引数検査、tune の探索範囲の検査と表示) |
 | `test_run_all.py` | `run_all.py -k` が 1 本も選ばないと非 0 (終了コード 2) で終わること、-k が大文字小文字を区別する部分一致であること、ビルドキャッシュの鍵が `include/` と AtCoder Library の内容も見ること、`mutate.py` の分類 (選択ゼロ・コンパイルできない変異は killed でなく error、`expect_compile_error`、等価変異の stale、`AHC_UPDATE_GOLDEN` を子に渡さない) と、SIGINT / SIGTERM で子を残さず 130 / 143 で終わること |
 | `test_mem_limit.py` | `common.run()` のメモリ上限 (通常ビルドは `ulimit -v`、サニタイザ付きは `hard_rss_limit_mb`、0 で無効、ASAN_OPTIONS の追記) と、標準入出力・終了コード・タイムアウトが素通しであること (タイムアウト後は、バイナリが出した pid そのものが消えていることを見る) |
-| `test_manual.py` | `templates/manual.html` のテスト (載せたコード `div.code[data-file]` が samples の同名ファイルと一致、ページ内・相対・GitHub のリンクの行き先と id の重複、AHC002 の例 3 本を乱数入力で走らせて出力が合法で得点が正、beam_skeleton.cpp の出力の長さと文字) |
+| `test_manual.py` | `templates/20261211-beam-sa-manual.html` のテスト (載せたコード `pre[data-file]` が samples の同名ファイルと一致、ページ内・相対・GitHub のリンクの行き先と id の重複、AHC002 の例 3 本を乱数入力で走らせて出力が合法で得点が正、beam_skeleton.cpp の出力の長さと文字) |
 | `run_all.py` | 上のテストの入口 (下の「実行」) |
 | `mutate.py` | ミューテーションテスト。テンプレートに現実的なバグを 1 つずつ入れて、テストが落ちるか確かめる (下の「ミューテーションテスト」) |
 

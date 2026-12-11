@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ビームサーチと焼きなましの説明書</title>
+<meta name="description" content="~/kyopro/ahc/templates の beam.cpp と sa.cpp の使い方">
+<meta name="claude:search" content="AtCoder Heuristic Contest（AHC）用の貼り付けテンプレート beam.cpp（ビームサーチ）と sa.cpp（焼きなまし）の使い方をまとめた説明書。どちらを使うかの選び方、貼り方、評価値と真の得点の分け方、温度と時間の設定、コンパイルエラーの直し方、困ったときの表を、動くコードで読める。コードにはコピーボタンが付く。マニュアル、リファレンス、チートシート、使い方ガイド、ビーム探索・SA・シミュレーテッドアニーリングの手引きとしても探せる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="./design-system/document.css">
+<script src="./design-system/math-copy.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" integrity="sha384-4kE/rQ11E8xT9QgrCBTyvenkuPfQo8rXYQvJZuMgxyPOoUfpatjQPlgdv6V5yhUK" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>document.addEventListener("DOMContentLoaded", () => hljs.highlightAll());</script>
+<style>
+  .mb-code { margin: 20px 0; display: flex; flex-direction: column; }
+  .mb-code > pre { margin: 0; }
+  /* 見た目と、印刷で隠すのは document.css の .mb-math-copy に任せる */
+  .mb-copy { align-self: flex-end; margin: 0 0 6px; font-family: inherit; }
+  .mb-copy:focus-visible { background: var(--mb-ink); color: var(--mb-surface); }
+  p code, li code, .mb-card code { overflow-wrap: anywhere; }
+  details.mb-more { margin: 16px 0; }
+  details.mb-more > summary { cursor: pointer; font-weight: 700; color: var(--mb-ink); }
+</style>
+</head>
+<body>
+<div class="mb-page">
+
+<div class="mb-hero">
+
+<header class="mb-header">
+  <div>
+    <h1>ビームサーチと焼きなましの説明書</h1>
+    <p class="mb-meta-line">ahc/templates / beam.cpp と sa.cpp</p>
+  </div>
+</header>
+
+<p class="mb-lede">ahc/templates の beam.cpp（<code>ahc_beam</code>）と sa.cpp（<code>ahc_sa</code>）の使い方です。問題ごとに書く部品、評価値と真の得点の分け方、時間の使い方、コンパイルエラーの直し方を、動くコードで説明します。置き場所は <code>~/kyopro/ahc/templates/</code>。run.py と tune.py は <a href="../usage.html">usage.html</a> にあります。</p>
+
+<nav class="mb-toc"><ol><li><a href="#choose">どれを使うか</a></li><li><a href="#common">貼り方と共通の部品</a></li><li><a href="#beam">ビームサーチ</a><ol><li><a href="#beam-flow">1 層の流れ</a></li><li><a href="#beam-parts">問題ごとに書く 4 つ：State、Move、generate、apply</a></li><li><a href="#beam-call">呼び方：search を run に包み、try_widths で幅 1 と幅 WIDTH を回す</a></li><li><a href="#beam-rank">評価値と真の得点は別物：探索が見るのは評価値だけ</a></li><li><a href="#beam-hash">hash：未来を決めるものだけから作り、root と子で同じ作り方にする</a></li><li><a href="#beam-end">手数が決まらない問題：depth を決め打ちすると答えが空になる</a></li><li><a href="#beam-time">時間と幅：幅 1 を先に回して答えを残し、期限に間に合う幅を選ぶ</a></li><li><a href="#beam-result">結果の読み方：Result、WidthResults、Stats</a></li><li><a href="#beam-extra">任意の引数：better、admit、project</a></li></ol></li><li><a href="#beam-trouble">ビームのエラーとチェックリスト</a><ol><li><a href="#beam-errors">コンパイルエラー早見表：最初のエラーを読む</a></li><li><a href="#beam-check">動かす前のチェックリスト</a></li></ol></li><li><a href="#beam-example">例：AHC002（同じタイルを 2 度踏まずにマスの得点を集める）</a></li><li><a href="#sa">焼きなまし</a><ol><li><a href="#sa-flow">1 手の流れ：近傍、点差、受理、戻す、最良</a></li><li><a href="#sa-styles">3 つの書き方：迷ったら anneal にラムダを渡す</a></li><li><a href="#sa-temp">温度は点差と同じ単位：悪化する手の点差を見て決める</a></li><li><a href="#sa-gain">点差は「良くなったら正」：符号付きの型で引いてから double にする</a></li><li><a href="#sa-undo">棄却したら、盤面も点数もキャッシュも全部戻す</a></li><li><a href="#sa-best">最良解は自分で残す（anneal）：search_* は answer() で残る</a></li><li><a href="#sa-time">期限と poll：Timer を作ってからの絶対時刻。poll を重い近傍で下げる</a></li><li><a href="#sa-parts">任意部品：temperature_for_loss、weighted_index、UndoLog</a></li></ol></li><li><a href="#sa-trouble">焼きなましのエラーとチェックリスト</a><ol><li><a href="#sa-errors">コンパイルエラーとよくある間違い：最初のエラーだけを読む</a></li><li><a href="#sa-check">動かす前のチェックリスト</a></li></ol></li><li><a href="#sa-example">例：巡回路（sa_tour.cpp）は anneal にラムダを渡す型の見本</a></li><li><a href="#tools">調整と確認の道具：run.py、tune.py、bundle.py、テスト</a></li><li><a href="#trouble">困ったとき：症状から原因と直し方を引く</a></li><li><a href="#appendix">補足：確かめた版と扱わないもの</a></li></ol></nav>
+
+<div class="mb-summary"><ul><li>解を 1 手ずつ作る問題は<a href="#beam">ビームサーチ</a>（beam.cpp）、完成した解を少しずつ直す問題は<a href="#sa">焼きなまし</a>（sa.cpp）を使う。</li><li><em>探索が見るのは評価値だけで、最後の層でだけ真の得点と一致させる</em>。真の得点は State に別に持つ（<a href="#beam-rank">評価値と真の得点</a>）。</li><li>Timer は main の最初の行、入力を読む前に作る。期限は Timer を作ってからの絶対時刻（<a href="#common">貼り方と共通の部品</a>）。</li><li>ビームの hash は、今後の手と得点の増え方を決めるものだけから作り、root と子で同じ作り方にする。手数が決まらない問題は、depth を上限にして、何もしない手か途中の最良で答えを残す（<a href="#beam-hash">hash</a>、<a href="#beam-end">手数が決まらない問題</a>）。</li><li>焼きなましの点差 gain は「新 − 旧」で、良くなれば正。温度は点差と同じ単位で決め、棄却したら盤面、score、キャッシュを全部戻す（<a href="#sa-gain">点差</a>、<a href="#sa-temp">温度</a>、<a href="#sa-undo">戻す</a>）。</li><li>焼きなましの anneal の型では最良解を自分で保存し、出力は最良解にする（<a href="#sa-best">最良解</a>）。</li><li>コンパイルエラーは最初の 1 つだけを読む。tune.py で決めた値は、提出前に <code>tuned</code> と <code>param</code> の既定値へ書き戻す（<a href="#trouble">困ったとき</a>）。</li></ul></div>
+
+</div><!-- /.mb-hero -->
+
+<div class="mb-wrap">
+<main class="mb-main">
+
+<h2 id="choose">どれを使うか</h2>
+<p>解を 1 手ずつ作るならビームサーチ、完成した解を直すなら焼きなましです。問題の形でテンプレートを選びます。迷ったら、「途中の盤面に評価値を付けられるか」と「完成した解を少し変えたときの点差を速く出せるか」を考えます。</p>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">ビームサーチ（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/beam.cpp">beam.cpp</a>）</div><p><strong>向く問題</strong> 手を 1 つずつ決めて解を作る問題。途中の盤面に評価値を付けられ、手数が決まっているか上限がある。例：盤面を動いて得点を集める、順に置く。</p><p><strong>例のファイル</strong> <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_grid.cpp">beam_grid.cpp</a>、<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_goal.cpp">beam_goal.cpp</a>、<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_ahc002.cpp">beam_ahc002.cpp</a>、<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_ahc002_penalty.cpp">beam_ahc002_penalty.cpp</a></p></div><div class="mb-card"><div class="mb-card-title">焼きなまし（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/sa.cpp">sa.cpp</a>）</div><p><strong>向く問題</strong> 完成した解を少しずつ変えて良くする問題。1 回の変更の点差を速く出せる。例：順番（巡回路）、割り当て、配置。</p><p><strong>例のファイル</strong> <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_tour.cpp">sa_tour.cpp</a>、<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_tour_forward.cpp">sa_tour_forward.cpp</a>、<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_sequence.cpp">sa_sequence.cpp</a></p></div><div class="mb-card"><div class="mb-card-title">chokudai サーチ（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/chokudai.cpp">chokudai.cpp</a>）</div><p><strong>向く問題</strong> 手数が決まっている問題で、深さごとに優先度の高い盤面を繰り返し展開する探索。最初に合法な解を渡し、保存した盤面の量から終了処理の時間を見込んで早めに止める。この説明書では扱いません（<a href="#appendix">補足</a>）。</p><p><strong>例のファイル</strong> <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/chokudai_grid.cpp">chokudai_grid.cpp</a></p></div><div class="mb-card"><div class="mb-card-title">組み合わせ</div><p>ビームで作った答えを、焼きなましのテンプレートで山登りして縮める。2 つを 1 つのファイルに貼るときの名前の扱いは<a href="#common">貼り方と共通の部品</a>にあります。</p><p><strong>例のファイル</strong> <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_then_climb.cpp">beam_then_climb.cpp</a></p></div></div>
+<h3 id="choose-steps">始めるときの手順</h3>
+<ol><li><code>acc</code> で問題のフォルダを作り、<code>main.cpp</code> を用意する。</li><li>テンプレートを <code>main.cpp</code> の <code>// clang-format on</code> の下に貼る。自分のファイルから <code>bundle.py</code> で貼ってもよい（<a href="#common">貼り方</a>）。</li><li>近い例を読み、問題ごとの部品を書く（<a href="#beam-flow">ビーム</a>、<a href="#sa-flow">焼きなまし</a>）。</li><li>公式ツールをビルドし、<code>run.py</code> で多数の seed を回して基準の点を保存する。</li><li><code>tune.py</code> で温度や重みを調整し、既定値に書き戻して提出する（<a href="#tools">調整と確認の道具</a>）。</li></ol>
+<h2 id="common">貼り方と共通の部品</h2>
+<p>どちらのテンプレートにも共通する、貼り方、名前の衝突、Timer、param、時間の設定です。</p>
+<div class="mb-card"><div class="mb-card-label">貼るもの</div><p><code>acc/cpp/main.cpp</code> の <code>// clang-format on</code> の下に <code>beam.cpp</code> を丸ごと貼り、その下に問題ごとのコードを書きます。1 行目の <code>// 出典 …</code> は消さずに一緒に貼ります。</p></div>
+<h3 id="common-paste">貼り方</h3>
+<p>1 行目の出典コメントは、コンテスト前に AI で用意したコードに出典を書く必要があるために付けています（理由は <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/README.md">templates/README.md</a>）。手で貼るときも、bundle.py を使うときも残ります。</p>
+<p>貼る作業は bundle.py に任せられます。自分のファイルの先頭に <code>#include "../beam.cpp"</code> と書き（samples と同じ形）、リポジトリのルートで次を実行します。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash">python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp -I ahc/templates/samples mine.cpp -o main.cpp
+g++ -std=gnu++20 -O2 -I ac-library main.cpp</code></pre></div>
+<p><code>--acc</code> は acc の main.cpp の <code>// clang-format on</code> の行までを先頭に付けます。<code>#include "..."</code> は 1 回だけ展開され、<code>#pragma once</code> は消えます。<code>-I</code> は <code>"../beam.cpp"</code> を探す場所で、<code>samples</code> を指せば <code>samples/../beam.cpp</code> が見つかります（自分のファイルが samples にあるなら不要です）。このページの完全なプログラムは、すべてこの方法で acc の main.cpp に貼った形をコンパイルして確かめています。</p>
+<h3 id="common-using">using namespace は片方だけ</h3>
+<p>ビームと焼きなましを 1 つのファイルに貼ると、<code>Timer</code>、<code>Rng</code>、<code>Stats</code>、<code>param</code>、<code>search</code> などの同じ名前が両方の名前空間（<code>ahc_beam</code>、<code>ahc_sa</code>）にあります。<code>using namespace</code> は片方だけにして、もう片方には <code>ahc_sa::</code> を付けて呼びます（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_then_climb.cpp">samples/beam_then_climb.cpp</a>）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">using namespace ahc_beam; // ahc_sa は名前空間付きで呼ぶ
+Timer timer;               // ビーム用（ahc_beam::Timer）
+ahc_sa::Timer sa_timer;    // 山登り用。同時に作るので、どちらも入力前からの経過時間になる</code></pre></div>
+<h3 id="common-std">using namespace std; と名前がぶつかる</h3>
+<p>acc の main.cpp には <code>using namespace std;</code> があります。テンプレの名前（<code>search</code>、<code>apply</code> の呼び出しなど）は <code>std</code> の名前と同じものがあるため、打ち間違いが別の関数に化けます。いちばん多いのは、ラムダ名を打ち間違えて <code>std::apply</code>（関数テンプレート）を拾う場合です。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto appy = [&amp;](GridState&amp; s, int turn, auto const&amp; c) {
+auto run = [&amp;](int width) { opt.width = width; return search&lt;GridMove, double&gt;(root, opt, generate, apply); };</code></pre></div>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-plaintext">error: no matching function for call to 'search&lt;GridMove, double&gt;(GridState&amp;, ahc_beam::Options&amp;, &lt;lambda&gt;&amp;, &lt;unresolved overloaded function type&gt;)'
+note:   couldn't deduce template parameter 'Apply'
+error: no type named 'type' in 'struct std::invoke_result&lt;main()::&lt;lambda(int)&gt;&amp;, int&gt;'</code></pre></div>
+<p><code>&lt;unresolved overloaded function type&gt;</code> は、<code>apply</code> が変数ではなく関数テンプレート <code>std::apply</code> と読まれたという意味です。直し方は名前を合わせることだけです。3 つ目の <code>invoke_result</code> のエラーは、<code>run</code> の戻り値が決まらなくなった巻き添えで、直せば消えます。</p>
+<p>グローバルな変数や関数に <code>rank</code>、<code>hash</code>、<code>size</code>、<code>count</code>、<code>next</code>、<code>distance</code>、<code>apply</code>、<code>search</code>、<code>generate</code> などの名前を付けても、使う場所で <code>reference to ‘rank’ is ambiguous</code> になります（g++ 13 で確かめた名前）。main の中のローカル変数なら隠れるので問題ありません。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">int rank = 0;</code></pre></div>
+<h3 id="common-timer">Timer は入力を読む前に作る</h3>
+<p><code>Timer</code> は作った時点からの経過時間を測り、<code>deadline()</code> もその時点が基準です。入力を読んだ後に作ると、読むのにかかった時間だけ期限が後ろにずれます。<code>main</code> の最初の行で <code>Timer timer;</code> と書きます。</p>
+<h3 id="common-param">param：環境変数で値を変える</h3>
+<p><code>param("W1", 1.0)</code> は環境変数 <code>P_W1</code> を読みます（名前に <code>P_</code> は付けません）。未設定、空、数でない値のときは既定値です。<code>positive_param("WIDTH", 100)</code> は 1 以上の整数にして返します（小数は切り捨て、0 以下は 1）。幅に <code>param</code> をそのまま使うと <code>int</code> への縮小変換になるので、幅は <code>positive_param</code> を使います。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">const double weight = param("W1", 1.0);
+auto best = try_widths({1, positive_param("WIDTH", 1000)}, run);</code></pre></div>
+<p>run.py / tune.py には <code>K=V</code> と書けば <code>P_K</code> として渡ります。詳しくは <a href="../usage.html">usage.html</a> です。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash">python3 ~/kyopro/ahc/run.py W1=3 WIDTH=200
+python3 ~/kyopro/ahc/tune.py W1=-5:5 WIDTH=10:200:int</code></pre></div>
+<h3 id="common-time">時間の設定</h3>
+<p>ビームの期限は <code>timer.deadline()</code>、焼きなましは <code>tuned(...)</code> で決めます。詳しくは各節です（ビームは<a href="#beam-time">時間と幅</a>）。2 つのテンプレートは、入力・出力・時計の誤差のために残す余裕 <code>time_reserve_ms</code> が違います。ビーム（<code>ahc_beam</code>）は 140 ms、焼きなまし（<code>ahc_sa</code>）は 100 ms です。2 秒制限なら、ビームは <code>timer.deadline()</code> の既定で 1860 ms、焼きなましは <code>tuned(2000 - ahc_sa::time_reserve_ms, …)</code> と書いて 1900 ms です。</p>
+<h2 id="beam">ビームサーチ</h2>
+<p>beam.cpp の使い方です。1 層の流れ、問題ごとに書く部品、評価値と真の得点の分け方、hash、手数が決まらない問題、時間と幅、結果の読み方、任意の引数の順に説明します。</p>
+<h3 id="beam-flow">1 層の流れ</h3>
+<p>ビームサーチの 1 層は、generate、並べる、重複を除く、上位 width 個を apply、の順に進みます。</p>
+<ol><li><strong>今の層の盤面</strong> State が最大 width 個。最初の層は root 1 個。</li><li><strong>generate</strong> 親 1 個ごとに、打てる手ごとに <code>emit(評価値, 次の hash, 手)</code>。盤面はコピーしない。</li><li><strong>評価値で並べる</strong> <code>better</code>（既定は評価値が高い順）。</li><li><strong>同じ hash を除く</strong> <code>admit</code>（既定は <code>UniqueHash</code>）。同じ hash では先に来た＝評価値の高い方が残る。</li><li><strong>上位 width 個</strong> 重複を除いた候補の先頭 width 個を採る。</li><li><strong>親をコピーして apply</strong> 採った候補の親 State をコピーし、手をかけて次の層の盤面にする。</li><li><strong>次の層</strong> これを depth 回くりかえす。</li></ol>
+<p>最後の層（<code>turn == depth</code>）の 1 位の評価値が <code>final_rank</code>、そこまでの手順が <code>final_trace</code> になります。</p>
+<ul><li>盤面をコピーするのは採られた候補だけです（<code>stats.copied</code>）。<code>generate</code> の中でコピーしないのが、このテンプレの速さの元です。</li><li><code>shortlist</code>（既定 3）は、候補の上位だけを先に切り出して調べる設定です。既定の重複除去（<code>UniqueHash</code>）では 0 かどうかだけが効き、<code>admit</code> を替えたときは <code>shortlist</code> × 幅 個を先に整列します。速くなるだけで、選ばれる盤面は同じです（評価値が同点の候補があると、どれが残るかは変わりえます）。</li><li>既定の重複除去（<code>UniqueHash</code>）では、幅 1 のとき評価値が最良の候補 1 つをそのまま採ります（1 つしか採らないので重複を調べる必要がありません）。<code>admit</code> を替えたときは、幅 1 でも <code>admit</code> を通ります。</li><li>ある層で候補が 0 個になると、探索はそこで止まります（<a href="#beam-end">手数が決まっていない問題</a>）。期限を過ぎると <code>timed_out</code> で止まります（<a href="#beam-time">時間と幅</a>）。</li><li>評価値は同じ層の候補を並べるためだけの値です。最後の層でだけ真の得点と一致している必要があります（<a href="#beam-rank">評価値と真の得点は別物</a>）。</li></ul>
+<h3 id="beam-parts">問題ごとに書く 4 つ：State、Move、generate、apply</h3>
+<p><code>generate</code> は State を読むだけ、<code>apply</code> は State を書くだけ、と分けておくと間違えにくくなります。同じ手の情報が両方に要るときは <code>Move</code> に入れて渡します。</p>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">State</div><p><strong>形</strong> <code>struct State { …; Hash hash = 0; }</code></p><p><strong>責任</strong> 1 つの盤面。次の手を打つのに要るものと hash。得点が打った順番で決まるときは、ここまでの真の得点も持つ。</p><p><strong>注意</strong> 親からコピーされるので軽くし、コピーできる型にする（<code>unique_ptr</code> を持つとコンパイルエラー）。大きな配列を持つとコピーが時間を食う（<a href="#beam-time">時間と幅</a>）。</p></div><div class="mb-card"><div class="mb-card-title">Move</div><p><strong>形</strong> <code>struct Move { … };</code></p><p><strong>責任</strong> 1 手の情報。apply で盤面を作り直すのに要るものと、出力に要るもの。State に真の得点を持たせたときは、この手を打った後の真の得点も入れる。</p><p><strong>注意</strong> <code>const</code> メンバーを持てない（代入できないので、並べ替えのところでエラーになる）。<code>Move{…}</code> の波かっこで整数型を縮めると、g++ では警告だけで値が欠ける。</p></div><div class="mb-card"><div class="mb-card-title">generate</div><p><strong>形</strong> <code>[&amp;](State const&amp; s, int turn, int trace, auto emit)</code></p><p><strong>責任</strong> <code>s</code> から打てる手ごとに <code>emit(評価値, 次の hash, Move{…})</code> を呼ぶ。</p><p><strong>注意</strong> <code>turn</code> は 1 から depth（最後の層が <code>turn == depth</code>、0 始まりの配列は <code>input[turn - 1]</code>）。<code>trace</code> は途中解を残すときだけ使うが、引数としては 4 つとも書く。盤面をコピーしない。評価値の型は <code>search&lt;Move, double&gt;</code> の <code>double</code> に変換される（<code>int</code> にすると小数が切り捨てられる）。</p></div><div class="mb-card"><div class="mb-card-title">apply</div><p><strong>形</strong> <code>[&amp;](State&amp; s, int turn, auto const&amp; c)</code></p><p><strong>責任</strong> <code>s</code> は親のコピー。<code>c.move</code> の手をかけ、盤面、<code>s.hash = c.hash</code>、真の得点（持たせたとき）を全部更新する。</p><p><strong>注意</strong> <code>c</code> が持つのは <code>c.rank</code>（評価値）、<code>c.hash</code>、<code>c.parent</code>、<code>c.move</code> だけ。真の得点は <code>c.move</code> に入れておかないと写せない。<code>s.score = c.rank</code> と写してよいのは、評価値に見積もりを足していないときだけ（<a href="#beam-rank">評価値と真の得点は別物</a>）。<code>State const&amp;</code> と書くとコンパイルエラー。</p></div></div>
+<h3 id="beam-call">呼び方：search を run に包み、try_widths で幅 1 と幅 WIDTH を回す</h3>
+<p>完全な骨組みです。問題の中身は数直線を歩くだけの作り物で、形だけを見てください。実際の問題は <a href="#beam-example">AHC002 の例</a>に書いています。</p>
+<details class="mb-more"><summary>骨組みの全体を見る</summary>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre data-file="beam_skeleton.cpp"><code class="language-cpp">// ビームの骨組み。数直線 0..L-1 の上を T 手動き、移ったマスの得点を毎回足す（問題の中身は何でもよい）。
+// 入力　L T、続いて L 個の得点（L &gt;= 2）。出力は L（左）と R（右）の T 文字。
+// 手元で動かす　g++ -std=c++20 -O2 beam_skeleton.cpp &amp;&amp; printf '5 4\n3 1 4 1 5\n' | ./a.out
+// 提出するときは、下の #include の行を beam.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_skeleton.cpp -o main.cpp でもよい）。
+#include "../beam.cpp"
+
+namespace {
+using namespace ahc_beam;
+struct State { int pos = 0; long long score = 0; Hash hash = 0; };
+struct Move { int dir; long long score; }; // dir は 0 が左、1 が右
+}
+
+int main() {
+    Timer timer; // 入力を読む前に作る
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int L, T;
+    std::cin &gt;&gt; L &gt;&gt; T;
+    std::vector&lt;int&gt; point(L);
+    for (int&amp; x : point) std::cin &gt;&gt; x;
+
+    Rng rng;
+    Zobrist z(L, 1, rng); // 種類は 1 つ（今いるマス）
+    State root;           // 最初の盤面。hash も子と同じ作り方で作る
+    root.score = point[0];
+    root.hash = z.at(0, 0);
+
+    auto generate = [&amp;](State const&amp; s, int turn, int trace, auto emit) {
+        (void)turn; (void)trace;
+        for (int d = 0; d &lt; 2; ++d) {
+            int v = s.pos + (d ? 1 : -1);
+            if (v &lt; 0 || v &gt;= L) continue;
+            long long score = s.score + point[v];            // 真の得点
+            Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0); // 差分で作る
+            emit(double(score), hash, Move{d, score});        // 評価値、次の hash、手
+        }
+    };
+    auto apply = [&amp;](State&amp; s, int turn, auto const&amp; c) {
+        (void)turn;
+        s.pos += c.move.dir ? 1 : -1;
+        s.score = c.move.score;
+        s.hash = c.hash;
+    };
+
+    std::string answer; // 予備解（探索の前に用意する）。右、左と往復する
+    if (L &gt;= 2) for (int t = 0; t &lt; T; ++t) answer += "RL"[t % 2];
+    Options opt{.depth = T, .deadline = timer.deadline()};
+    auto run = [&amp;](int width) { opt.width = width; return search&lt;Move, double&gt;(root, opt, generate, apply); };
+    auto best = try_widths({1, positive_param("WIDTH", 100)}, run);
+    if (best.passes &gt; 0) { // 1 回でも完走したときだけ使う
+        answer.clear();
+        for (auto const&amp; m : best.path) answer += "LR"[m.dir];
+    }
+    std::cout &lt;&lt; answer &lt;&lt; '\n';
+}
+</code></pre></div>
+</details>
+<ul><li><code>Timer</code> を最初に作り、入力を読み、<code>root</code> を作る。<code>root.hash</code> も子と同じ作り方にする。</li><li><code>generate</code> と <code>apply</code> を書く。名前は <code>search</code> に渡すときの名前と同じにする。</li><li>予備解を探索の前に用意する。<code>best.passes == 0</code>（どの幅も完走しない）のときに出す。</li><li><code>Options</code> を作り、<code>run(width)</code> で <code>search&lt;Move, double&gt;(root, opt, generate, apply)</code> を呼ぶ。</li><li><code>try_widths({1, positive_param("WIDTH", 100)}, run)</code> で幅 1、幅 WIDTH の順に回す。<code>best.passes &gt; 0</code> を確かめてから <code>best.path</code>（最初の手から順に並んだ手）を出力に直す。</li></ul>
+<h3 id="beam-options">Options</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title"><code>depth</code></div><p><strong>既定値</strong> 100</p><p>層の数（generate を呼ぶ層の数）。手数の上限にする。</p></div><div class="mb-card"><div class="mb-card-title"><code>width</code></div><p><strong>既定値</strong> 500</p><p>各層に残す盤面の数。run の中で幅ごとに入れ替える。</p></div><div class="mb-card"><div class="mb-card-title"><code>deadline</code></div><p><strong>既定値</strong> <code>time_point::max()</code></p><p>期限。<code>timer.deadline()</code> を必ず渡す（既定のままだと期限がない）。過ぎると <code>timed_out</code> で返る。</p></div><div class="mb-card"><div class="mb-card-title"><code>finish_margin</code></div><p><strong>既定値</strong> 20 ms</p><p>期限まで残りこれ以下になったら幅 1 に絞って最後の層まで進める。止めるには <code>std::chrono::milliseconds(0)</code>（<code>0</code> とだけ書くとコンパイルエラー）。</p></div><div class="mb-card"><div class="mb-card-title"><code>shortlist</code></div><p><strong>既定値</strong> 3</p><p>候補の上位を先に切り出す設定。0 にすると切り出しをせず全候補を調べる。選ばれる盤面は同じ（同点の扱いだけ変わりうる）。</p></div></div>
+<p>designated initializer はこの順（<code>depth</code>、<code>width</code>、<code>deadline</code>、<code>finish_margin</code>、<code>shortlist</code>）に書きます。使わないフィールドを飛ばすのは構いません（<code>.depth = 40, .deadline = timer.deadline()</code>）。順番を入れ替えるとコンパイルエラーです。</p>
+<h3 id="beam-types">型引数</h3>
+<p><code>search&lt;Move, double&gt;</code> の <code>Move</code> と評価値の型 <code>double</code> は省けません。<code>generate</code> と <code>apply</code> は <code>auto</code> を使うラムダなので、型を引数から決められないためです。評価値を <code>int</code> にするなら <code>search&lt;Move, int&gt;</code> で、小数の評価値を emit すると切り捨てられます（警告は出ません）。<code>try_widths</code> の型引数は、<code>run</code> の戻り値から決まるので省けます。書くなら <code>search</code> と同じ型にします。</p>
+<h3 id="beam-rank">評価値と真の得点は別物：探索が見るのは評価値だけ</h3>
+<div class="mb-card"><div class="mb-card-label">要点</div><p>テンプレの探索が見るのは、<code>emit</code> の第 1 引数の評価値だけです。盤面の真の得点（出力の得点）はテンプレの外にあり、自分で State に持たせます。<strong>2 つが一致していなければならないのは最後の層だけです。</strong></p></div>
+<p>最後の層の 1 位の評価値が <code>final_rank</code> になり、<code>try_widths</code> が幅どうしの <code>final_rank</code> を比べて <code>best.best_rank</code> を決めます。ここに真の得点が入っていないと、幅の選び方も最後の 1 本の選び方も真の得点でなくなります。</p>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">評価値</div><p><strong>置き場所</strong> <code>emit</code> の第 1 引数。<code>Candidate::rank</code>。</p><p><strong>使い道</strong> 同じ層の候補を並べて上位 width 個を選ぶ。最後の層だけ、幅どうしの比較（<code>best_rank</code>）に使われる。</p><p><strong>子への渡し方</strong> 渡さない。候補ごとに <code>generate</code> で一から計算する。</p></div><div class="mb-card"><div class="mb-card-title">真の得点</div><p><strong>置き場所</strong> 自分で作る State のフィールド。Move にも「打った後の値」として入れる。</p><p><strong>使い道</strong> 答えの得点。State に持たせ、最後の層の評価値にする。</p><p><strong>子への渡し方</strong> <code>generate</code> で「親の真の得点 ＋ この手の増分」を計算して Move に入れ、<code>apply</code> で <code>s.score = c.move.score</code> と写す。</p></div></div>
+<h3 id="beam-rank-rules">テンプレのコメントにある規則</h3>
+<ul><li>評価値 ＝ 真の得点 ＋ 残りの見積もり。候補ごとに一から計算し、親の評価値（<code>c.rank</code>）には足し込みません。親の評価値には親の見積もりが入っていて、見積もりが層の数だけ積み重なります。</li><li>真の得点を State に持たせるのは、得点が打った順番で決まり、今の盤面から計算し直せない（または重い）ときです。今の盤面だけで決まり安く計算できるもの（残りの数、目標までの距離）は持たせません。</li><li><code>s.score = c.rank</code> と写してよいのは、評価値に見積もりを足していないときだけです。</li><li>最後の層（<code>turn == depth</code>）では見積もりを足さず、評価値を真の得点にします。</li><li>最小化する問題は評価値を −費用にします（beam_goal.cpp は <code>-(ここまでの手数 + 残りの見積もり)</code>）。</li></ul>
+<h3 id="beam-rank-grid">beam_grid.cpp の該当行</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// 評価値は層ごとに一から計算する。途中の層では「得点 + 出口の数 × W1」、最後の層では真の得点。
+int exits = 0;
+for (int e = 0; e &lt; 4; ++e) {
+    int nr = r+dr[e], nc = c+dc[e];
+    if (nr &gt;= 0 &amp;&amp; nr &lt; h &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; w &amp;&amp; !s.visited[nr*w+nc]) ++exits;
+}
+emit(score + (turn == steps ? 0 : weight * exits), hash, GridMove{d, v, score});
+auto apply = [](GridState&amp; s, int, Candidate&lt;GridMove,double&gt; const&amp; c) {
+    s.pos = c.move.pos; s.score = c.move.score; s.hash = c.hash; s.visited.set(s.pos);
+};</code></pre></div>
+<ul><li><code>score</code> は真の得点です。<code>Move</code> の <code>score</code> に入れて、<code>apply</code> で <code>s.score = c.move.score</code> と写します。<code>c.rank</code> ではありません（<code>c.rank</code> には出口の数 × <code>weight</code> が混ざっています）。</li><li>見積もり（出口の数）は <code>turn == steps</code>、つまり最後の層で 0 になります。だから最後の層の評価値は真の得点で、<code>main</code> の最後で <code>*best.best_rank &gt; fallback</code> と予備解の得点を比べられます。</li></ul>
+<h3 id="beam-rank-mix">混ぜると何が起きるか</h3>
+<p>(a) は実際に起きた間違いです。(b) はテンプレのコメントが注意している間違いです。</p>
+<p><strong>(a) 探索のための罰を、真の得点に混ぜる。</strong> AHC002 で「まっすぐ進んだら W1 × 10 を引く」罰を入れた例です。罰は探索で曲がる道を有利にするための値で、道の得点ではありません。悪い例では罰を Move に入れ、State の真の得点にも写しています。良い例は、罰を評価値だけに入れ、真の得点は別に持ちます。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre class="mb-diff"><code class="nohighlight"><span class="del">long long score = s.score + point[v] - (d == s.prev ? (long long)penalty : 0); // 罰が真の得点に入る</span>
+<span class="del">emit(double(score), s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0), PathMove{d, score});</span>
+<span class="add">long long score = s.score + point[v];                  // 真の得点。罰は入れない</span>
+<span class="add">int straight = s.straight + (d == s.prev ? 1 : 0);     // 罰の元は別に持つ</span>
+<span class="add">double rank = turn == depth ? double(score) : score - penalty * straight; // 最後の層は真の得点</span>
+<span class="add">emit(rank, s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0), PathMove{d, score});</span>
+<span class="ctx">// apply の中</span>
+<span class="del">s.pos += c.move.dir ? 1 : -1; s.prev = c.move.dir; s.score = c.move.score; s.hash = c.hash;</span>
+<span class="add">if (c.move.dir == s.prev) ++s.straight;</span>
+<span class="add">s.pos += c.move.dir ? 1 : -1; s.prev = c.move.dir;</span>
+<span class="add">s.score = c.move.score; // c.rank ではない</span>
+<span class="add">s.hash = c.hash;</span></code></pre></div>
+<p>悪い例では、最後の層の 1 位が「罰を引いた得点」で選ばれ、<code>best_rank</code> も罰込みの値になります。罰の多い道ほど、真の得点が高くても不利に扱われます。良い例は、罰の元（<code>straight</code>）を別のフィールドに持ち、最後の層（<code>turn == depth</code>）だけ評価値を真の得点にします。罰は途中の層でだけ効きます。</p>
+<p>AHC002 で実測すると、探索の動きは同じにして最後の 1 本の選び方だけを真の得点に直した版は、公式入力 100 ケース中 85 ケースで点が上がり、15 ケースは同じで、下がったケースはありませんでした。平均は +212 点、最大で +1003 点です（条件は WIDTH 842、W1 9.2486、罰はまっすぐ進むたびに W1 × 10 をためる）。</p>
+<p><strong>(b) 評価値を State に写し、次の層で足していく。</strong> 見積もりが層ごとに重ねて足されます。悪い例の <code>s.rank</code> には親の見積もり <code>estimate</code> が入っていて、<code>emit</code> するたびにそれに足されます。良い例は、真の得点を持ち、評価値を毎回一から作ります。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre class="mb-diff"><code class="nohighlight"><span class="del">emit(s.rank + point[v] + estimate(v), s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0), PathMove{d}); // 親の見積もりが残る</span>
+<span class="del">s.pos += c.move.dir ? 1 : -1; s.rank = c.rank; s.hash = c.hash;</span>
+<span class="add">long long score = s.score + point[v];</span>
+<span class="add">emit(turn == depth ? double(score) : score + estimate(v), s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0), PathMove{d, score});</span>
+<span class="add">s.pos += c.move.dir ? 1 : -1; s.score = c.move.score; s.hash = c.hash;</span></code></pre></div>
+<p>層が進むほど見積もりが何重にもなり、悪い例の最後の層の評価値は真の得点と無関係な大きさになります（確かめ用の数直線の問題で、悪い例の最後の層の評価値は 465、良い例は真の得点の 310）。</p>
+<h3 id="beam-hash">hash：未来を決めるものだけから作り、root と子で同じ作り方にする</h3>
+<div class="mb-card"><div class="mb-card-label">要点</div><p><code>hash</code> が同じ盤面は同じ盤面とみなされ、評価値の高い方だけが残ります。hash に入れるのは、今後打てる手と得点の増え方を決めるものだけです。root の hash も子と同じ作り方にします。</p></div>
+<h3 id="beam-hash-zobrist">Zobrist hash の使い方</h3>
+<p><code>Zobrist z(cells, kinds, rng)</code> は、マス × 種類ごとの乱数表です。盤面の hash は「ある（マス, 種類）の <code>z.at(cell, kind)</code> を全部 XOR したもの」で、ある物が加わったら XOR し、外れたら同じ値をもう一度 XOR します（同じ値を 2 回 XOR すると消えます）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// hash の乱数表。種類 0 は「今いるマス」（cell はマス番号）、種類 1 は「通ったタイル」（cell はタイル番号）。
+Rng rng;
+Zobrist z(N * N, 2, rng);
+PathState root;
+root.pos = si * N + sj;
+root.score = point[root.pos];
+root.passed.set(tile[root.pos]); // 最初のマスのタイルも通った扱いにする
+root.hash = z.at(root.pos, 0) ^ z.at(tile[root.pos], 1); // 子と同じ作り方
+Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(tile[v], 1);</code></pre></div>
+<ul><li>種類 0 は「今いるマス」で、<code>cell</code> はマス番号です。種類 1 は「通ったタイル」で、<code>cell</code> はタイル番号です。AHC002 のタイル番号は 0 以上 2500 未満なので <code>Zobrist(N * N, 2, rng)</code> に収まります。</li><li>動いた手は、元の位置の <code>z.at(s.pos, 0)</code> を消し、新しい位置の <code>z.at(v, 0)</code> を足し、新しく通ったタイルの <code>z.at(tile[v], 1)</code> を足します。</li><li>入れないもの：ここまでの得点、層の数、通った順番。同じ位置、同じタイルの集合なら先の手と得点の増え方は同じなので、得点が高い（評価値の高い）方だけ残せばよいからです。入れてしまうと、同じ盤面が別物になって重複除去が効きません。逆に、入れ足りないと別の盤面を消してしまいます。</li><li>beam_ahc002_penalty.cpp は罰のために直前の向きを持ちますが、hash には入れていません。向きが違うだけの盤面は同じ盤面として扱う近似です。</li></ul>
+<h3 id="beam-hash-root">root と子で作り方が違う</h3>
+<p>実際にあった間違いは 2 つです。1 つは、元の位置の値を消し忘れること。もう 1 つは、種類 1 に root ではタイル番号、子ではマス番号を使ったことです。どちらも hash が盤面と食い違い、重複除去が誤った盤面を消します。悪い例の 1 行目は元の位置の <code>z.at(s.pos, 0)</code> がなく、2 行目は種類 1 に <code>v</code>（マス番号）を使っています。良い例は、root と子で同じ種類・同じ cell の意味にそろえます。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre class="mb-diff"><code class="nohighlight"><span class="del">Hash hash = s.hash ^ z.at(v, 0) ^ z.at(tile[v], 1); // 元の位置の値を消し忘れた</span>
+<span class="del">Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(v, 1); // 種類 1 にマス番号を使った</span>
+<span class="add">root.hash = z.at(root.pos, 0) ^ z.at(tile[root.pos], 1); // 子と同じ作り方</span>
+<span class="add">Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(tile[v], 1);</span></code></pre></div>
+<h3 id="beam-hash-const">hash が定数だと幅 1 と同じになる</h3>
+<p>hash を仮に全部 0 にすると、すべての候補が同じ盤面になり、各層に 1 個しか残りません。AHC002 の 1 番目の入力で WIDTH 100 にして hash を 0 にすると、<code>stats.copied</code> は 2500（層の数と同じ）になり、幅 1 の探索と同じです。正しい hash では 249306 でした。<code>copied</code> を層の数で割った値が幅よりずっと小さいときは、hash を疑います。</p>
+<h3 id="beam-hash-nodup">重複を除かない</h3>
+<p>同じ盤面でも別の候補として残したいときは、<code>admit</code> に常に <code>true</code> を返す関数を渡します（<code>better</code> を先に渡す必要があります）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto run = [&amp;](int width) { opt.width = width; return search&lt;PathMove, double&gt;(root, opt, generate, apply, HigherRank{}, [](int, auto const&amp;) { return true; }); };</code></pre></div>
+<h3 id="beam-hash-debug">デバッグ：hash を盤面から計算し直して照合する</h3>
+<p><code>apply</code> の最後で、盤面から hash をすべて計算し直し、<code>c.hash</code> と等しいことを <code>assert</code> で確かめます。上の 2 つの間違いは、どちらも最初の <code>apply</code> で止まります（確かめ終わったら消します。毎回盤面を全部見るので遅くなります）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// デバッグ用。盤面から hash を全部計算し直す。
+auto full_hash = [&amp;](PathState const&amp; s) {
+    Hash x = z.at(s.pos, 0);
+    for (int t = 0; t &lt; N * N; ++t) if (s.passed[t]) x ^= z.at(t, 1);
+    return x;
+};
+auto apply = [&amp;](PathState&amp; s, int, auto const&amp; c) {
+    if (c.move.dir == STOP) return; // 盤面も hash も親のまま
+    s.pos = c.move.pos;
+    s.score = c.move.score;
+    s.hash = c.hash;
+    s.passed.set(tile[s.pos]);
+    assert(s.hash == full_hash(s)); // 確かめ終わったら消してよい（毎回盤面を全部見るので遅い）
+};</code></pre></div>
+<h3 id="beam-end">手数が決まらない問題：depth を決め打ちすると答えが空になる</h3>
+<div class="mb-card"><div class="mb-card-label">要点</div><p>打てる手が depth より前に尽きた探索は、完走扱いになりません。<code>try_widths</code> はそれを数えず、<code>passes == 0</code>、<code>best.path</code> は空です。「何もしない手」を出すか、途中の盤面の最良を保存して答えにします。</p></div>
+<h3 id="beam-end-what">何が起きるか</h3>
+<p>ある層で候補が 0 個になると、<code>search</code> はそこで返ります（<code>complete</code> も <code>timed_out</code> も false）。<code>try_widths</code> は <code>complete</code> でない回を数えないので、<code>best.passes</code> は 0、<code>best.path</code> は空、<code>best.best_rank</code> は値なしです（<code>*best.best_rank</code> は未定義動作なので、<code>passes &gt; 0</code> を確かめてから使います）。</p>
+<p>AHC002（同じタイルを 2 度踏まず、通るマスの得点を集める。手数は決まっていない）で <code>depth = N * N</code> とし、何もしない手を作らずに探索すると、公式入力 100 ケースすべてで <code>passes == 0</code> になり、予備解がなければ出力は 100 ケースとも空になりました（<code>g++ -O2</code>、WIDTH 1000）。たとえば 0000 番では、幅 1 は 63 層目、幅 1000 は 232 層目で候補が尽きました。</p>
+<h3 id="beam-end-stay">直し方 1：何もしない手</h3>
+<p>止まった盤面が、最後の層まで残るようにします。止まった盤面は何もしない手を 1 つ <code>emit</code> します。評価値は真の得点、hash は親のままです。<code>apply</code> はその手を見分けて何もしません。restore した手順にも何もしない手が残るので、出力の前に除きます。beam_goal.cpp もこの形です（目標を全部踏んだ盤面が <code>STAY</code> を出す）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// 行き止まり。何もしない手で最後の層まで残す。評価値は真の得点、hash は親のまま。
+if (!moved) emit(double(s.score), s.hash, PathMove{STOP, s.pos, s.score});
+if (c.move.dir == STOP) return; // 盤面も hash も親のまま
+for (auto const&amp; m : best.path) if (m.dir != STOP) answer += "UDLR"[m.dir];</code></pre></div>
+<ul><li>一般には、どの盤面からも「ここで止める手」を出します。AHC002 のように、止まって得をしない問題（通るマスの得点が減らない）では、行き止まりのときだけで足ります。</li><li>評価値に見積もりを使うときは、見積もりを終わるまで正にします。終わった盤面（評価値は真の得点）が、終わっていない盤面より最後の層で低くなる事態を避け、終わっていない盤面が最後の層で 1 位にならないようにするためです（beam_goal.cpp の <code>W1</code>）。</li><li>止まった盤面は、残りの層ごとにコピーされます。<code>depth</code> が実際の手数よりずっと大きいと、その分が時間になります。AHC002 の 0000 番（WIDTH 1000）では、<code>depth = N * N</code> で <code>stats.parents</code> が 2486973 でした。</li></ul>
+<h3 id="beam-end-save">直し方 2：途中の盤面の最良を保存する</h3>
+<p>止まった盤面を残さず、<code>generate</code> の中で「真の得点が最良の盤面」を覚えておきます。覚えるのは、その盤面の親の <code>trace</code>（第 3 引数）と、親から打った最後の手です。答えは <code>restore(trace)</code> の末尾に最後の手を足したものです。<code>try_widths</code> は各回の結果を捨てるので、<code>restore</code> は <code>run</code> の中で行います。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// これまでに見た中で真の得点が最良の盤面。trace は親の盤面、last は親から打った最後の手。
+struct Saved { long long score = -1; int trace = 0; PathMove last{}; };
+Saved saved;
+constexpr int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+auto generate = [&amp;](PathState const&amp; s, int, int trace, auto emit) {
+    for (int d = 0; d &lt; 4; ++d) {
+        int r = s.pos / N + dr[d], c = s.pos % N + dc[d];
+        if (r &lt; 0 || r &gt;= N || c &lt; 0 || c &gt;= N) continue;
+        int v = r * N + c;
+        if (s.passed[tile[v]]) continue;
+        long long score = s.score + point[v];
+        Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(tile[v], 1);
+        PathMove move{d, v, score};
+        if (score &gt; saved.score) saved = {score, trace, move};
+        emit(double(score), hash, move);
+    }
+};
+
+std::string answer;
+long long answer_score = root.score; // 0 手の答え
+Options opt{.depth = N * N, .deadline = timer.deadline()};
+auto run = [&amp;](int width) {
+    saved = Saved{};
+    opt.width = width;
+    auto r = search&lt;PathMove, double&gt;(root, opt, generate, apply);
+    if (saved.score &gt; answer_score) { // restore は search の結果の history を使うので、ここで行う
+        auto path = r.restore(saved.trace);
+        path.push_back(saved.last);
+        answer.clear();
+        for (auto const&amp; m : path) answer += "UDLR"[m.dir];
+        answer_score = saved.score;
+    }
+    return r;
+};
+try_widths({1, positive_param("WIDTH", 1000)}, run);</code></pre></div>
+<ul><li><code>Saved</code> は幅ごとに作り直します（<code>run</code> の最初で <code>saved = Saved{}</code>）。<code>restore</code> が使う <code>history</code> は、その回の <code>search</code> の結果にしかないからです。</li><li>候補が尽きて <code>search</code> が途中で返っても、<code>r.restore(saved.trace)</code> は使えます。期限切れで返った回でも使えます。</li><li><code>try_widths</code> の戻り値は使いません。幅を順に回す役だけです。</li></ul>
+<p>同じ AHC002 で、この版（beam_ahc002_trace.cpp。下に全体を載せます）と何もしない手の版（beam_ahc002.cpp）を、WIDTH 1000、公式入力 100 ケース、4 プロセス並列で比べると、平均点は 23193 と 22943、平均時間は 0.06 秒と 0.30 秒でした。0000 番の <code>stats.parents</code> は 209993 と 2486973 です。</p>
+<details class="mb-more"><summary>beam_ahc002_trace.cpp の全体を見る</summary>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre data-file="beam_ahc002_trace.cpp"><code class="language-cpp">// AHC002 の例 3　何もしない手を使わず、途中の盤面のうち真の得点が最良のものを保存して答えにする。
+// 入力　si sj、続いて 50 行のタイル番号、50 行の得点（公式ツールの in/0000.txt など）。出力は UDLR の文字列。
+// 手元で動かす　g++ -std=c++20 -O2 beam_ahc002_trace.cpp &amp;&amp; ./a.out &lt; 0000.txt
+// 提出するときは、下の #include の行を beam.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_ahc002_trace.cpp -o main.cpp でもよい）。
+#include "../beam.cpp"
+
+namespace {
+using namespace ahc_beam;
+constexpr int N = 50;
+struct PathState { int pos = 0; long long score = 0; Hash hash = 0; std::bitset&lt;N * N&gt; passed; };
+struct PathMove { int dir, pos; long long score; };
+}
+
+int main() {
+    Timer timer;
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int si, sj;
+    std::cin &gt;&gt; si &gt;&gt; sj;
+    std::vector&lt;int&gt; tile(N * N), point(N * N);
+    for (int&amp; x : tile) std::cin &gt;&gt; x;
+    for (int&amp; x : point) std::cin &gt;&gt; x;
+    Rng rng;
+    Zobrist z(N * N, 2, rng);
+    PathState root;
+    root.pos = si * N + sj;
+    root.score = point[root.pos];
+    root.passed.set(tile[root.pos]);
+    root.hash = z.at(root.pos, 0) ^ z.at(tile[root.pos], 1);
+
+    // これまでに見た中で真の得点が最良の盤面。trace は親の盤面、last は親から打った最後の手。
+    struct Saved { long long score = -1; int trace = 0; PathMove last{}; };
+    Saved saved;
+    constexpr int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+    auto generate = [&amp;](PathState const&amp; s, int, int trace, auto emit) {
+        for (int d = 0; d &lt; 4; ++d) {
+            int r = s.pos / N + dr[d], c = s.pos % N + dc[d];
+            if (r &lt; 0 || r &gt;= N || c &lt; 0 || c &gt;= N) continue;
+            int v = r * N + c;
+            if (s.passed[tile[v]]) continue;
+            long long score = s.score + point[v];
+            Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(tile[v], 1);
+            PathMove move{d, v, score};
+            if (score &gt; saved.score) saved = {score, trace, move};
+            emit(double(score), hash, move);
+        }
+    };
+    auto apply = [&amp;](PathState&amp; s, int, auto const&amp; c) {
+        s.pos = c.move.pos; s.score = c.move.score; s.hash = c.hash; s.passed.set(tile[s.pos]);
+    };
+
+    std::string answer;
+    long long answer_score = root.score; // 0 手の答え
+    Options opt{.depth = N * N, .deadline = timer.deadline()};
+    auto run = [&amp;](int width) {
+        saved = Saved{};
+        opt.width = width;
+        auto r = search&lt;PathMove, double&gt;(root, opt, generate, apply);
+        if (saved.score &gt; answer_score) { // restore は search の結果の history を使うので、ここで行う
+            auto path = r.restore(saved.trace);
+            path.push_back(saved.last);
+            answer.clear();
+            for (auto const&amp; m : path) answer += "UDLR"[m.dir];
+            answer_score = saved.score;
+        }
+        return r;
+    };
+    try_widths({1, positive_param("WIDTH", 1000)}, run);
+    std::cout &lt;&lt; answer &lt;&lt; '\n';
+    if (param("STATS", 0)) std::cerr &lt;&lt; "score=" &lt;&lt; answer_score &lt;&lt; '\n';
+}
+</code></pre></div>
+</details>
+<h3 id="beam-end-depth">depth は手数の上限にする</h3>
+<p>どちらの直し方でも、<code>depth</code> は実際に打てる手数の上限にします。AHC002 では、通れるタイルの数を M として M − 1 が上限です（1 手ごとに新しいタイルに入るため）。beam_ahc002_penalty.cpp の <code>depth</code> を <code>N * N</code> から M − 1 にすると、点は同じ（平均 24036.7）で、平均時間は 0.31 秒から 0.17 秒になりました（WIDTH 1000、4 プロセス並列）。</p>
+<h3 id="beam-time">時間と幅：幅 1 を先に回して答えを残し、期限に間に合う幅を選ぶ</h3>
+<h3 id="beam-time-widths">try_widths の動き</h3>
+<ul><li>幅を書いた順に <code>run</code> を呼び、完走した回のうち <code>final_rank</code> が最良のものの手順を残します。先頭を幅 1 にしておくと、広い幅が時間切れになっても幅 1 の答えが残ります。</li><li><code>timed_out</code> の回は捨てて、そこで打ち切ります（それより後の幅は回しません）。</li><li>候補が尽きて完走しなかった回は数えず、次の幅へ進みます（<code>passes</code> に入りません）。</li><li><code>finish_margin</code>（既定 20 ms）は、期限まで残りがこれ以下になったら幅 1 に絞り、最後の層まで進める仕組みです。残りの層を幅 1 で回すのに 20 ms より長くかかると間に合わず、<code>timed_out</code> になってその回は捨てられます。間に合う保証はありません。</li></ul>
+<h3 id="beam-time-deadline">期限の既定値と 3 秒の問題</h3>
+<p><code>timer.deadline()</code> の既定は <code>2000 - time_reserve_ms</code>、つまり 1860 ms で、環境変数 <code>P_TL</code> で上書きできます（<code>P_TL</code> の値がそのまま期限になり、余裕は引かれません）。引数を渡した <code>deadline(ms)</code> は、その値をそのまま使います。<code>P_TL</code> も効かないので、制限が 3 秒の問題では <code>param</code> を通します。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">Options opt{.depth = T, .deadline = timer.deadline(param("TL", 3000 - time_reserve_ms))};</code></pre></div>
+<p>ビームの後に別の探索をするなら、<code>deadline(1000)</code> のように途中までの時刻を渡します（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_then_climb.cpp">beam_then_climb.cpp</a>）。</p>
+<h3 id="beam-time-copy">重い State はコピーが効く</h3>
+<p>採った候補の数だけ State がコピーされます。コピーしたバイト数はおよそ <code>stats.copied × sizeof(State)</code> です。beam_ahc002_penalty.cpp の 0000 番（WIDTH 1000、<code>depth = N * N</code>）では <code>copied</code> が 2487972、<code>sizeof(State)</code> が 352 で、約 0.88 GB になります。State に大きな配列や <code>vector</code> を持たせるときは、この数を見積もってから幅を決めます。</p>
+<h3 id="beam-time-measure">幅と時間の実測（AHC002）</h3>
+<p>公式入力 100 ケース、beam_ahc002_penalty.cpp（W1 9.2486）、g++ -O2、このコンテナで 4 プロセス並列、各 1 回です。WA はどれも 0 でした。</p>
+<table><thead><tr><th class="mb-rowlabel">WIDTH</th><th>平均点</th><th>最大時間</th></tr></thead><tbody><tr><td class="mb-rowlabel">1000</td><td>24036.7</td><td>0.39 秒</td></tr><tr><td class="mb-rowlabel">2000</td><td>25244.7</td><td>0.68 秒</td></tr><tr><td class="mb-rowlabel">4000</td><td>26424.1</td><td>1.45 秒</td></tr><tr><td class="mb-rowlabel">8000</td><td>26702.0</td><td>1.87 秒</td></tr></tbody></table>
+<p>8000 は期限（1860 ms）いっぱいまで使い、最後は <code>finish_margin</code> で幅 1 に絞って最後の層まで進めています。CPU を 2 倍に混ませた（8 プロセス並列）ときも平均 26695.6 で、幅 1 の答えに戻ったケースはありませんでした。それでも、残りの層を <code>finish_margin</code> の 20 ms で回しきれないほど遅い環境では <code>timed_out</code> になり、幅 1 の答えに戻ります。AtCoder の実行環境とは速さが違うので、期限に余裕のある幅を選びます。</p>
+<h3 id="beam-result">結果の読み方：Result、WidthResults、Stats</h3>
+<h3 id="beam-result-search">search の戻り値 Result</h3>
+<ul><li><code>history</code>：採られた候補の履歴（<code>parent</code> と手）。根の trace は 0 で、正の trace は <code>history[trace - 1]</code> を指す。通常は直接使わない。</li><li><code>final_trace</code>：最後に盤面が残った層の 1 位を指す trace。<code>restore(final_trace)</code> で手順が出る。</li><li><code>depth_reached</code>：最後に盤面が残った層の番号。完走したら <code>depth</code>。</li><li><code>final_rank</code>：その層の 1 位の評価値（<code>std::optional</code>）。最後の層では評価値を真の得点にしておく約束なので、完走すれば真の得点になる（<a href="#beam-rank">評価値と真の得点</a>）。<code>depth</code> が 0 のときは空。</li><li><code>complete</code>：<code>depth</code> 層をすべて回った。</li><li><code>timed_out</code>：期限で打ち切った。<code>final_trace</code> は途中の層までの手なので、そのまま出すと不完全な答えになる。</li><li><code>complete</code> も <code>timed_out</code> も false：ある層で候補が 0 個になった（<code>admit</code> が全部はじいた場合も）。<code>final_trace</code> はその直前の層の 1 位。</li><li><code>stats</code>：下の Stats。</li><li><code>restore(trace)</code>：<code>trace</code> の盤面まで打った手を、最初の手から順に返す。</li></ul>
+<h3 id="beam-result-widths">try_widths の戻り値 WidthResults</h3>
+<ul><li><code>path</code>：完走した回のうち最良のものの手順（最初の手から順）。完走がないと空。</li><li><code>first_rank</code>：最初に完走した回の <code>final_rank</code>。幅 1 を先に回したなら、幅 1 の評価値。</li><li><code>best_rank</code>：最良の <code>final_rank</code>。完走がないと空。</li><li><code>best_width</code>：<code>best_rank</code> を出した幅。同じ評価値なら先に回した幅。</li><li><code>passes</code>：完走した回の数。0 なら使える答えがない。</li><li><code>stats</code>：回したすべての幅の合計。</li></ul>
+<h3 id="beam-result-stats">Stats</h3>
+<table><thead><tr><th class="mb-rowlabel">フィールド</th><th>数えるもの</th></tr></thead><tbody><tr><td class="mb-rowlabel"><code>parents</code></td><td><code>generate</code> を呼んだ回数（展開した盤面の数）。</td></tr><tr><td class="mb-rowlabel"><code>candidates</code></td><td><code>emit</code> された候補の数。</td></tr><tr><td class="mb-rowlabel"><code>copied</code></td><td>コピーして <code>apply</code> した盤面の数。</td></tr><tr><td class="mb-rowlabel"><code>duplicates</code></td><td><code>admit</code> ではじいた候補の数。既定では hash の重複で、上位から調べた範囲だけを数える。</td></tr></tbody></table>
+<p>見方の目安です。<code>candidates / parents</code> は 1 つの盤面から出る候補の平均です。<code>duplicates</code> は、上位から調べた範囲で重複として捨てた数なので、<code>duplicates / (copied + duplicates)</code> が重複だった割合です。同じ盤面に合流しやすい問題でこれが 0 のままなら、hash に入れすぎている（得点や通った順番を入れた）ことを疑います。<code>copied</code> を層の数で割ると、各層に実際に残った盤面の数です。幅よりずっと小さいなら、候補が足りないか、hash が定数になっています（<a href="#beam-hash">hash</a>）。<code>copied × sizeof(State)</code> は、コピーしたバイト数の見積もりです。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto const&amp; st = best.stats;
+std::cerr &lt;&lt; "parents=" &lt;&lt; st.parents &lt;&lt; " candidates=" &lt;&lt; st.candidates &lt;&lt; " copied=" &lt;&lt; st.copied &lt;&lt; " duplicates=" &lt;&lt; st.duplicates &lt;&lt; '\n';</code></pre></div>
+<h3 id="beam-extra">任意の引数：better、admit、project</h3>
+<p><code>search</code> の 5 番目からの引数です（<code>Better</code>、<code>Admit</code>、<code>Project</code> の順）。後ろだけを変えたいときも、前の引数は省けないので既定値を書きます（<code>HigherRank{}</code>、<code>UniqueHash{}</code>）。</p>
+<h3 id="beam-extra-better">better：候補の優先順</h3>
+<p>既定の <code>HigherRank</code> は評価値が高い方を先にします。最小化は、評価値を負にするのがいちばん簡単です（<code>emit(-費用, …)</code>）。そうすれば <code>better</code> も <code>try_widths</code> も既定のままで動きます。評価値を正の費用のまま使うなら、<code>better</code> を替えます。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// 費用が小さい方を先にする better（最小化）
+struct LowerRank { bool operator()(auto const&amp; a, auto const&amp; b) const { return a.rank &lt; b.rank; } };
+auto run2 = [&amp;](int width) { opt.width = width; return search&lt;Move, double&gt;(root, opt, generate, apply, LowerRank{}); };
+auto b2 = try_widths({1, 50}, run2, std::less&lt;&gt;{});</code></pre></div>
+<p><code>try_widths</code> の第 3 引数 <code>is_better</code>（既定 <code>std::greater&lt;&gt;</code>）は、幅どうしの <code>final_rank</code> を比べる関数で、<code>search</code> の <code>better</code> とは別です。<code>better</code> を替えたら <code>is_better</code> も揃えます（ソースでは、<code>best.best_rank</code> を更新する条件が <code>is_better(今回, これまで)</code> です）。確かめ用の問題（費用を最小化）で、<code>std::less&lt;&gt;{}</code> を付けなかった場合は幅 1 の費用 260 が選ばれ、付けた場合は幅 50 の費用 144 が選ばれました。</p>
+<h3 id="beam-extra-admit">admit：同じ層での採否</h3>
+<p>既定の <code>UniqueHash</code> は、同じ hash の候補を 1 つだけ残します。自分で書くときは <code>(int turn, auto const&amp; c)</code> を受け取って <code>bool</code> を返す関数にします。候補は <code>better</code> の順に並んでおり、先に来たものから渡されます。<code>true</code> を返した候補が採られます。重複を除かないなら常に <code>true</code> です。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto run3 = [&amp;](int width) {
+    opt.width = width;
+    return search&lt;Move, double&gt;(root, opt, generate_neg, apply, HigherRank{}, [](int, auto const&amp;) { return true; });
+};</code></pre></div>
+<p><code>EndpointDiversity&lt;K&gt;</code> は、同じ終点に異なる hash を K 個まで残す部品です（同じ hash は残しません）。終点は、候補から <code>[0, count)</code> の整数を返す関数で決めます。探索を呼ぶごとに <code>admission(...)</code> で判定関数を作り直します。判定関数は <code>EndpointDiversity</code> 自身を指すので、名前を付けたオブジェクトから作ります（<code>EndpointDiversity&lt;2&gt;(n).admission(...)</code> と一時オブジェクトに書くとコンパイルエラーです）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">EndpointDiversity&lt;2&gt; diversity(L);
+auto run4 = [&amp;](int width) {
+    opt.width = width;
+    auto admit = diversity.admission([](auto const&amp; c) { return c.move.dir; }); // 終点を [0, L) の整数にする（ここでは向き）
+    return search&lt;Move, double&gt;(root, opt, generate_neg, apply, HigherRank{}, admit);
+};
+auto b4 = try_widths({1, 50}, run4);</code></pre></div>
+<h3 id="beam-extra-project">project：履歴に残す行動を変える</h3>
+<p><code>Move</code> が大きいときに、履歴には向きだけを残します。<code>try_widths</code> の <code>Move</code>（<code>path</code> の要素の型）は <code>project</code> の戻り値の型になります。型引数を書くなら、<code>Move</code> ではなく戻り値の型です（<code>try_widths&lt;int, double&gt;</code>）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto run5 = [&amp;](int width) {
+    opt.width = width;
+    return search&lt;Move, double&gt;(root, opt, generate_neg, apply, HigherRank{}, UniqueHash{}, [](Move const&amp; m) { return m.dir; });
+};
+auto b5 = try_widths({1, 50}, run5);
+std::vector&lt;int&gt; dirs = b5.path;</code></pre></div>
+<h2 id="beam-trouble">ビームのエラーとチェックリスト</h2>
+<p>コンパイルエラーの早見と、動かす前に確かめることです。</p>
+<h3 id="beam-errors">コンパイルエラー早見表：最初のエラーを読む</h3>
+<div class="mb-card"><div class="mb-card-label">読み方</div><p>エラーは最初の 1 つだけを読みます。後ろの <code>no type named ‘type’ in ‘struct std::invoke_result&lt;main()::&lt;lambda(int)&gt;&amp;, int&gt;’</code> は、<code>search</code> の呼び出しが失敗して <code>run</code> の戻り値が決まらなくなった巻き添えで、最初のエラーを直せば消えます。</p></div>
+<p>g++ 13 で、acc の main.cpp に貼った形をコンパイルして取った文面です。長い型名は <code>…</code> で省き、<code>{anonymous}::</code> も省いています。<code>search</code> が失敗すると、<code>using namespace std;</code> のせいで <code>std::search</code> の候補が <code>note: candidate:</code> にたくさん並びますが、読まなくて構いません。</p>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘search&lt;GridMove, double&gt;(…, &lt;unresolved overloaded function type&gt;)’</code> ／ <code>couldn’t deduce template parameter ‘Apply’</code></div><p><strong>原因</strong> <code>apply</code> のラムダ名の打ち間違い。<code>std::apply</code> になっている。</p><p><strong>直し方</strong> 宣言と <code>search</code> に渡す名前を合わせる。</p></div><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘search&lt;GridMove&gt;(…)’</code> ／ <code>couldn’t deduce template parameter ‘Rank’</code></div><p><strong>原因</strong> 評価値の型を省いた。</p><p><strong>直し方</strong> <code>search&lt;Move, double&gt;</code> と書く。</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for ‘operator[]’ (operand types are ‘const char [5]’ and ‘const GridMove’)</code></div><p><strong>原因</strong> <code>"UDLR"[move]</code> と Move で添字を引いた。</p><p><strong>直し方</strong> <code>"UDLR"[move.dir]</code>。</p></div><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘search&lt;GridMove, double&gt;(Options&amp;, GridState&amp;, …)’</code></div><p><strong>原因</strong> 引数の順が違う。</p><p><strong>直し方</strong> <code>search&lt;Move, double&gt;(root, opt, generate, apply)</code> の順。</p></div><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘search&lt;GridMove, double&gt;(GridState&amp;, Options&amp;, &lt;lambda&gt;&amp;)’</code></div><p><strong>原因</strong> <code>apply</code> を渡し忘れた。</p><p><strong>直し方</strong> 4 つ渡す。</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for call to ‘(&lt;lambda(const GridState&amp;, int, auto)&gt;) (GridState&amp;, int&amp;, int&amp;, …)’</code></div><p><strong>原因</strong> <code>generate</code> の引数が 3 つ（<code>trace</code> がない）。</p><p><strong>直し方</strong> <code>[&amp;](State const&amp; s, int turn, int trace, auto emit)</code> と 4 つ書く。</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for call to ‘(&lt;lambda(GridState&amp;, int, const GridMove&amp;)&gt;) (GridState&amp;, int&amp;, const Candidate&lt;GridMove, double&gt;&amp;)’</code></div><p><strong>原因</strong> <code>apply</code> の第 3 引数が <code>Move</code>。候補（<code>Candidate</code>）が渡される。</p><p><strong>直し方</strong> <code>auto const&amp; c</code> と書き、手は <code>c.move</code> で読む。</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for call to ‘(&lt;lambda(GridState&amp;, const auto&amp;)&gt;) (GridState&amp;, int&amp;, const Candidate&lt;…&gt;&amp;)’</code></div><p><strong>原因</strong> <code>apply</code> に <code>turn</code> がない。</p><p><strong>直し方</strong> <code>[&amp;](State&amp; s, int turn, auto const&amp; c)</code>。</p></div><div class="mb-card"><div class="mb-card-title"><code>assignment of member ‘GridState::pos’ in read-only object</code></div><p><strong>原因</strong> <code>apply</code> の第 1 引数が <code>State const&amp;</code>。</p><p><strong>直し方</strong> <code>State&amp;</code> にする。</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for call to ‘(…&lt;lambda(double, ahc_beam::Hash, GridMove)&gt;) (GridMove, double, long unsigned int)’</code></div><p><strong>原因</strong> <code>emit</code> の引数の順が違う（評価値、hash、手の順）。</p><p><strong>直し方</strong> <code>emit(評価値, hash, Move{…})</code>。</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for call to ‘(…&lt;lambda(double, ahc_beam::Hash, GridMove)&gt;) (double, GridMove)’</code></div><p><strong>原因</strong> <code>emit</code> に hash がない。</p><p><strong>直し方</strong> 次の hash を第 2 引数に渡す。</p></div><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘swap(Candidate&lt;GridMove, double&gt;&amp;, Candidate&lt;GridMove, double&gt;&amp;)’</code>（このあと 10 個ほど続く）</div><p><strong>原因</strong> <code>Move</code> に <code>const</code> メンバーがある。</p><p><strong>直し方</strong> <code>const</code> を外す。</p></div><div class="mb-card"><div class="mb-card-title"><code>use of deleted function ‘GridState::GridState(const GridState&amp;)’</code></div><p><strong>原因</strong> <code>State</code> がコピーできない（<code>unique_ptr</code> など）。</p><p><strong>直し方</strong> コピーできる型にする。</p></div><div class="mb-card"><div class="mb-card-title"><code>static assertion failed: try_widths&lt;Move, Rank&gt; の Rank は search と同じ型にする</code></div><p><strong>原因</strong> <code>try_widths&lt;Move, int&gt;</code> のように評価値の型が <code>search</code> と違う。</p><p><strong>直し方</strong> 型引数を省くか、<code>search</code> と同じにする。</p></div><div class="mb-card"><div class="mb-card-title"><code>static assertion failed: try_widths&lt;Move&gt; の Move は search の Move（project を渡したときはその戻り値の型）と同じにする</code></div><p><strong>原因</strong> <code>try_widths</code> の <code>Move</code> が違う。</p><p><strong>直し方</strong> 型引数を省く。<code>project</code> を渡したなら、その戻り値の型。</p></div><div class="mb-card"><div class="mb-card-title"><code>could not convert ‘0’ from ‘int’ to ‘std::chrono::milliseconds’</code></div><p><strong>原因</strong> <code>.finish_margin = 0</code> と書いた。</p><p><strong>直し方</strong> <code>.finish_margin = std::chrono::milliseconds(0)</code>。</p></div><div class="mb-card"><div class="mb-card-title"><code>designator order for field ‘ahc_beam::Options::depth’ does not match declaration order</code></div><p><strong>原因</strong> <code>Options{…}</code> のフィールドの順が違う。</p><p><strong>直し方</strong> <code>depth</code>、<code>width</code>、<code>deadline</code>、<code>finish_margin</code>、<code>shortlist</code> の順。</p></div><div class="mb-card"><div class="mb-card-title"><code>cannot convert ‘ahc_beam::Timer::deadline’ from type ‘… (ahc_beam::Timer::)(double) const’ to …</code></div><p><strong>原因</strong> <code>.deadline = timer.deadline</code> と <code>()</code> を忘れた。</p><p><strong>直し方</strong> <code>timer.deadline()</code>。</p></div><div class="mb-card"><div class="mb-card-title"><code>passing ‘ahc_beam::EndpointDiversity&lt;2&gt;’ as ‘this’ argument discards qualifiers</code></div><p><strong>原因</strong> 一時オブジェクトから <code>admission(...)</code> を呼んだ。</p><p><strong>直し方</strong> 名前を付けた <code>EndpointDiversity</code> から呼ぶ。</p></div></div>
+<h3 id="beam-silent">エラーにならない間違い</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title"><code>GridMove{d, v, score}</code>（<code>score</code> は <code>long long</code>、フィールドは <code>int</code>）</div><p><strong>g++ 13 の結果</strong> <code>warning: narrowing conversion of ‘score’ from ‘long long int’ to ‘int’ [-Wnarrowing]</code></p><p><strong>起きること</strong> コンパイルは通り、値が切り捨てられる。手元では <code>-Wall -Wextra</code> を付けて警告を見る。</p></div><div class="mb-card"><div class="mb-card-title"><code>try_widths({1, param("WIDTH", 100)}, run)</code></div><p><strong>g++ 13 の結果</strong> <code>warning: narrowing conversion of ‘param(…)’ from ‘double’ to ‘int’ [-Wnarrowing]</code></p><p><strong>起きること</strong> 通る。幅は <code>positive_param</code> を使う。</p></div><div class="mb-card"><div class="mb-card-title"><code>search&lt;Move, int&gt;</code> で小数の評価値を <code>emit</code></div><p><strong>g++ 13 の結果</strong> 警告なし</p><p><strong>起きること</strong> 評価値が切り捨てられ、並べ替えが粗くなる。型は <code>double</code> にする。</p></div></div>
+<h3 id="beam-check">動かす前のチェックリスト</h3>
+<ul><li>コンパイルエラーは最初の 1 つだけを読む。<code>apply</code> などのラムダ名が呼び出しと一致しているか確かめる（<a href="#common-std">名前の衝突</a>）。</li><li><code>Timer</code> を、入力を読む前に作っている。制限が 3 秒なら <code>deadline(param("TL", 3000 - time_reserve_ms))</code>。</li><li><code>root</code> の盤面と hash を、子と同じ作り方にしている。最初のマス（最初のタイル）も通った扱いにした。</li><li>hash に入れたものが、今後の手と得点を決めるものだけになっている。<code>apply</code> の最後に hash の <code>assert</code> を入れて、確かめてから消す（<a href="#beam-hash">hash</a>）。</li><li>評価値は候補ごとに一から計算し、<code>c.rank</code> に足し込んでいない。最後の層（<code>turn == depth</code>）の評価値は真の得点。</li><li>真の得点を <code>apply</code> で <code>c.move</code> から写している（<code>c.rank</code> を写していない）。最小化なら評価値を負にした。</li><li>手数が決まっていない問題では、何もしない手を出すか、途中の最良を保存している。<code>depth</code> は手数の上限にした。何もしない手は出力の前に除いた。</li><li><code>best.passes &gt; 0</code> を確かめてから <code>best.path</code> を使い、そうでなければ予備解を出す。予備解は探索の前に用意した。</li><li>出力は <code>"UDLR"[move.dir]</code> のように、Move の向きの要素で添字を引いている。</li><li>答えの手順を頭から打ち直して真の得点を計算し、<code>best.best_rank</code> と <code>cerr</code> で比べた。違えば評価値か <code>apply</code> に誤りがある。</li><li><code>-Wall -Wextra</code> で警告がない。公式入力の全ケースで、WA が 0 で、最大時間に余裕がある。</li><li><code>WIDTH</code> を上げすぎていない。期限いっぱいで走る幅は、遅い環境で間に合わず幅 1 の答えに戻りうる（<a href="#beam-time">時間と幅</a>）。</li></ul>
+<h2 id="beam-example">例：AHC002（同じタイルを 2 度踏まずにマスの得点を集める）</h2>
+<p><a href="https://atcoder.jp/contests/ahc002/tasks/ahc002_a">AHC002 A</a>：50 × 50 のマスにタイルが敷かれている。スタート地点から隣のマスへ動き、同じタイルは 2 度踏まない。通ったマスの得点の和を最大にする。入力は <code>si sj</code>、50 行のタイル番号、50 行の得点で、出力は UDLR の文字列です。手数は決まっていません。</p>
+<h3 id="beam-ex1">例 1：評価値 ＝ 真の得点</h3>
+<details class="mb-more"><summary>beam_ahc002.cpp の全体を見る</summary>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre data-file="beam_ahc002.cpp"><code class="language-cpp">// AHC002 の例 1　評価値 = 真の得点。手数が決まっていない問題なので、行き止まりの盤面は「何もしない手」で残す。
+// 入力　si sj、続いて 50 行のタイル番号、50 行の得点（公式ツールの in/0000.txt など）。出力は UDLR の文字列。
+// 手元で動かす　g++ -std=c++20 -O2 beam_ahc002.cpp &amp;&amp; ./a.out &lt; 0000.txt
+// 提出するときは、下の #include の行を beam.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_ahc002.cpp -o main.cpp でもよい）。
+#include "../beam.cpp"
+
+namespace {
+using namespace ahc_beam;
+constexpr int N = 50, STOP = -1; // STOP は何もしない手の dir
+// 盤面。passed は通ったタイルの集合（マス番号ではなくタイル番号で引く）。
+struct PathState { int pos = 0; long long score = 0; Hash hash = 0; std::bitset&lt;N * N&gt; passed; };
+// 1 手。向き（0..3 が UDLR、出力用）、移った先のマス、移った後の真の得点（apply 用）。
+struct PathMove { int dir, pos; long long score; };
+}
+
+int main() {
+    Timer timer;
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int si, sj;
+    std::cin &gt;&gt; si &gt;&gt; sj;
+    std::vector&lt;int&gt; tile(N * N), point(N * N);
+    for (int&amp; x : tile) std::cin &gt;&gt; x;
+    for (int&amp; x : point) std::cin &gt;&gt; x;
+
+    // hash の乱数表。種類 0 は「今いるマス」（cell はマス番号）、種類 1 は「通ったタイル」（cell はタイル番号）。
+    Rng rng;
+    Zobrist z(N * N, 2, rng);
+    PathState root;
+    root.pos = si * N + sj;
+    root.score = point[root.pos];
+    root.passed.set(tile[root.pos]); // 最初のマスのタイルも通った扱いにする
+    root.hash = z.at(root.pos, 0) ^ z.at(tile[root.pos], 1); // 子と同じ作り方
+
+    constexpr int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+    auto generate = [&amp;](PathState const&amp; s, int, int, auto emit) {
+        bool moved = false;
+        for (int d = 0; d &lt; 4; ++d) {
+            int r = s.pos / N + dr[d], c = s.pos % N + dc[d];
+            if (r &lt; 0 || r &gt;= N || c &lt; 0 || c &gt;= N) continue;
+            int v = r * N + c;
+            if (s.passed[tile[v]]) continue;
+            long long score = s.score + point[v];
+            Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(tile[v], 1);
+            emit(double(score), hash, PathMove{d, v, score}); // 評価値 = 真の得点
+            moved = true;
+        }
+        // 行き止まり。何もしない手で最後の層まで残す。評価値は真の得点、hash は親のまま。
+        if (!moved) emit(double(s.score), s.hash, PathMove{STOP, s.pos, s.score});
+    };
+    auto apply = [&amp;](PathState&amp; s, int, auto const&amp; c) {
+        if (c.move.dir == STOP) return; // 盤面も hash も親のまま
+        s.pos = c.move.pos;
+        s.score = c.move.score;
+        s.hash = c.hash;
+        s.passed.set(tile[s.pos]);
+    };
+
+    // 予備解（探索の前に用意する）。得点の大きい隣へ進めるだけ進む。
+    std::string answer;
+    long long fallback = point[root.pos];
+    {
+        PathState g = root;
+        for (;;) {
+            int bd = -1, bv = -1;
+            for (int d = 0; d &lt; 4; ++d) {
+                int r = g.pos / N + dr[d], c = g.pos % N + dc[d];
+                if (r &lt; 0 || r &gt;= N || c &lt; 0 || c &gt;= N || g.passed[tile[r * N + c]]) continue;
+                if (bd &lt; 0 || point[r * N + c] &gt; point[bv]) { bd = d; bv = r * N + c; }
+            }
+            if (bd &lt; 0) break;
+            answer += "UDLR"[bd];
+            g.pos = bv; g.passed.set(tile[bv]); fallback += point[bv];
+        }
+    }
+
+    // depth は手数の上限。何手で止まってもよいので N * N にする（止まった盤面は何もしない手で残る）。
+    Options opt{.depth = N * N, .deadline = timer.deadline()};
+    auto run = [&amp;](int width) { opt.width = width; return search&lt;PathMove, double&gt;(root, opt, generate, apply); };
+    auto best = try_widths({1, positive_param("WIDTH", 1000)}, run);
+    if (best.passes &gt; 0 &amp;&amp; *best.best_rank &gt; fallback) { // 最後の層の評価値は真の得点
+        answer.clear();
+        for (auto const&amp; m : best.path) if (m.dir != STOP) answer += "UDLR"[m.dir];
+    }
+    std::cout &lt;&lt; answer &lt;&lt; '\n';
+    if (param("STATS", 0)) std::cerr &lt;&lt; "passes=" &lt;&lt; best.passes &lt;&lt; " width=" &lt;&lt; best.best_width &lt;&lt; " score=" &lt;&lt; (best.best_rank ? *best.best_rank : -1) &lt;&lt; " fallback=" &lt;&lt; fallback &lt;&lt; '\n';
+}
+</code></pre></div>
+</details>
+<ul><li><code>PathState</code>：今いるマス、真の得点、hash、通ったタイルの集合 <code>passed</code>（タイル番号で引く）。<code>PathMove</code>：向き、移った先、移った後の真の得点。向きが <code>STOP</code>（−1）なら何もしない手です。</li><li><code>root</code> は最初のマスのタイルも <code>passed</code> に入れます。入れ忘れると、同じタイルをもう一度踏む手を出して WA になります（入れないと、公式入力 100 ケース中 51 ケースで WA）。hash は子と同じ作り方（種類 0 は今いるマスのマス番号、種類 1 は通ったタイルのタイル番号）です。</li><li><code>generate</code> は隣の 4 マスのうち、盤外と通ったタイルを除いて <code>emit</code> します。評価値は真の得点そのものです。行き止まりの盤面は何もしない手を出し、最後の層まで残します（<a href="#beam-end">手数が決まっていない問題</a>）。</li><li><code>apply</code> は何もしない手なら何もしません。それ以外は盤面、<code>s.score = c.move.score</code>、<code>s.hash = c.hash</code>、<code>passed</code> を更新します。</li><li>予備解は、得点の大きい隣へ進めるだけ進む貪欲です。探索の前に作ります。</li><li><code>depth</code> は手数の上限（<code>N * N</code>）にし、幅は <code>positive_param("WIDTH", 1000)</code> にします。出力は、<code>best.passes &gt; 0</code> で、評価値（最後の層なので真の得点）が予備解より大きいときだけ探索の答えにします。何もしない手は出力から除きます。</li></ul>
+<p>既定の WIDTH は測って決めました（公式入力 100 ケース、4 プロセス並列）。</p>
+<table><thead><tr><th class="mb-rowlabel">WIDTH</th><th>平均点</th><th>最大時間</th></tr></thead><tbody><tr><td class="mb-rowlabel">100</td><td>18597</td><td>0.04 秒</td></tr><tr><td class="mb-rowlabel">300</td><td>20408</td><td>0.15 秒</td></tr><tr><td class="mb-rowlabel">1000</td><td>22943</td><td>0.33 秒</td></tr><tr><td class="mb-rowlabel">2000</td><td>23236</td><td>0.66 秒</td></tr></tbody></table>
+<p>1000 から 2000 に倍にしても平均点は 1.3 % しか上がらず、時間は 2 倍になります。AtCoder の実行環境の速さが違うことを考えて、1000 にしました。</p>
+<h3 id="beam-ex2">例 2：まっすぐ進んだら評価値を下げる（罰）</h3>
+<p>例 1 に、まっすぐ進むたびに W1 × 10（W1 の既定は 9.2486）を引く罰を足します。罰はまっすぐ進むたびにたまります。罰は評価値だけに入れ、真の得点には入れません。</p>
+<details class="mb-more"><summary>beam_ahc002_penalty.cpp の全体を見る</summary>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre data-file="beam_ahc002_penalty.cpp"><code class="language-cpp">// AHC002 の例 2　例 1 に「まっすぐ進んだら評価値を下げる」罰を足す。評価値（探索の並べ替え用）と真の得点を分けて持つ。
+// 罰はまっすぐ進むたびに W1 × 10 ずつたまる。罰は評価値だけに入れ、真の得点（出力の得点）には入れない。
+// 入力　si sj、続いて 50 行のタイル番号、50 行の得点（公式ツールの in/0000.txt など）。出力は UDLR の文字列。
+// 手元で動かす　g++ -std=c++20 -O2 beam_ahc002_penalty.cpp &amp;&amp; ./a.out &lt; 0000.txt
+// 提出するときは、下の #include の行を beam.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_ahc002_penalty.cpp -o main.cpp でもよい）。
+#include "../beam.cpp"
+
+namespace {
+using namespace ahc_beam;
+constexpr int N = 50, STOP = -1; // STOP は何もしない手の dir
+// 盤面。score は真の得点、straight はまっすぐ進んだ回数（罰の元）。評価値は State に持たない。
+struct PathState { int pos = 0, prev = -1, straight = 0; long long score = 0; Hash hash = 0; std::bitset&lt;N * N&gt; passed; };
+// 1 手。向き、移った先のマス、移った後の真の得点（apply 用）。
+struct PathMove { int dir, pos; long long score; };
+}
+
+int main() {
+    Timer timer;
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int si, sj;
+    std::cin &gt;&gt; si &gt;&gt; sj;
+    std::vector&lt;int&gt; tile(N * N), point(N * N);
+    for (int&amp; x : tile) std::cin &gt;&gt; x;
+    for (int&amp; x : point) std::cin &gt;&gt; x;
+
+    Rng rng;
+    Zobrist z(N * N, 2, rng); // 種類 0 は今いるマス（マス番号）、種類 1 は通ったタイル（タイル番号）
+    PathState root;
+    root.pos = si * N + sj;
+    root.score = point[root.pos];
+    root.passed.set(tile[root.pos]);
+    root.hash = z.at(root.pos, 0) ^ z.at(tile[root.pos], 1);
+
+    const double penalty = param("W1", 9.2486) * 10; // まっすぐ 1 回あたりの罰
+    constexpr int depth = N * N;
+    // 評価値 = 真の得点 - 罰の合計。最後の層だけは真の得点そのもの。
+    auto rank_of = [&amp;](long long score, int straight, int turn) {
+        return turn == depth ? double(score) : score - penalty * straight;
+    };
+    constexpr int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+    auto generate = [&amp;](PathState const&amp; s, int turn, int, auto emit) {
+        bool moved = false;
+        for (int d = 0; d &lt; 4; ++d) {
+            int r = s.pos / N + dr[d], c = s.pos % N + dc[d];
+            if (r &lt; 0 || r &gt;= N || c &lt; 0 || c &gt;= N) continue;
+            int v = r * N + c;
+            if (s.passed[tile[v]]) continue;
+            long long score = s.score + point[v];                   // 真の得点（罰は入れない）
+            int straight = s.straight + (d == s.prev ? 1 : 0);
+            Hash hash = s.hash ^ z.at(s.pos, 0) ^ z.at(v, 0) ^ z.at(tile[v], 1);
+            emit(rank_of(score, straight, turn), hash, PathMove{d, v, score});
+            moved = true;
+        }
+        if (!moved) emit(rank_of(s.score, s.straight, turn), s.hash, PathMove{STOP, s.pos, s.score});
+    };
+    auto apply = [&amp;](PathState&amp; s, int, auto const&amp; c) {
+        if (c.move.dir == STOP) return;
+        if (c.move.dir == s.prev) ++s.straight;
+        s.prev = c.move.dir;
+        s.pos = c.move.pos;
+        s.score = c.move.score; // c.rank ではない。c.rank には罰が入っている
+        s.hash = c.hash;
+        s.passed.set(tile[s.pos]);
+    };
+
+    std::string answer;
+    long long fallback = point[root.pos];
+    {
+        PathState g = root;
+        for (;;) {
+            int bd = -1, bv = -1;
+            for (int d = 0; d &lt; 4; ++d) {
+                int r = g.pos / N + dr[d], c = g.pos % N + dc[d];
+                if (r &lt; 0 || r &gt;= N || c &lt; 0 || c &gt;= N || g.passed[tile[r * N + c]]) continue;
+                if (bd &lt; 0 || point[r * N + c] &gt; point[bv]) { bd = d; bv = r * N + c; }
+            }
+            if (bd &lt; 0) break;
+            answer += "UDLR"[bd];
+            g.pos = bv; g.passed.set(tile[bv]); fallback += point[bv];
+        }
+    }
+
+    Options opt{.depth = depth, .deadline = timer.deadline()};
+    auto run = [&amp;](int width) { opt.width = width; return search&lt;PathMove, double&gt;(root, opt, generate, apply); };
+    auto best = try_widths({1, positive_param("WIDTH", 1000)}, run);
+    if (best.passes &gt; 0 &amp;&amp; *best.best_rank &gt; fallback) { // 最後の層の評価値は真の得点
+        answer.clear();
+        for (auto const&amp; m : best.path) if (m.dir != STOP) answer += "UDLR"[m.dir];
+    }
+    std::cout &lt;&lt; answer &lt;&lt; '\n';
+    if (param("STATS", 0)) std::cerr &lt;&lt; "passes=" &lt;&lt; best.passes &lt;&lt; " width=" &lt;&lt; best.best_width &lt;&lt; " score=" &lt;&lt; (best.best_rank ? *best.best_rank : -1) &lt;&lt; " fallback=" &lt;&lt; fallback &lt;&lt; '\n';
+}
+</code></pre></div>
+</details>
+<ul><li><code>PathState</code> に <code>prev</code>（直前の向き）と <code>straight</code>（まっすぐ進んだ回数）を足します。<code>score</code> は真の得点のままです。</li><li><code>rank_of(score, straight, turn)</code> が評価値を作ります。最後の層（<code>turn == depth</code>）は真の得点、それ以外は <code>score - penalty * straight</code> です。行き止まりの盤面の何もしない手も同じ関数を通します。</li><li><code>apply</code> は <code>straight</code> と <code>prev</code> を更新し、<code>s.score = c.move.score</code> と写します（<code>c.rank</code> には罰が入っているので写しません）。</li></ul>
+<p><code>rank_of</code> が最後の層でも罰を引くように替えた版と比べると、WIDTH 842 で 100 ケース中 86 ケースが上がり、14 ケースは同じで、下がったケースはありませんでした（平均 +231 点）。</p>
+<h3 id="beam-ex-result">測った結果</h3>
+<p>公式入力 100 ケース、g++ 13 の <code>-O2</code>、このコンテナで 4 プロセス並列。各 3 回測り、点は毎回同じです。最大時間は 3 回のうちの最大です。WA はどれも 0 でした。</p>
+<ul><li>例 1：beam_ahc002.cpp（WIDTH 1000）</li><li>例 2：beam_ahc002_penalty.cpp（WIDTH 1000、W1 9.2486）</li><li>例 3：beam_ahc002_trace.cpp（WIDTH 1000。<a href="#beam-end-save">直し方 2</a>）</li></ul>
+<table><thead><tr><th class="mb-rowlabel">プログラム</th><th>平均点</th><th>最大時間</th></tr></thead><tbody><tr><td class="mb-rowlabel">例 1</td><td>22942.8</td><td>0.34 秒</td></tr><tr><td class="mb-rowlabel">例 2</td><td>24036.7</td><td>0.37 秒</td></tr><tr><td class="mb-rowlabel">例 3</td><td>23192.8</td><td>0.10 秒</td></tr></tbody></table>
+<h3 id="beam-ex-run">動かし方</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash">g++ -std=c++20 -O2 -Wall -Wextra ahc/templates/samples/beam_ahc002_penalty.cpp
+./a.out &lt; 0000.txt
+P_STATS=1 P_WIDTH=2000 P_W1=5 ./a.out &lt; 0000.txt &gt; /dev/null
+python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/beam_ahc002_penalty.cpp -o main.cpp
+g++ -std=gnu++20 -O2 -I ac-library main.cpp</code></pre></div>
+<p>リポジトリのルートで打つ形です。samples の中のファイルは <code>#include "../beam.cpp"</code> がそのまま見つかるので、<code>-I</code> は要りません。<code>0000.txt</code> は公式の入力ファイルです。<code>P_STATS=1</code> は、探索の結果（完走した回数、選ばれた幅、評価値、予備解の得点）を標準エラーに出します。</p>
+<h2 id="sa">焼きなまし</h2>
+<p>sa.cpp の使い方です。1 手の流れ、3 つの書き方、温度、点差の符号と型、棄却したときの戻し方、最良解、期限、任意の部品の順に説明します。貼り方、<code>using namespace</code>、param と環境変数、Timer を入力の前に作ること、<code>time_reserve_ms</code> は<a href="#common">共通の節</a>にあります。</p>
+<h3 id="sa-flow">1 手の流れ：近傍、点差、受理、戻す、最良</h3>
+<p>焼きなましは、次の 5 つを期限まで繰り返すだけです。点差 gain の符号と、棄却したときに戻すものを間違えなければ動きます。</p>
+<ol><li><strong>近傍を作る</strong> 2 点の入れ替え、区間の反転など。まだ状態は変えない（変えるなら戻せるようにする）。</li><li><strong>点差 gain を出す</strong> 新しい点数 − 今の点数。良くなれば正。最小化なら score = −費用。</li><li><strong><code>accept(gain, t, rng)</code></strong> 受理か棄却かを返す。t は今の温度。</li><li><strong>受理なら更新、棄却なら元に戻す</strong> 状態、score、キャッシュを全部。</li><li><strong>最良なら保存</strong> 最良解は温度が高い間に何度も追い越される。</li></ol>
+<p>anneal にラムダを渡す型は 1 から 5 をラムダの中に自分で書きます。search_forward / search_reversible は 3 から 5 の一部を枠が呼びます（<a href="#sa-styles">3 つの書き方</a>）。</p>
+<h3 id="sa-accept">受理の規則</h3>
+<p>温度を $T$（コードでは <code>t</code>）と書きます。</p>
+<ul><li>$\mathit{gain} \ge 0$（同点を含む）：必ず受理</li><li>$\mathit{gain} &lt; 0$ で $T &gt; 0$：確率 $\exp(\mathit{gain}/T)$ で受理</li><li>$\mathit{gain} &lt; 0$ で $T = 0$：受理しない（山登り）</li><li>gain が NaN：受理しない（実測：1000 回とも false）。0 / 0 などが混ざると、その手が黙って全部棄却される</li></ul>
+<p>受理確率は gain と $T$ の比だけで決まります。悪化幅 50、100、300 の手を、温度 100 と 10 で受理する確率です（exp を計算した値。$T = 100$ は accept を 100 万回呼んだ実測 0.6055、0.3678、0.0495 とも合います）。</p>
+<table><thead><tr><th class="mb-rowlabel">悪化幅（gain）</th><th>$T = 100$</th><th>$T = 10$</th></tr></thead><tbody><tr><td class="mb-rowlabel">−50</td><td>0.607</td><td>0.0067</td></tr><tr><td class="mb-rowlabel">−100</td><td>0.368</td><td>0.000045</td></tr><tr><td class="mb-rowlabel">−300</td><td>0.050</td><td>約 $10^{-13}$</td></tr></tbody></table>
+<p>$\mathit{gain} &lt; -37T$ の手は、受理確率が $2^{-53}$ を下回るので乱数を引かずに棄却します。</p>
+<h3 id="sa-cooling">温度は期限に向けて hot から cold へ指数的に下がる</h3>
+<p><code>anneal</code> は、呼んだ時刻から <code>limit_ms</code> までを 0 から 1 に割った割合 $f$（fraction）を取り、次の温度を使います。$T_0$ は hot、$T_1$ は cold です。</p>
+<p>$$ T = T_0 (T_1/T_0)^{f} $$</p>
+<p>ソースでは対数を線形補間して exp を取る式で、値は同じです。hot = 100、cold = 1 なら、fraction が 0.25 進むごとに温度は約 3.16 分の 1 になります。</p>
+<figure class="mb-figure"><div class="mb-figure-frame">
+<svg viewBox="0 0 640 290" width="640" role="img" aria-label="温度の下がり方。hot 100 から cold 1 へ指数的に下がり、半分の時点で 10">
+<g fill="none" stroke="#111110">
+<line x1="70" y1="230" x2="610" y2="230" stroke-width="1.5"/>
+<line x1="70" y1="14" x2="70" y2="230" stroke-width="1.5"/>
+<polyline stroke-width="3" points="70.0,20.0 83.2,42.8 96.5,63.2 109.8,81.3 123.0,97.5 136.2,111.9 149.5,124.8 162.8,136.2 176.0,146.4 189.2,155.5 202.5,163.6 215.8,170.8 229.0,177.3 242.2,183.0 255.5,188.1 268.8,192.7 282.0,196.7 295.2,200.3 308.5,203.6 321.8,206.4 335.0,209.0 348.2,211.3 361.5,213.3 374.8,215.1 388.0,216.7 401.2,218.2 414.5,219.5 427.8,220.6 441.0,221.6 454.2,222.5 467.5,223.4 480.8,224.1 494.0,224.7 507.2,225.3 520.5,225.8 533.8,226.3 547.0,226.7 560.2,227.0 573.5,227.4 586.8,227.6 600.0,227.9"/>
+</g>
+<g fill="#111110"><circle cx="70" cy="20" r="5"/><circle cx="202.5" cy="163.6" r="5"/><circle cx="335" cy="209" r="5"/><circle cx="467.5" cy="223.4" r="5"/><circle cx="600" cy="227.9" r="5"/></g>
+<g font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="17" fill="#111110">
+<text x="82" y="24">T = 100（hot）</text>
+<text x="214" y="160">31.6</text>
+<text x="346" y="205">10</text>
+<text x="478" y="214">3.16</text>
+<text x="596" y="210" text-anchor="end">1（cold）</text>
+</g>
+<g font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="17" fill="#111110" text-anchor="middle">
+<text x="70" y="254">0</text><text x="202.5" y="254">0.25</text><text x="335" y="254">0.5</text><text x="467.5" y="254">0.75</text><text x="600" y="254">1</text>
+<text x="335" y="280">fraction（anneal を呼んだ時刻から期限まで）</text>
+</g>
+</svg></div>
+<figcaption>fig.1 <code>tuned(…, 100, 1)</code> の温度。縦軸は温度（点差と同じ単位）、横軸は fraction。数値は temp_trace.cpp で anneal が渡す t を測った値と一致しました（1000 手・poll 1 で i = 250 のとき 31.6228、i = 500 のとき 10.0000）。</figcaption></figure>
+<ul><li>t と progress は <code>poll</code> 回ごとにまとめて更新されます。既定 256 なら、256 手のあいだ同じ値です（実測：256 手目まで 100.0000、次の 1 手から 31.6228）。</li><li>最初の t は hot です。最後の t は cold にちょうどは届かず、わずかに上です（1000 手・poll 1 の実測で、最後の t は 1.0046。最後に温度を更新するときの fraction が 1 未満のため）。</li><li>hot と cold が等しければ温度は一定です。どちらかが 0 か負なら、最初から最後まで 0 です。</li></ul>
+<div class="mb-card"><div class="mb-card-label">fraction の起点は anneal を呼んだ時刻</div><p>初期解づくりに 300 ms かけてから anneal を呼ぶと、温度は 300 ms の時点で hot から始まり、期限で cold になります（実測：300 ms 後に呼び、期限 800 ms で、最初の t = 99.9998、550 ms の t = 10.004）。期限そのものは Timer を作った時刻からの絶対値です（<a href="#sa-time">時間と統計</a>）。</p></div>
+<h3 id="sa-styles">3 つの書き方：迷ったら anneal にラムダを渡す</h3>
+<p>点差を状態を変えずに先に計算できるなら search_forward、試しに書き換えないと点差が出ないなら search_reversible、それ以外と迷ったときは anneal です。3 つは同じ accept を使い、違いは「誰が何を呼ぶか」だけです。</p>
+<div class="mb-grid-3"><div class="mb-card"><div class="mb-card-title">anneal + ラムダ</div><ul><li><strong>書くもの</strong> ラムダ 1 つ。状態は main やグローバルの変数</li><li><strong>向いている問題</strong> 迷ったらこれ。近傍が何種類もある、罰則の重みを時間で変える（progress）、列を作り直す</li><li><strong>最良解</strong> 自分で保存する</li><li><strong>棄却のとき</strong> 自分で戻す</li><li><strong>progress</strong> 使える</li><li><strong>Stats</strong> ない（自分で数える）</li><li><strong>例</strong> <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_tour.cpp">sa_tour.cpp</a>、<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_sequence.cpp">sa_sequence.cpp</a></li></ul></div><div class="mb-card"><div class="mb-card-title">search_forward</div><ul><li><strong>書くもの</strong> State に <code>score</code>、<code>answer()</code>、<code>propose(rng)</code>、<code>apply(move)</code>、Move に <code>delta</code></li><li><strong>向いている問題</strong> 点差を状態を変えずに計算できる（2-opt など）</li><li><strong>最良解</strong> <code>answer()</code> が値で保存され、戻り値で受け取る</li><li><strong>棄却のとき</strong> 何も呼ばれない（propose は状態を変えない）</li><li><strong>progress</strong> 使えない（枠が t しか渡さない）</li><li><strong>Stats</strong> ある</li><li><strong>例</strong> <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_tour_forward.cpp">sa_tour_forward.cpp</a></li></ul></div><div class="mb-card"><div class="mb-card-title">search_reversible</div><ul><li><strong>書くもの</strong> State に <code>score</code>、<code>answer()</code>、<code>trial(rng)</code>、<code>commit(move)</code>、<code>undo(move)</code>、Move に <code>delta</code></li><li><strong>向いている問題</strong> 状態を書き換えないと点差が出ない。複数セルの書き換え（UndoLog）</li><li><strong>最良解</strong> search_forward と同じ（<code>answer()</code> が値で保存され、戻り値で受け取る）</li><li><strong>棄却のとき</strong> <code>undo(move)</code> が戻す</li><li><strong>progress</strong> 使えない</li><li><strong>Stats</strong> ある</li><li><strong>例</strong> サンプルなし。下の骨組みと <a href="#sa-parts">UndoLog</a> の例</li></ul></div></div>
+<p>以下の骨組みは、同じ玩具の問題（重み w と値 v を並べ替えて Σ w[i] × v[i] を最大化。2 つの値を入れ替える近傍）で書いたものです。3 つとも最適 15322 に近い 15320 から 15321 まで届き、差分で持った点数と最初から計算し直した点数が一致することを確かめました（<code>read_input()</code> と <code>evaluate()</code> は問題ごとに書くもので、骨組みには含めていません）。</p>
+<h3 id="sa-style-anneal">anneal にラムダを渡す</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">ahc_sa::Timer timer; // 入力を読む前に作る
+read_input();
+long long score = evaluate(v); // 今の点数（大きいほど良い）
+std::vector&lt;int&gt; best = v;     // 最良解
+long long best_score = score;
+auto cfg = ahc_sa::tuned(2000 - ahc_sa::time_reserve_ms, 100, 1);
+ahc_sa::Rng rng;
+ahc_sa::anneal(timer, cfg, [&amp;](double t) {
+    int i = rng.index(n), j = rng.index(n); // 近傍：2 つの値を入れ替える
+    if (i == j) return;
+    long long gain = 1LL * w[i] * v[j] + 1LL * w[j] * v[i] - 1LL * w[i] * v[i] - 1LL * w[j] * v[j]; // 新 - 旧。良くなれば正
+    if (!ahc_sa::accept(static_cast&lt;double&gt;(gain), t, rng)) return; // 棄却。まだ書き換えていないので戻すものはない
+    std::swap(v[i], v[j]);
+    score += gain;
+    if (score &gt; best_score) { best_score = score; best = v; } // 最良解は自分で残す
+});</code></pre></div>
+<p>ラムダは <code>(double t)</code> か <code>(double t, double progress)</code> を受け取ります。<code>accept</code> は <code>double</code> を取るので、整数の gain は <code>static_cast&lt;double&gt;</code> で渡します。棄却の <code>return</code> の前には何も書き換えていないので、戻すものがありません（書き換えてから採否を決める書き方は<a href="#sa-undo">棄却したら全部戻す</a>）。</p>
+<h3 id="sa-style-forward">search_forward</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">struct State {
+    long long score = 0;                           // 今の点数（大きいほど良い）
+    std::vector&lt;int&gt; v;
+    std::vector&lt;int&gt; answer() const { return v; }  // 出力に要るものを値で返す
+    struct Move { int i, j; long long delta; };    // delta は良くなれば正
+    std::optional&lt;Move&gt; propose(ahc_sa::Rng&amp; rng) const { // 状態は変えない
+        int i = rng.index(n), j = rng.index(n);
+        if (i == j) return std::nullopt;           // 合法な手が作れなかった
+        long long delta = 1LL * w[i] * v[j] + 1LL * w[j] * v[i] - 1LL * w[i] * v[i] - 1LL * w[j] * v[j];
+        return Move{i, j, delta};
+    }
+    void apply(const Move&amp; m) {                    // 受理されたときだけ呼ばれる
+        std::swap(v[m.i], v[m.j]);
+        score += m.delta;                          // score の更新も apply の仕事
+    }
+};</code></pre></div>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">ahc_sa::Timer timer; // 入力を読む前に作る
+read_input();
+State state;
+state.v = v;
+state.score = evaluate(state.v);
+auto cfg = ahc_sa::tuned(2000 - ahc_sa::time_reserve_ms, 100, 1);
+ahc_sa::Rng rng;
+ahc_sa::Stats stats;
+auto best = ahc_sa::search_forward(state, timer, cfg, rng, stats);</code></pre></div>
+<ul><li><code>propose</code> は状態を変えずに Move を返します。手が作れなければ <code>std::nullopt</code> を返します。</li><li><code>apply</code> は受理されたときだけ呼ばれます。状態と <code>score</code> の両方をここで更新します。</li><li>呼ぶ前に <code>state.score</code> を正しく入れておきます。枠は最初に <code>answer()</code> と <code>score</code> を最良として覚えます。</li></ul>
+<h3 id="sa-style-reversible">search_reversible</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">struct State {
+    long long score = 0;                           // 今の点数（大きいほど良い）
+    std::vector&lt;int&gt; v;
+    std::vector&lt;int&gt; answer() const { return v; }  // 出力に要るものを値で返す
+    struct Move { int i, j; long long delta; };    // 取り消しに要る情報と delta
+    std::optional&lt;Move&gt; trial(ahc_sa::Rng&amp; rng) {
+        int i = rng.index(n), j = rng.index(n);
+        if (i == j) return std::nullopt;           // 何も変えていないので、戻すものはない
+        long long before = evaluate(v);
+        std::swap(v[i], v[j]);                     // 試しに書き換える。score はまだ触らない
+        return Move{i, j, evaluate(v) - before};   // 新 - 旧。良くなれば正
+    }
+    void commit(const Move&amp; m) { score += m.delta; }       // 受理。状態はもう書き換わっている
+    void undo(const Move&amp; m) { std::swap(v[m.i], v[m.j]); } // 棄却。書き換えを戻す
+};</code></pre></div>
+<p>呼び出しは search_forward と同じで、関数名だけ <code>ahc_sa::search_reversible</code> にします。</p>
+<ul><li><code>trial</code> は状態を書き換えて Move を返します。<code>score</code> はここでは触りません。</li><li>受理なら <code>commit</code>、棄却なら <code>undo</code> が呼ばれます。<code>score</code> の更新は <code>commit</code> の仕事で、<code>undo</code> は状態だけを戻します。</li><li><code>trial</code> が <code>std::nullopt</code> を返すときは <code>commit</code> も <code>undo</code> も呼ばれません。書き換えた後に nullopt を返すなら、その前に自分で戻します。</li></ul>
+<div class="mb-card"><div class="mb-card-label">optional の Move は 1 つの型にそろえる</div><p>propose / trial の戻り値は <code>std::optional&lt;Move&gt;</code> です。手が作れなかったことを、delta = 0 の Move や適当な値で表さないでください。attempts と scored の差で、手が作れなかった割合が見えます。</p></div>
+<h3 id="sa-temp">温度は点差と同じ単位：悪化する手の点差を見て決める</h3>
+<p>温度 $T$ は gain と同じ単位です。距離が 1000 前後で動く問題と、点が 1 ずつ増減する問題で、同じ hot を使ってはいけません。受理確率は $\exp(\mathit{gain}/T)$ なので、$T$ を 10 倍にすれば、同じ悪化幅の手を 10 倍の幅まで同じ確率で受理します。</p>
+<h3 id="sa-temp-decide">hot と cold の決め方</h3>
+<ol><li>近傍を多数試して、悪化する手（gain &lt; 0）の悪化幅を集めて分位点を見ます。山登りをした後の解でも、初期解でも構いません。</li><li>hot：序盤に受理したい悪化幅を決め、<code>temperature_for_loss(その悪化幅, 受理したい確率)</code> を使います。悪化幅 300 の手を 30% 受理するなら 249（$-300/\ln 0.3$）です。</li><li>cold：終盤にほぼ山登りになる値にします。小さな悪化幅の手を 1% ほど受理する温度（悪化幅 300 の 1% なら 65）が出発点です。</li><li>どちらも出発点です。最後は tune.py に任せます。</li></ol>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">std::vector&lt;double&gt; losses(ahc_sa::Rng&amp; rng, int num) {
+    std::vector&lt;double&gt; out;
+    for (int k = 0; k &lt; num; ++k) {
+        int l = 1 + rng.index(n - 1), r = 1 + rng.index(n - 1);
+        if (l &gt; r) std::swap(l, r);
+        if (l == r || (l == 1 &amp;&amp; r == n - 1)) continue;
+        int a = order[l - 1], b = order[l], c = order[r], d = order[(r + 1) % n];
+        double gain = dist[a][b] + dist[c][d] - dist[a][c] - dist[b][d];
+        if (gain &lt; 0) out.push_back(-gain);
+    }
+    std::sort(out.begin(), out.end());
+    return out;
+}</code></pre></div>
+<p>上のコードは、sa_tour.cpp と同じ巡回路の問題（200 点）で、山登りの後の解に乱択の 2-opt を 20 万回試した例です。悪化する手は 198947 個で、悪化幅は 10% 点 299.8、中央値 938.3、90% 点 1667.1 でした（初期解 0, 1, 2, … では 28.1、260.1、811.9）。乱択の 2-opt は大きく悪化する手が多いので、中央値よりも下側の分位点を見ます。</p>
+<table><thead><tr><th class="mb-rowlabel">T0、T1</th><th>受理 / 試行</th><th>最良の距離</th></tr></thead><tbody><tr><td class="mb-rowlabel">0、0</td><td>0.0005%</td><td>12028.3</td></tr><tr><td class="mb-rowlabel">0.01、0.001</td><td>0.0006%</td><td>11913.4</td></tr><tr><td class="mb-rowlabel">10、0.1</td><td>0.024%</td><td>10972.0</td></tr><tr><td class="mb-rowlabel">30、3</td><td>0.23%</td><td>10630.5</td></tr><tr><td class="mb-rowlabel">100、1</td><td>1.2%</td><td>10773.7</td></tr><tr><td class="mb-rowlabel">300、10</td><td>8.7%</td><td>10727.8</td></tr><tr><td class="mb-rowlabel">1000、1</td><td>9.2%</td><td>10676.3</td></tr><tr><td class="mb-rowlabel">100000、10000</td><td>99.3%</td><td>90291.3</td></tr></tbody></table>
+<ul><li>0、0 は山登りです。局所解で止まります。</li><li>0.01、0.001 は温度が小さすぎて山登りと同じです。10、0.1 はまだ冷たい設定です。</li><li>100、1 はサンプルの値です。</li><li>100000、10000 は熱すぎて最後まで乱歩です（初期解は 104708）。</li></ul>
+<p>sa_tour_forward.cpp を <code>P_T0</code>、<code>P_T1</code> で変えて、4 本並列で 1 回ずつ回した値です（約 1.9 秒、Stats の accepted / scored。並列のため試行回数は設定ごとに違います）。30、3 から 1000、1 までは距離 10630 から 10774 に収まり、この問題では温度に鈍感でした。見るべきは桁です。受理率が 0.2 から 9% の間なら、どれも同程度でした。</p>
+<h3 id="sa-temp-tuned">tuned と環境変数</h3>
+<p><code>tuned(limit_ms, hot, cold, poll = 256)</code> は、引数の値を既定値として、環境変数 <code>P_TL</code>（期限）、<code>P_T0</code>（hot）、<code>P_T1</code>（cold）、<code>P_STEPS</code>（試行回数で冷却、0 なら使わない）で上書きして <code>Config</code> を返します。<code>poll</code> には環境変数がありません。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto cfg = ahc_sa::tuned(2000 - ahc_sa::time_reserve_ms, 100, 1);</code></pre></div>
+<p>引数は、期限 ms、hot、cold の順です。</p>
+<ul><li><code>P_TL</code> は期限そのものを置き換えます（<code>time_reserve_ms</code> は引かれません）。<code>P_TL=500</code> は「Timer を作ってから 500 ms」です。</li><li>tune.py には <code>T0=1:1000:log T1=0.01:10:log TL=500</code> のように渡します。書き方と手順は <a href="../usage.html#tune">usage.html の tune.py</a> にあります。TL を短くして探した値は、本番の長い期限ではずれることがあるので、元の TL で別の seed を確かめてから採用します。</li><li>tune.py が最後に出す <code>param("T0", 71.4)</code> の行は、ここでは <code>tuned</code> の hot、cold の数字を書き換える、という意味です。<code>param("T0", …)</code> を書き足す必要はありません。ジャッジに環境変数はないので、書き戻さないと効きません。</li></ul>
+<h3 id="sa-progress">山登りと progress</h3>
+<ul><li>山登り：<code>tuned(期限, 0, 0)</code>。悪化を受理しません（beam_then_climb.cpp）。焼きなましにするなら cold も正の値にします。hot と cold のどちらかが 0 だと、もう一方が正でも温度は常に 0 です（実測：{100, 0} と {0, 1} の最大温度はどちらも 0）。</li><li>progress：anneal の型だけで受け取れます。0 から 1 に増えます（実測 0.0000 から 0.9990、時計では 0 から 1）。罰則の重みを時間とともに上げる、などに使います。</li></ul>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">ahc_sa::anneal(timer, cfg, [&amp;](double t, double progress) {
+    double now_penalty = 1 + (final_penalty - 1) * progress;
+    if (now_penalty != penalty) { penalty = now_penalty; score = score_of(evaluate(seq), penalty); } // 重みが変わったら今の点数も計算し直す
+    // 近傍を作り、点差を出し、accept で採否を決める（ほかの例と同じ）
+});</code></pre></div>
+<p>重みを変えたら、今の点数も新しい重みで計算し直します。しないと、次の gain が「新しい重みの点 − 古い重みの点」になって、重みの更新のたびに偽の点差が混ざります。</p>
+<h3 id="sa-gain">点差は「良くなったら正」：符号付きの型で引いてから double にする</h3>
+<p>gain は新しい点 − 今の点で、常に最大化の向きです。<code>accept</code> に渡す gain が 0 以上なら必ず受理し、負なら悪化として確率で受理します。</p>
+<ul><li>最小化問題は score = −費用にします。gain = 旧い費用 − 新しい費用です。sa_tour.cpp は <code>gain = dist[a][b] + dist[c][d] - dist[a][c] - dist[b][d]</code>（外すべき辺 − 足す辺）で、score は −距離です。</li><li>search_forward / search_reversible では、Move の <code>delta</code> が gain です。枠が <code>static_cast&lt;double&gt;(move-&gt;delta)</code> で accept に渡します。</li><li>最良の比較はテンプレの <code>state.score &gt; best_score</code> で、score の型のまま行われます（整数の最良値を double に落としません）。</li></ul>
+<p>符号が逆（旧 − 新）だと、最大化なのに悪化が改善に見えます。玩具の問題で実測すると、score と最初から計算した点が食い違い（報告 13911、実際 7901、最適 15322）、accept だけ逆にしても点は 11254 までしか上がりません。差分を作ったら、必ず「改善する手で正になるか」を 1 つ頭の中で確かめます。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre class="mb-diff"><code class="nohighlight"><span class="del">long long gain = 1LL * w[i] * v[i] + 1LL * w[j] * v[j] - 1LL * w[i] * v[j] - 1LL * w[j] * v[i]; // 旧 - 新。符号が逆</span>
+<span class="add">long long gain = 1LL * w[i] * v[j] + 1LL * w[j] * v[i] - 1LL * w[i] * v[i] - 1LL * w[j] * v[j]; // 新 - 旧。良くなれば正</span></code></pre></div>
+<h3 id="sa-gain-int">整数の引き算と double</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">unsigned a = 3, b = 5;
+double bad_gain = a - b;                                                   // 符号なしで引くと 4294967294
+double good_gain = static_cast&lt;long long&gt;(a) - static_cast&lt;long long&gt;(b);  // 符号付きで引くと -2
+std::printf("unsigned: %.0f  signed: %.0f\n", bad_gain, good_gain);
+long long big1 = 9007199254740993LL, big2 = 9007199254740992LL; // 2^53 + 1 と 2^53
+double late = static_cast&lt;double&gt;(big1 - big2);                 // 整数で引いてから double にする</code></pre></div>
+<ul><li>符号なしの型で引くと、悪化（−2）が 4294967294 という巨大な改善になり、必ず受理されます。<code>unsigned</code> や <code>size_t</code> の値を引くときは、<code>long long</code> に直してから引きます。</li><li>大きな値を先に double にすると桁が落ちます。$2^{53}$（約 $9 \times 10^{15}$）を超える整数では、差 1 が 0 になります（実測：整数で引くと 1、先に double にすると 0）。</li><li>double の点数を足し続ける（sa_tour.cpp の <code>score += gain</code>）と、誤差がたまります。最後に <code>evaluate</code> で計算し直した値と、許容誤差つきで照合します。</li></ul>
+<h3 id="sa-undo">棄却したら、盤面も点数もキャッシュも全部戻す</h3>
+<p>棄却で戻し忘れると、状態が点数と食い違ったまま走り続けます。エラーにも警告にもならず、点が伸びないだけで気づきにくい間違いです。戻すものは、盤面、score、そこから計算したキャッシュ（行ごとの合計、使用回数など）の全部です。</p>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">anneal のラムダ</div><p><strong>棄却のとき</strong> 自分で戻す。書き換える前に accept を呼ぶ書き方なら、戻すものがない</p><p><strong>受理のとき</strong> 自分で状態と score を更新する</p></div><div class="mb-card"><div class="mb-card-title">search_forward</div><p><strong>棄却のとき</strong> 何も呼ばれない。propose は状態を変えない</p><p><strong>受理のとき</strong> <code>apply</code> が状態と score を更新する</p></div><div class="mb-card"><div class="mb-card-title">search_reversible</div><p><strong>棄却のとき</strong> <code>undo(move)</code> が書き換えを戻す</p><p><strong>受理のとき</strong> <code>commit(move)</code> が score を更新する（状態は trial で書き換わっている）</p></div><div class="mb-card"><div class="mb-card-title">trial が nullopt</div><p><strong>棄却のとき</strong> 自分で戻す（undo は呼ばれない）</p></div></div>
+<p>悪い例は、先に書き換えて、棄却で戻していません。玩具の問題で実測すると、報告された点 2265908066 に対して最初から計算し直した点は 12378（最適 15322）で、検算で気づけます。良い例は、棄却したらすぐ戻します（報告 15321、計算し直した点 15321、最適 15322 で一致しました）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre class="mb-diff"><code class="nohighlight"><span class="ctx">long long gain = 1LL * w[i] * v[j] + 1LL * w[j] * v[i] - 1LL * w[i] * v[i] - 1LL * w[j] * v[j]; // 新 - 旧。良くなれば正</span>
+<span class="ctx">std::swap(v[i], v[j]);                      // 先に書き換える</span>
+<span class="del">if (!ahc_sa::accept(static_cast&lt;double&gt;(gain), t, rng)) return; // 棄却したのに戻していない</span>
+<span class="add">if (!ahc_sa::accept(static_cast&lt;double&gt;(gain), t, rng)) { std::swap(v[i], v[j]); return; } // 棄却したら戻す</span>
+<span class="ctx">score += gain;</span></code></pre></div>
+<h3 id="sa-undo-whole">列全体を作り直しても速い問題</h3>
+<p>操作列のように、全体を頭から計算しても軽い問題は、差分を書かずに「コピー、変更、頭から計算、不採用ならコピーを戻す」で書けます（sa_sequence.cpp、beam_then_climb.cpp）。戻し忘れが起きにくい書き方です。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto saved = v;                            // 戻す用のコピー
+std::swap(v[i], v[j]);                     // 変更
+long long next = evaluate(v);              // 頭から全部計算し直す
+if (!ahc_sa::accept(static_cast&lt;double&gt;(next - score), t, rng)) { v = std::move(saved); return; } // 棄却ならコピーを戻す
+score = next;
+if (score &gt; best_score) { best_score = score; best = v; }</code></pre></div>
+<h3 id="sa-undo-log">複数のセルを書き換えるとき</h3>
+<p><code>UndoLog</code>（<a href="#sa-parts">任意部品</a>）が、書き換えたセルのアドレスと元の値を覚えて、後ろから戻します。覚えたアドレスを使い続けるので、<code>undo()</code> か <code>commit()</code> が終わるまで、対象の vector を再確保（push_back や resize）しないでください。</p>
+<h3 id="sa-best">最良解は自分で残す（anneal）：search_* は answer() で残る</h3>
+<p>焼きなましは、最良のあとに悪化する手も受理します。終わったときの状態は最良とは限りません。出力するのは最後の状態ではなく、保存しておいた最良解です。</p>
+<h3 id="sa-best-anneal">anneal のラムダ：改善したときに自分で保存する</h3>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">if (score &gt; best_score) { best_score = score; best = v; } // 最良解は自分で残す</code></pre></div>
+<ul><li>比較は受理して score を更新した後に行います。gain の計算の前や、棄却の分岐に置くと、最良を取りこぼすか、状態と合わない解を保存します。</li><li>最良の点数は score と同じ型で持ちます（<code>long long</code> の score なら <code>long long</code>）。</li><li>保存を忘れて最後の状態を出力すると、最良より悪い解を出します。玩具の問題で実測すると、既定の温度（100 から 1）では最良 15322 に対して最後の状態は 15313、cold を 20 にすると最良 15223 に対して最後は 14894 でした。</li><li>罰則を時間で変えている場合（sa_sequence.cpp）は、罰則つきの score では時刻をまたいで比べられません。最良は、罰則を除いた本当の目的（合法で全部踏んだ列の手数）で比べ、採否を決める前に保存します。棄却して戻しても、答えとしては残ります。</li></ul>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">// 合法で短い列は、採否を決める前に保存する（不採用で戻しても、答えとしては残る）。
+if (e.done &amp;&amp; e.outside == 0 &amp;&amp; e.used &lt; static_cast&lt;int&gt;(best.size())) best.assign(seq.begin(), seq.begin() + e.used);</code></pre></div>
+<h3 id="sa-best-search">search_forward / search_reversible：answer() が保存される</h3>
+<ul><li>枠が、最初と、<code>state.score</code> が最良を<strong>超えた</strong>（同点では更新しない）たびに <code>state.answer()</code> を呼んで値で保存します。出力に要るものを、コピーして返します。</li><li>戻り値は、その最良の <code>answer()</code> です。<code>stats.best_score</code> が最良の点数（long double）です。</li><li><code>score</code> を更新し忘れると、最初の解が返ります。玩具の問題で apply の <code>score += m.delta</code> を消すと、状態は 15308 まで進んでいるのに、戻り値は初期解の 10906 のままで、improvements は 0 でした。<code>stats.initial_score == stats.best_score</code> なら、これを疑います。</li></ul>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">long long bests = 0;
+void on_best(const Move&amp;) { ++bests; }         // 最良解が更新されたときだけ呼ばれる（任意）</code></pre></div>
+<p>State に <code>on_best(move)</code> を書くと、最良を更新した手を apply（commit）した直後に呼ばれます。書かなくても構いません（実測：呼び出し回数 122、<code>stats.improvements</code> も 122）。最良のときだけ追加の記録を取りたいときに使います。</p>
+<h3 id="sa-time">期限と poll：Timer を作ってからの絶対時刻。poll を重い近傍で下げる</h3>
+<ul><li><code>limit_ms</code> は Timer を作ってから測った絶対値です。入力を読んだ時間も、初期解づくりの時間も含みます。<code>anneal</code> を呼んだ時点で期限を過ぎていれば、何もせずに返ります。</li><li>Timer を入力の後に作ると、入力にかかった分だけ期限を超えます（入力に 600 ms かかる仮定で、期限 1000 ms の実行が、Timer を入力の前に作ると 1000 ms、後に作ると 1600 ms）。詳しくは<a href="#common-timer">共通の節</a>。</li></ul>
+<h3 id="sa-time-poll">poll</h3>
+<p><code>poll</code>（既定 256）は、何手ごとに時計を見るかです。時計を見るのは poll 手に 1 回なので、1 手が重いと期限を超えます。最大の超過は poll × 1 手の時間です。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto heavy = ahc_sa::tuned(2000 - ahc_sa::time_reserve_ms, 100, 1, 1); // 重い近傍：毎回時計を見る</code></pre></div>
+<ul><li>1 手が約 1 ms の近傍で期限 500 ms（実測）：poll = 256 は 562 ms で終わり、poll = 1 は 500 ms で終わりました。</li><li>poll を 1 にすると、t と progress も毎回更新されます。</li><li>step（ラムダ）の中で長い探索をするときは、内側でも期限を見ます。<code>anneal</code> は step が返るまで時計を見られません。</li></ul>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">ahc_sa::anneal(timer, cfg, [&amp;](double) {
+    for (int k = 0; k &lt; 1000000; ++k) {
+        if ((k &amp; 63) == 0 &amp;&amp; timer.ms() &gt;= cfg.limit_ms) return; // 期限を過ぎたら、状態を整えて抜ける
+    }
+});</code></pre></div>
+<h3 id="sa-time-steps">P_STEPS（デバッグ用）</h3>
+<p><code>P_STEPS=N</code> を正にすると、N 手で冷却します（時間に依らず再現しやすい）。時計の期限も守るので、期限が先に来れば途中で終わります。実測：<code>P_STEPS=1000000</code> で attempts がちょうど 1000000、<code>P_TL=10 P_STEPS=1000000000</code> では 10 ms で止まりました。</p>
+<h3 id="sa-time-stats">Stats</h3>
+<p>search_forward / search_reversible に渡す <code>Stats</code> の中身です。anneal の型では自分で数えます。</p>
+<table><thead><tr><th class="mb-rowlabel">項目</th><th>意味</th></tr></thead><tbody><tr><td class="mb-rowlabel"><code>attempts</code></td><td>propose / trial を呼んだ回数</td></tr><tr><td class="mb-rowlabel"><code>scored</code></td><td>そのうち手が作れた（nullopt でなかった）回数</td></tr><tr><td class="mb-rowlabel"><code>accepted</code></td><td>受理した回数。gain &gt;= 0（0 を含む）の手も数える</td></tr><tr><td class="mb-rowlabel"><code>improvements</code></td><td>最良を更新した回数</td></tr><tr><td class="mb-rowlabel"><code>initial_score</code>、<code>best_score</code></td><td>最初と最良の点数（long double）</td></tr></tbody></table>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">if (ahc_sa::param("STATS", 0))
+    std::cerr &lt;&lt; "attempts=" &lt;&lt; stats.attempts &lt;&lt; " scored=" &lt;&lt; stats.scored
+              &lt;&lt; " accepted=" &lt;&lt; stats.accepted &lt;&lt; " new_bests=" &lt;&lt; stats.improvements
+              &lt;&lt; " init=" &lt;&lt; stats.initial_score &lt;&lt; " best=" &lt;&lt; stats.best_score &lt;&lt; '\n';</code></pre></div>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">accepted / scored がほぼ 0（実測 0.0005%）</div><p><strong>疑うこと</strong> 温度が小さすぎる（単位が違う）。または近傍がほとんど悪化する手</p></div><div class="mb-card"><div class="mb-card-title">accepted / scored がほぼ 1（実測 99.3%）</div><p><strong>疑うこと</strong> 温度が大きすぎる。最後まで乱歩になり、最良が初期解のまま近くに残る</p></div><div class="mb-card"><div class="mb-card-title">scored / attempts が小さい</div><p><strong>疑うこと</strong> propose が nullopt を多く返している。近傍の作り方を直す</p></div><div class="mb-card"><div class="mb-card-title">improvements が 0、<code>best_score == initial_score</code></div><p><strong>疑うこと</strong> 最初の解が返っている。score を更新していない（apply / commit の中）</p></div><div class="mb-card"><div class="mb-card-title">attempts が想像より少ない</div><p><strong>疑うこと</strong> 1 手が重い。または、初期解づくりなど anneal の前に時間を使っている</p></div></div>
+<p>sa_tour_forward.cpp（約 1.9 秒）の実測は attempts = 105783808、scored = 105246862、accepted = 1244238（1.2%）、improvements = 847、init = −104708、best = −10714.5 でした。受理率の目安は問題で変わります。上の表のとおり、この問題では 0.2 から 9% で成績がほぼ同じでした。</p>
+<h3 id="sa-parts">任意部品：temperature_for_loss、weighted_index、UndoLog</h3>
+<p>どれも sa.cpp の中の独立した部品で、使わなければ関数や型だけを削除できます。</p>
+<h3 id="sa-parts-temp">temperature_for_loss(loss, probability)</h3>
+<p>悪化幅 $\mathit{loss}$ の手を確率 $p$ で受理する温度、$-\mathit{loss}/\ln p$ を返します。$\mathit{loss} &gt; 0$ かつ $0 &lt; p &lt; 1$ が条件で、外れると assert で止まります（NDEBUG を定義していないとき）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">double hot = ahc_sa::temperature_for_loss(100, 0.3); // 83.06（悪化幅 100 を 30% 受理する温度）</code></pre></div>
+<p>実測：<code>exp(-100 / 83.05)</code> は 0.3000 でした。</p>
+<h3 id="sa-parts-weighted">weighted_index(rng, weights)</h3>
+<p>重みに比例して番号を選びます。<code>std::array&lt;unsigned, N&gt;</code> を渡し、重みが全部 0 のときは <code>N</code>（範囲外）を返します。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">auto kind = ahc_sa::weighted_index(rng, std::array&lt;unsigned, 3&gt;{6, 3, 1});</code></pre></div>
+<p>10 万回で 59927、29960、10113 回（6 : 3 : 1）でした。全部 0 なら 3 が返るので、<code>switch</code> や配列の添字に使う前に、重みを 0 にしうるなら範囲を確かめます。</p>
+<h3 id="sa-parts-undolog">UndoLog&lt;T&gt;</h3>
+<p><code>set(cell, value)</code> が元の値とアドレスを覚えて書き換え、<code>commit()</code> が履歴を捨て、<code>undo()</code> が後ろから戻します。同じセルを 2 回書き換えても、逆順に戻すので正しく戻ります。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">struct State {
+    long long score = 0;
+    std::vector&lt;int&gt; cell;
+    ahc_sa::UndoLog&lt;int&gt; log;  // 書き換えたセルのアドレスと元の値。cell は再確保しない
+    std::vector&lt;int&gt; answer() const { return cell; }
+    struct Move { long long delta; };
+    std::optional&lt;Move&gt; trial(ahc_sa::Rng&amp; rng) {
+        long long delta = 0;
+        for (int k = 0; k &lt; 3; ++k) {
+            int p = rng.index(n), x = rng.index(10);
+            delta += std::abs(cell[p] - target[p]) - std::abs(x - target[p]); // 今の値を読んでから書く。同じセルを 2 回選んでも合う
+            log.set(cell[p], x);
+        }
+        return Move{delta};
+    }
+    void commit(const Move&amp; m) { log.commit(); score += m.delta; }
+    void undo(const Move&amp;) { log.undo(); }
+};</code></pre></div>
+<p>この State を search_reversible に渡して、差分の点と最初から計算し直した点が一致することを確かめました。<code>cell</code> は再確保しません。State をコピーや移動するのは、履歴が空のとき（undo か commit の後）にします。</p>
+<h2 id="sa-trouble">焼きなましのエラーとチェックリスト</h2>
+<p>コンパイルエラーとよくある間違い、動かす前に確かめることです。</p>
+<h3 id="sa-errors">コンパイルエラーとよくある間違い：最初のエラーだけを読む</h3>
+<p>テンプレートの型は、ラムダや State の形をコンパイル時に確かめます。形が違うと、エラーは sa.cpp の中の行（<code>else step(t);</code> など）に出ます。その上の <code>required from here</code> の行が、自分のコードの呼び出し位置です。2 つ目以降のエラーは、1 つ目が連鎖したものが多いので、1 つ目を直して再コンパイルします。</p>
+<h3 id="sa-errors-compile">コンパイルエラー（g++ 13.3 の実際の文面）</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title"><code>no match for call to ‘(main()::&lt;lambda()&gt;) (double&amp;)’</code>（sa.cpp の <code>else step(t);</code>）。<code>&lt;lambda(double, double, int)&gt;</code> のこともある</div><p><strong>原因</strong> anneal に渡すラムダの引数の形が違う（0 個、3 個以上）</p><p><strong>直し方</strong> <code>[&amp;](double t)</code> か <code>[&amp;](double t, double progress)</code> にする</p></div><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘anneal(ahc_sa::Config&amp;, ahc_sa::Timer&amp;, main()::&lt;lambda(double)&gt;)’</code></div><p><strong>原因</strong> 引数の順が違う</p><p><strong>直し方</strong> <code>anneal(timer, cfg, ラムダ)</code></p></div><div class="mb-card"><div class="mb-card-title"><code>too few arguments to function ‘bool ahc_sa::accept(double, double, Rng&amp;)’</code></div><p><strong>原因</strong> accept に rng を渡していない</p><p><strong>直し方</strong> <code>accept(gain, t, rng)</code></p></div><div class="mb-card"><div class="mb-card-title"><code>‘struct State’ has no member named ‘score’</code>（<code>answer</code>、<code>propose</code>、<code>apply</code> のときも同じ形）</div><p><strong>原因</strong> search_forward の State に、その名前のメンバがない（打ち間違いを含む）</p><p><strong>直し方</strong> 5 つ（score、answer()、propose、apply、Move の delta）がそろっているか見る</p></div><div class="mb-card"><div class="mb-card-title"><code>no match for ‘operator!’ (operand type is ‘State::Move’)</code>（続けて <code>base operand of ‘-&gt;’ has non-pointer type</code>）</div><p><strong>原因</strong> propose が <code>std::optional&lt;Move&gt;</code> ではなく Move を返している</p><p><strong>直し方</strong> 戻り値を <code>std::optional&lt;Move&gt;</code> にし、手が作れないときは <code>std::nullopt</code></p></div><div class="mb-card"><div class="mb-card-title"><code>‘struct State::Move’ has no member named ‘delta’</code></div><p><strong>原因</strong> Move に点差のメンバ delta がない（gain など別の名前にした）</p><p><strong>直し方</strong> メンバ名を <code>delta</code> にする</p></div><div class="mb-card"><div class="mb-card-title"><code>no matching function for call to ‘search_forward(State&amp;, ahc_sa::Timer&amp;, ahc_sa::Config&amp;, ahc_sa::Rng&amp;)’</code></div><p><strong>原因</strong> Stats の引数がない</p><p><strong>直し方</strong> <code>ahc_sa::Stats stats;</code> を作って最後に渡す</p></div><div class="mb-card"><div class="mb-card-title"><code>‘struct State’ has no member named ‘undo’</code>（<code>trial</code> のときも同じ形）。search_forward に reversible 用の State を渡すと <code>no member named ‘propose’</code> と <code>‘apply’</code></div><p><strong>原因</strong> search_reversible の State に <code>trial</code>、<code>commit</code>、<code>undo</code> がない。または関数を取り違えた</p><p><strong>直し方</strong> 関数名と State のメンバを合わせる</p></div><div class="mb-card"><div class="mb-card-title"><code>reference to ‘Timer’ is ambiguous</code>（<code>Rng</code> も同じ）</div><p><strong>原因</strong> ビームと焼きなましを両方貼って、<code>using namespace ahc_beam;</code> と <code>using namespace ahc_sa;</code> を両方書いた</p><p><strong>直し方</strong> どちらか片方だけ <code>using</code> し、もう片方は <code>ahc_sa::Timer</code> のように名前を付けて呼ぶ（beam_then_climb.cpp）。<code>using</code> を片方だけにすると通ることを確かめました</p></div></div>
+<p>これらの文面は、確かめ用の完全なプログラムの 1 か所だけを書き間違えて、<code>g++ -std=c++20</code> で出た 1 行目から取りました。</p>
+<h3 id="sa-errors-silent">通ってしまう間違い（コンパイルも実行もできる）</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">棄却のとき戻していない</div><p><strong>起きること（実測）</strong> score と盤面が食い違う。玩具で、報告 2265908066 に対して計算し直すと 12378（<a href="#sa-undo">棄却したら全部戻す</a>）</p><p><strong>直し方</strong> 棄却の分岐で戻す。<code>P_CHECK=1</code> で検算する</p></div><div class="mb-card"><div class="mb-card-title">点差の符号が逆</div><p><strong>起きること（実測）</strong> 悪化を改善とみなす。報告 13911 に対して実際 7901。accept だけ逆なら 11254 で止まる（最適 15322）</p><p><strong>直し方</strong> 新 − 旧にする（<a href="#sa-gain">点差の符号と型</a>）</p></div><div class="mb-card"><div class="mb-card-title">温度の桁違い</div><p><strong>起きること（実測）</strong> 熱すぎる（100000 から 10000）と受理率 99.3%、距離 90291（初期解 104708）。冷たすぎる（0.01 から 0.001）と山登りと同じ 11913</p><p><strong>直し方</strong> 悪化幅を測って hot、cold を決める（<a href="#sa-temp">温度</a>）</p></div><div class="mb-card"><div class="mb-card-title">最良解を保存せず最後の状態を出す</div><p><strong>起きること（実測）</strong> 最良 15322 に対して 15313。cold が高いと 15223 に対して 14894</p><p><strong>直し方</strong> 改善したときに保存し、保存したものを出力する（<a href="#sa-best">最良解</a>）</p></div><div class="mb-card"><div class="mb-card-title">search_* で score を更新しない</div><p><strong>起きること（実測）</strong> 状態は進むのに、初期解が返る（10906 のまま、improvements 0）</p><p><strong>直し方</strong> apply（commit）で <code>score += m.delta</code></p></div><div class="mb-card"><div class="mb-card-title">Timer を入力の後に作った</div><p><strong>起きること（実測）</strong> 期限 1000 ms の実行が、入力 600 ms で 1600 ms</p><p><strong>直し方</strong> main の最初、入力の前に作る（<a href="#common-timer">共通の節</a>）</p></div><div class="mb-card"><div class="mb-card-title">ラムダの引数を <code>int</code> にした</div><p><strong>起きること（実測）</strong> <code>[&amp;](int t)</code> は温度を int に切り捨て、<code>[&amp;](double t, int progress)</code> は progress が常に 0。どちらも警告なしでコンパイルが通る（<code>-Wall -Wextra</code>）</p><p><strong>直し方</strong> どちらも <code>double</code> で受ける</p></div><div class="mb-card"><div class="mb-card-title">重い近傍なのに poll が既定のまま</div><p><strong>起きること（実測）</strong> 1 手 1 ms で期限 500 ms が 562 ms</p><p><strong>直し方</strong> poll を 1 にする：<code>tuned(期限, hot, cold, 1)</code>（<a href="#sa-time">時間と統計</a>）</p></div><div class="mb-card"><div class="mb-card-title">罰則の重みを変えたのに score を計算し直さない</div><p><strong>起きること（実測）</strong> 重みが変わった手の gain に、偽の点差が混ざる</p><p><strong>直し方</strong> 重みが変わったら score も計算し直す（<a href="#sa-progress">progress</a>）</p></div></div>
+<h3 id="sa-check">動かす前のチェックリスト</h3>
+<ul><li><code>ahc_sa::Timer</code> を、入力を読む前に作った。</li><li>期限は <code>2000 - ahc_sa::time_reserve_ms</code> のように、公式の制限から余裕を引いた。</li><li>初期解は合法で、<code>score</code>（と最良の点数）を初期解から計算して入れた。</li><li>gain は「新 − 旧」で、良くなれば正。最小化は score = −費用にした。</li><li>整数の差は符号付きの型で引き、accept に渡す直前に <code>static_cast&lt;double&gt;</code> した。</li><li>hot と cold は、点差と同じ単位で決めた（悪化幅を測った）。山登りにしたいときだけ 0 にした。</li><li>棄却したら、盤面、score、キャッシュを全部戻した（search_reversible は undo、trial が nullopt を返すときは自分で戻す）。</li><li>anneal の型は改善したときに最良解を保存し、出力は最良解にした。search_* は apply / commit で score を更新した。</li><li>重い近傍は poll を 1 にし、長い step の中でも期限を見た。</li><li>差分で持った点数を、最良解の最初からの計算と照合する検算（<code>P_CHECK=1</code>）を入れ、一致することを確かめた。</li><li>Stats（または自分で数えた値）で、受理率が 0 や 1 に張り付いていないことを見た。</li><li>提出前に <code>P_</code> の環境変数に頼る値を、tune.py の結果で <code>tuned</code> の数字に書き戻した。</li></ul>
+<h2 id="sa-example">例：巡回路（sa_tour.cpp）は anneal にラムダを渡す型の見本</h2>
+<p>200 点のユークリッド巡回路です。目的は距離の最小化なので、score = −距離で最大化します。全体は次のとおりです（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_tour.cpp">GitHub</a>）。</p>
+<details class="mb-more"><summary>全体を見る</summary>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre data-file="sa_tour.cpp"><code class="language-cpp">// 焼きなましの例 1　anneal にラムダを渡す型。迷ったらこの形で書く。
+// 問題はユークリッド巡回路。入力　N と N 個の x y。出力は 0 始まりの訪問順。入力例は inputs/tour.txt。
+// 目的は距離の最小化なので、score = -距離 として最大化する。
+// 手元で動かす　g++ -std=c++20 -O2 sa_tour.cpp &amp;&amp; ./a.out &lt; inputs/tour.txt
+// 提出するときは、下の #include の行を sa.cpp の中身に置き換える（python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp ahc/templates/samples/sa_tour.cpp -o main.cpp でもよい）。
+#include "../sa.cpp"
+
+// 状態はグローバル変数に置く。
+int n;
+std::vector&lt;std::vector&lt;double&gt;&gt; dist;
+std::vector&lt;int&gt; order;     // 今の訪問順
+double score;               // 今の点数（-距離）
+std::vector&lt;int&gt; best;      // 最良の訪問順
+double best_score;
+
+double evaluate(const std::vector&lt;int&gt;&amp; path) {
+    double value = 0;
+    for (int i = 0; i &lt; n; ++i) value -= dist[path[i]][path[(i + 1) % n]];
+    return value;
+}
+
+int main() {
+    ahc_sa::Timer timer; // 入力を読む前に作る
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    if (!(std::cin &gt;&gt; n) || n &lt; 1) return 1;
+    std::vector&lt;double&gt; x(n), y(n);
+    for (int i = 0; i &lt; n; ++i) if (!(std::cin &gt;&gt; x[i] &gt;&gt; y[i])) return 1;
+    dist.assign(n, std::vector&lt;double&gt;(n));
+    for (int i = 0; i &lt; n; ++i)
+        for (int j = 0; j &lt; n; ++j) dist[i][j] = std::hypot(x[i] - x[j], y[i] - y[j]);
+
+    // 合法な初期解と、その点数。
+    order.resize(n);
+    std::iota(order.begin(), order.end(), 0);
+    score = evaluate(order);
+    best = order;
+    best_score = score;
+
+    // 期限は Timer を作ってからの ms。温度は点差（距離）の単位で、100 から 1 へ下げる。
+    auto cfg = ahc_sa::tuned(2000 - ahc_sa::time_reserve_ms, 100, 1);
+    ahc_sa::Rng rng;
+    if (n &gt;= 4) ahc_sa::anneal(timer, cfg, [&amp;](double t) {
+        // 近傍　2-opt で区間 [l, r] を反転する。距離が対称なので、外側の 2 辺だけが変わる。
+        int l = 1 + rng.index(n - 1), r = 1 + rng.index(n - 1);
+        if (l &gt; r) std::swap(l, r);
+        if (l == r || (l == 1 &amp;&amp; r == n - 1)) return;
+        int a = order[l - 1], b = order[l], c = order[r], d = order[(r + 1) % n];
+        double gain = dist[a][b] + dist[c][d] - dist[a][c] - dist[b][d];
+        if (!ahc_sa::accept(gain, t, rng)) return; // 不採用。状態を変えていないので戻すものはない
+        std::reverse(order.begin() + l, order.begin() + r + 1);
+        score += gain;
+        if (score &gt; best_score) { best_score = score; best = order; }
+    });
+
+    // P_CHECK=1 で、差分で求めた最良の点数を最初から計算し直して照合する。
+    if (ahc_sa::param("CHECK", 0) &amp;&amp; std::abs(evaluate(best) - best_score) &gt; 1e-6 * std::max(1.0, std::abs(best_score))) return 2;
+    for (int i = 0; i &lt; n; ++i) std::cout &lt;&lt; best[i] &lt;&lt; (i + 1 == n ? '\n' : ' ');
+    if (ahc_sa::param("STATS", 0)) std::cerr &lt;&lt; "best=" &lt;&lt; best_score &lt;&lt; '\n';
+}
+</code></pre></div>
+</details>
+<h3 id="sa-ex-parts">部分ごとの説明</h3>
+<ul><li><strong>状態はグローバル変数</strong>：<code>order</code>（今の訪問順）、<code>score</code>（今の点数）、<code>best</code> と <code>best_score</code>（最良）。ラムダはこれらを <code>[&amp;]</code> で使います。</li><li><strong>Timer は最初の行</strong>：<code>ahc_sa::Timer timer;</code> の後で入力を読んでいます。</li><li><strong>初期解</strong>：0, 1, 2, … の順（距離 104708）。<code>score = evaluate(order)</code> で点数を入れ、<code>best</code> も同じにします。</li><li><strong>cfg</strong>：<code>tuned(2000 - ahc_sa::time_reserve_ms, 100, 1)</code>。温度は距離の単位です。</li><li><strong>近傍と gain</strong>：区間 [l, r] を反転する 2-opt。距離が対称なので、外側の 2 辺の差 <code>dist[a][b] + dist[c][d] - dist[a][c] - dist[b][d]</code> だけが gain です。</li></ul>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-cpp">double gain = dist[a][b] + dist[c][d] - dist[a][c] - dist[b][d];
+if (!ahc_sa::accept(gain, t, rng)) return; // 不採用。状態を変えていないので戻すものはない
+std::reverse(order.begin() + l, order.begin() + r + 1);
+score += gain;
+if (score &gt; best_score) { best_score = score; best = order; }</code></pre></div>
+<ul><li><strong>棄却</strong>：<code>accept</code> の前に何も書き換えていないので、<code>return</code> だけで戻したことになります。</li><li><strong>受理</strong>：<code>std::reverse</code> で反転し、<code>score += gain</code>、最良なら <code>best = order</code>。</li><li><strong>検算と出力</strong>：<code>P_CHECK=1</code> で最良の距離を最初から計算し直して照合します。<code>P_STATS=1</code> で最良の点を stderr に出します。</li></ul>
+<h3 id="sa-ex-run">実行例</h3>
+<p>手元の PC（g++ 13.3、<code>-O2</code>）での実測です。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash">cd ahc/templates/samples
+g++ -std=c++20 -O2 sa_tour.cpp -o a.out
+P_STATS=1 P_CHECK=1 ./a.out &lt; inputs/tour.txt</code></pre></div>
+<p>出力は 200 個の番号（0 1 43 153 116 188 14 69 54 34 … の順）で、stderr に <code>best=-10689.8</code>（距離 10689.8）が出ます。4 回の実測は −10689.8、−10648、−10692.5、−10591.5 で、約 1.90 秒でした。初期解の距離は 104708 で、約 10 分の 1 になります。<code>P_T0=0 P_T1=0</code>（山登り）では −12028.3 でした。</p>
+<h3 id="sa-ex-others">ほかの例</h3>
+<ul><li><a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_tour_forward.cpp">sa_tour_forward.cpp</a>：同じ問題を search_forward で書いた例。<code>P_STATS=1</code> で Stats を出す（実測は<a href="#sa-time">時間と統計</a>の数字）。</li><li><a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/sa_sequence.cpp">sa_sequence.cpp</a>：操作列そのものを状態にし、列をコピーして変更し、頭から計算し直す例。罰則を progress で重くし、最良は罰則なしの手数で保存する（実測 answer = 111 手）。</li><li><a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/beam_then_climb.cpp">beam_then_climb.cpp</a>：ビームで作った手順を、残り時間で山登り（<code>tuned(期限, 0, 0)</code>）で縮める例。beam.cpp と sa.cpp を 1 つのファイルに貼り、<code>using namespace</code> をビーム側だけにする（実測 beam = 119 手から climb = 117 手）。</li></ul>
+<h2 id="tools">調整と確認の道具：run.py、tune.py、bundle.py、テスト</h2>
+<h3 id="tools-run">run.py と tune.py</h3>
+<p>多数の seed を並列に回して点を比べる run.py と、<code>param()</code> の値を自動で探す tune.py です。使い方は <a href="../usage.html">usage.html</a>（<a href="../usage.html#tune">tune.py</a>）に書いてあります。テンプレートの <code>param("W1", 1.0)</code> や <code>tuned(…)</code> の値は、<code>K=V</code> と書くだけで <code>P_K</code> として渡ります。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash"># 基準を保存し、重みを 1 つ変えて比べる
+python3 ~/kyopro/ahc/run.py -s 0-49 --save base
+python3 ~/kyopro/ahc/run.py -s 0-49 --base base W1=3
+# 重みとビーム幅を自動で探す（TL を短くして試行回数を稼ぐ）
+python3 ~/kyopro/ahc/tune.py W1=-5:5 WIDTH=100:1000:int TL=500 -s 0-29 -n 50</code></pre></div>
+<h3 id="tools-bundle">bundle.py</h3>
+<p><a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/scripts/bundle.py">bundle.py</a> は、<code>#include "../beam.cpp"</code> のようなテンプレートの include を展開して、提出用の 1 ファイルを作ります。<code>--acc</code> を付けると acc の main.cpp の頭が付き、そのまま提出できる形になります（詳しくは<a href="#common">貼り方と共通の部品</a>）。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash">python3 ahc/templates/scripts/bundle.py --acc acc/cpp/main.cpp -I ahc/templates/samples mine.cpp -o main.cpp
+g++ -std=gnu++20 -O2 -I ac-library main.cpp</code></pre></div>
+<h3 id="tools-test">テンプレートを変えたときのテスト</h3>
+<p>テンプレートを直したら、テストで例がまだ動くかを確かめます。<code>--quick</code> は g++ だけの軽い版、<code>-k</code> は名前に含まれる文字列で絞ります。この説明書の例のプログラムは <code>-k manual</code> で確かめられます。詳しくは <a href="https://github.com/Misodango/kyopro/blob/main/ahc/tests/README.md">ahc/tests/README.md</a>。</p>
+<div class="mb-code"><button type="button" class="mb-math-copy mb-copy" aria-label="コードをコピー">コピー</button><pre><code class="language-bash">python3 ahc/tests/run_all.py --quick
+python3 ahc/tests/run_all.py -k manual -v</code></pre></div>
+<h2 id="trouble">困ったとき：症状から原因と直し方を引く</h2>
+<p>症状から、原因と直し方を引きます。詳しい説明へのリンクが付いています。</p>
+<h3 id="trouble-beam">ビームサーチ</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">出力が空、<code>best.passes == 0</code></div><p><strong>原因</strong> <code>depth</code> を決め打ちしたが、手数が <code>depth</code> より前に尽きた。探索が完走扱いにならず、予備解もない。</p><p><strong>直し方</strong> 何もしない手を出すか、途中の最良を保存する。予備解を探索の前に用意する。</p><p>詳しくは<a href="#beam-end">手数が決まっていない問題</a>。</p></div><div class="mb-card"><div class="mb-card-title">WA（同じタイルや同じマスを再訪する）</div><p><strong>原因</strong> 最初のマス（タイル）を通った扱いにしていない。または <code>apply</code> が盤面を更新し忘れている。</p><p><strong>直し方</strong> <code>root</code> の盤面と hash を子と同じ作り方にする。</p><p>詳しくは<a href="#beam-example">例：AHC002</a>、<a href="#beam-hash">hash</a>。</p></div><div class="mb-card"><div class="mb-card-title">WA（出力に変な文字、範囲外）</div><p><strong>原因</strong> 何もしない手（<code>dir = -1</code>）を出力から除いていない。<code>"UDLR"[-1]</code> は配列の外を読む。</p><p><strong>直し方</strong> <code>m.dir != STOP</code> のものだけ <code>"UDLR"[m.dir]</code> で出力する。</p><p>詳しくは<a href="#beam-end">手数が決まっていない問題</a>。</p></div><div class="mb-card"><div class="mb-card-title">WA（動けない手を含む途中の答え）</div><p><strong>原因</strong> <code>timed_out</code> や候補が尽きた回の <code>final_trace</code> を、そのまま出している。</p><p><strong>直し方</strong> <code>try_widths</code> を使う（完走した回だけ数える）。自分で <code>search</code> の結果を使うなら <code>complete</code> を確かめる。</p><p>詳しくは<a href="#beam-result">結果の読み方</a>。</p></div><div class="mb-card"><div class="mb-card-title">思ったより点が低い。<code>best_rank</code> と出力の得点が違う</div><p><strong>原因</strong> 評価値と真の得点が混ざっている（罰や見積もりを真の得点に写した）。</p><p><strong>直し方</strong> 真の得点を別に持ち、最後の層の評価値を真の得点にする。答えを頭から打ち直して、<code>best_rank</code> と比べる。</p><p>詳しくは<a href="#beam-rank">評価値と真の得点は別物</a>。</p></div><div class="mb-card"><div class="mb-card-title">幅を上げても点が変わらない。<code>copied</code> が層の数と同じ</div><p><strong>原因</strong> hash が定数に近い。各層に 1 個しか残っていない。</p><p><strong>直し方</strong> hash を盤面から作る。<code>assert</code> で照合する。</p><p>詳しくは<a href="#beam-hash">hash</a>。</p></div><div class="mb-card"><div class="mb-card-title"><code>apply</code> の <code>assert</code>（hash の照合）が落ちる</div><p><strong>原因</strong> root と子で hash の作り方が違う（元の位置を消し忘れ、種類 1 の <code>cell</code> の意味が違う）。</p><p><strong>直し方</strong> 同じ種類・同じ <code>cell</code> の意味にそろえる。</p><p>詳しくは<a href="#beam-hash">hash</a>。</p></div><div class="mb-card"><div class="mb-card-title">最小化の問題で、いちばん悪い解が出る</div><p><strong>原因</strong> 評価値を正の費用のまま <code>emit</code> した（既定は評価値が高い方を良いとする）。</p><p><strong>直し方</strong> 評価値を −費用にする。<code>better</code> を替えるなら <code>try_widths</code> の <code>is_better</code> も揃える。</p><p>詳しくは<a href="#beam-extra">任意の引数</a>。</p></div><div class="mb-card"><div class="mb-card-title">時間いっぱいかかる、TLE</div><p><strong>原因</strong> 幅が大きすぎる、State が重い、期限の既定が 2 秒制限の値のまま。</p><p><strong>直し方</strong> 幅を下げる。<code>stats.copied × sizeof(State)</code> を見る。制限が 2 秒でないなら <code>deadline(param("TL", 制限 - time_reserve_ms))</code>。</p><p>詳しくは<a href="#beam-time">時間と幅</a>。</p></div><div class="mb-card"><div class="mb-card-title">実行するたびに点が揺れる</div><p><strong>原因</strong> 期限いっぱいで走る幅。<code>finish_margin</code> による打ち切りの位置が実行ごとに変わる。遅い日は間に合わず幅 1 の答えに戻る。</p><p><strong>直し方</strong> 期限に余裕のある幅にする。</p><p>詳しくは<a href="#beam-time">時間と幅</a>。</p></div><div class="mb-card"><div class="mb-card-title"><code>*best.best_rank</code> で落ちる、変な値</div><p><strong>原因</strong> <code>passes == 0</code> のとき <code>best_rank</code> は値なし。</p><p><strong>直し方</strong> <code>best.passes &gt; 0</code> を確かめてから使う。</p><p>詳しくは<a href="#beam-result">結果の読み方</a>。</p></div><div class="mb-card"><div class="mb-card-title">最後の層の 1 位が、目標を踏み残している</div><p><strong>原因</strong> 見積もりが終わるまで正になっていない、または <code>depth</code> が足りない。</p><p><strong>直し方</strong> 見積もりを正にし、答えは頭から検算して使う（beam_goal.cpp）。</p><p>詳しくは<a href="#beam-end">手数が決まっていない問題</a>。</p></div><div class="mb-card"><div class="mb-card-title">コンパイルエラー、<code>couldn’t deduce template parameter ‘Apply’</code></div><p><strong>原因</strong> ラムダ名の打ち間違いが <code>std::apply</code> に化けた。</p><p><strong>直し方</strong> 宣言と呼び出しの名前を合わせる。</p><p>詳しくは<a href="#common">貼り方と共通の部品</a>、<a href="#beam-errors">コンパイルエラー早見表</a>。</p></div><div class="mb-card"><div class="mb-card-title">コンパイルエラー（<code>reference to ‘rank’ is ambiguous</code> など）</div><p><strong>原因</strong> グローバルな変数や関数の名前が <code>std</code> の名前とぶつかった。</p><p><strong>直し方</strong> 名前を変える。</p><p>詳しくは<a href="#common">貼り方と共通の部品</a>。</p></div></div>
+<h3 id="trouble-sa">焼きなまし</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title">点がほとんど上がらない。受理率（accepted / scored）が 0.01% 以下</div><p><strong>原因</strong> 温度が点差の単位に対して小さすぎ、悪化を受理せず山登りになっている。単位が違う（距離 1000 の問題に hot = 0.01 など）</p><p><strong>直し方</strong> 悪化する手の点差を測って hot、cold を決める。</p><p>詳しくは<a href="#sa-temp">温度は点差と同じ単位</a>、<a href="#sa-time-stats">Stats の読み方</a>。</p></div><div class="mb-card"><div class="mb-card-title">悪化ばかり受理する。最後まで乱歩で、結果が初期解に近い</div><p><strong>原因</strong> 温度が大きすぎる（受理率 99% など）。または gain の符号が逆</p><p><strong>直し方</strong> cold を悪化幅より十分小さくする。gain は「新 − 旧」で、良くなれば正。</p><p>詳しくは<a href="#sa-temp">温度</a>、<a href="#sa-gain">点差の符号と型</a>。</p></div><div class="mb-card"><div class="mb-card-title">search_forward / search_reversible が最初の解を返す（improvements が 0）</div><p><strong>原因</strong> apply（commit）で <code>score</code> を更新していない。呼ぶ前の <code>state.score</code> が初期解の点になっていない</p><p><strong>直し方</strong> <code>score += m.delta</code> を apply か commit に書く。</p><p>詳しくは<a href="#sa-best-search">最良解は answer() で残る</a>。</p></div><div class="mb-card"><div class="mb-card-title">出力が、実行中に見えた最良より悪い</div><p><strong>原因</strong> anneal の型で、改善時の保存を忘れて最後の状態を出している</p><p><strong>直し方</strong> 改善したときに最良解を保存し、それを出力する。</p><p>詳しくは<a href="#sa-best">最良解は自分で残す</a>。</p></div><div class="mb-card"><div class="mb-card-title">差分で持った点数と、最初から計算し直した点数が合わない</div><p><strong>原因</strong> 棄却したときに、盤面かキャッシュを戻していない。または gain の計算が、更新した後の状態を読んでいる</p><p><strong>直し方</strong> 棄却の分岐で戻す。<code>P_CHECK=1</code> で検算を入れる。</p><p>詳しくは<a href="#sa-undo">棄却したら全部戻す</a>。</p></div><div class="mb-card"><div class="mb-card-title">点は伸びるが、出力が不正（制約違反、書式の崩れ）</div><p><strong>原因</strong> 最良解に、罰則つきの score で保存した違法な解が入っている。または出力に最後の状態を使っている</p><p><strong>直し方</strong> 最良は罰則なしの本当の目的で、合法な解だけ保存する。</p><p>詳しくは<a href="#sa-best">最良解</a>、<a href="#sa-undo">棄却したら全部戻す</a>。</p></div><div class="mb-card"><div class="mb-card-title">TLE（期限を超える）</div><p><strong>原因</strong> Timer を入力の後に作った。1 手が重いのに poll が既定の 256。step の中の探索で期限を見ていない。出力の余裕を引いていない</p><p><strong>直し方</strong> Timer を入力の前に作る。重い近傍は poll を 1 にする（<code>tuned(期限, hot, cold, 1)</code>）。</p><p>詳しくは<a href="#sa-time">時間と統計</a>、<a href="#common">共通の節</a>。</p></div><div class="mb-card"><div class="mb-card-title">コンパイルエラーが sa.cpp の中の行（<code>else step(t);</code>、<code>state.score</code> など）に出る</div><p><strong>原因</strong> ラムダの引数の形、または State のメンバ（score、answer、propose、apply、trial、commit、undo、Move の delta）が合っていない</p><p><strong>直し方</strong> <code>required from here</code> の行が自分の呼び出し位置。最初のエラーだけを読む。</p><p>詳しくは<a href="#sa-errors">コンパイルエラー</a>。</p></div><div class="mb-card"><div class="mb-card-title">山登りにしたつもりが、悪化も受理している</div><p><strong>原因</strong> hot と cold がどちらも正になっている（温度が 0 になるのは、どちらかが 0 以下のとき）。<code>P_T0</code>、<code>P_T1</code> が環境に残っていて、書いた値を上書きしている。</p><p><strong>直し方</strong> <code>tuned(期限, 0, 0)</code>（どちらかが 0 なら温度は常に 0）。</p><p>詳しくは<a href="#sa-progress">山登りと progress</a>。</p></div><div class="mb-card"><div class="mb-card-title">tune.py で良かった値が、本番で効かない / 悪くなる</div><p><strong>原因</strong> 書き戻していない（ジャッジに環境変数はない）。または TL を短くして探した値が、長い期限でずれた</p><p><strong>直し方</strong> <code>tuned</code> の数字を書き換え、元の TL で別の seed を確かめる。</p><p>詳しくは<a href="#sa-temp-tuned">tuned と環境変数</a>。</p></div><div class="mb-card"><div class="mb-card-title">罰則の重みを時間で変えると点が跳ねる、最良が悪化する</div><p><strong>原因</strong> 重みが変わったのに今の score を計算し直していない。または罰則つきの score で最良を比べている</p><p><strong>直し方</strong> 重みが変わったら score を計算し直す。最良は本当の目的で比べる。</p><p>詳しくは<a href="#sa-progress">progress</a>、<a href="#sa-best">最良解</a>。</p></div><div class="mb-card"><div class="mb-card-title">整数の点で、悪化したはずの手が必ず受理される / 点が飛ぶ</div><p><strong>原因</strong> 符号なしの型で引いた（3 − 5 が 4294967294）。または大きな値を先に double にして桁が落ちた</p><p><strong>直し方</strong> 符号付きの型で引いてから double にする。</p><p>詳しくは<a href="#sa-gain">点差の符号と型</a>。</p></div></div>
+<h3 id="trouble-both">ビームと焼きなましの両方</h3>
+<div class="mb-grid-2"><div class="mb-card"><div class="mb-card-title"><code>reference to ‘Timer’ is ambiguous</code>（<code>Rng</code> も同じ）</div><p><strong>原因</strong> ビームと焼きなましを両方貼って、<code>using namespace</code> を両方に書いた</p><p><strong>直し方</strong> 片方だけ <code>using</code> し、もう片方は <code>ahc_sa::Timer</code> のように名前を付けて呼ぶ。</p><p>詳しくは<a href="#common">貼り方と共通の部品</a>、<a href="#beam-errors">ビームのコンパイルエラー</a>、<a href="#sa-errors">焼きなましのコンパイルエラー</a>。</p></div></div>
+<h2 id="appendix">補足：確かめた版と扱わないもの</h2>
+<h3 id="appendix-version">確かめたテンプレの版</h3>
+<p>803f732（beam.cpp、sa.cpp）。テンプレを変えたら <code>python3 ahc/tests/run_all.py -k manual</code> で、この説明書の例がまだ通るか確かめる。</p>
+<h3 id="appendix-chokudai">扱わないもの：chokudai サーチ</h3>
+<p>chokudai サーチ（<a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/chokudai.cpp">chokudai.cpp</a>、例は <a href="https://github.com/Misodango/kyopro/blob/main/ahc/templates/samples/chokudai_grid.cpp">chokudai_grid.cpp</a>）は、この説明書では扱いません。どれを使うかの説明は<a href="#choose">どれを使うか</a>にあります。</p>
+</main><!-- /.mb-main -->
+</div><!-- /.mb-wrap -->
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mb-code").forEach(function (box) {
+    var pre = box.querySelector("pre");
+    var btn = box.querySelector(".mb-copy");
+    var label = btn.textContent;
+    function show(text) {
+      btn.textContent = text;
+      setTimeout(function () { btn.textContent = label; }, 1200);
+    }
+    function select() {
+      var r = document.createRange();
+      r.selectNodeContents(pre);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      show("選択した");
+    }
+    btn.addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText(pre.textContent).then(function () { show("コピーした"); }, select);
+      } catch (e) {
+        select();
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""templates/manual.html (説明書) のテスト。
+"""templates/20261211-beam-sa-manual.html (説明書) のテスト。
 
 出典: https://github.com/Misodango/kyopro/blob/main/ahc/tests/test_manual.py
 
@@ -16,7 +16,7 @@ import common
 
 TEMPLATES = common.templates_dir()
 SAMPLES = TEMPLATES / 'samples'
-MANUAL = TEMPLATES / 'manual.html'
+MANUAL = TEMPLATES / '20261211-beam-sa-manual.html'
 HOME = common.AHC / 'templates'  # 相対リンクは実際の置き場所から辿る (--templates でコピーを検査するときも)
 GITHUB = 'https://github.com/Misodango/kyopro/blob/main/'
 N = 50
@@ -26,8 +26,16 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.dup_ids, self.hrefs = set(), [], []
-        self.codes = []  # (data-file, 中身)
-        self._div = []   # div の入れ子。data-file つきなら [file, 文字列のリスト]
+        self.codes = []      # (data-file, 中身)
+        self.h2_ids = []     # h2 の id (id のない h2 は '')
+        self.toc_ids = []    # nav.mb-toc の直下の ol > li > a のリンク先
+        self.bad_code = []   # 言語クラスのない pre > code
+        self._pre = None     # data-file つきの pre の中なら [file, 文字列のリスト]
+        self._nav = 0        # nav.mb-toc の中なら 1、その ol の深さを _ol で数える
+        self._ol = 0
+        self._li = 0         # nav 内で、直下の li の中にいる深さ
+        self._stack = []
+        self._prev = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if 'id' in a:
@@ -35,20 +43,36 @@ class Page(HTMLParser):
             self.ids.add(a['id'])
         if tag == 'a' and 'href' in a:
             self.hrefs.append(a['href'])
-        if tag == 'div':
-            if 'code' in (a.get('class') or '').split() and 'data-file' in a:
-                self._div.append([a['data-file'], []])
-            else:
-                self._div.append(None)
+            if self._nav and self._ol == 1 and a['href'].startswith('#'):
+                self.toc_ids.append(a['href'][1:])
+        if tag == 'h2':
+            self.h2_ids.append(a.get('id', ''))
+        if tag == 'nav' and 'mb-toc' in (a.get('class') or '').split():
+            self._nav = 1
+        if self._nav and tag == 'ol':
+            self._ol += 1
+        if tag == 'pre' and 'data-file' in a:
+            self._pre = [a['data-file'], []]
+        if tag == 'pre':
+            self._prev = 'pre'
+        elif tag == 'code' and self._prev == 'pre':
+            cls = (a.get('class') or '').split()
+            if not any(c.startswith('language-') or c == 'nohighlight' for c in cls):
+                self.bad_code.append(self.getpos()[0])
+            self._prev = None
+        else:
+            self._prev = None
     def handle_endtag(self, tag):
-        if tag == 'div' and self._div:
-            d = self._div.pop()
-            if d:
-                self.codes.append((d[0], ''.join(d[1])))
+        if tag == 'pre' and self._pre:
+            self.codes.append((self._pre[0], ''.join(self._pre[1])))
+            self._pre = None
+        if self._nav and tag == 'ol':
+            self._ol -= 1
+        if tag == 'nav' and self._nav:
+            self._nav = 0
     def handle_data(self, data):
-        for d in self._div:
-            if d:
-                d[1].append(data)
+        if self._pre:
+            self._pre[1].append(data)
 
 
 def parse():
@@ -75,6 +99,14 @@ class StaticTest(unittest.TestCase):
 
     def test_ids_unique(self):
         self.assertEqual(parse().dup_ids, [])
+
+    def test_toc_matches_h2(self):
+        page = parse()
+        self.assertNotIn('', page.h2_ids)
+        self.assertEqual(sorted(page.h2_ids), sorted(page.toc_ids))
+
+    def test_code_has_language(self):
+        self.assertEqual(parse().bad_code, [])
 
     def test_links(self):
         page = parse()
