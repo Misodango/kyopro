@@ -111,6 +111,22 @@ python3 ../templates/scripts/bundle.py --acc ~/kyopro/acc/cpp/main.cpp -I ../tem
 | 出力の型 | AHC046：`pair<char, int>` に入れた方向が、文字でなく数で出力された |
 | パラメータの既定値の桁 | AHC042：W1 の既定値が 6.14463 でなく 0.614463 になっていて、全ケースが時間切れになった |
 
+## 落ちたときの調べ方
+
+`run.py` に FAIL が出たときや、ジャッジで RE になったときは、範囲外のアクセスなどで止まる版 `./dbg` を作って回す。
+
+```bash
+g++ -std=c++23 -O1 -g -D_GLIBCXX_DEBUG -fsanitize=address,undefined -o dbg main.cpp   # zsh では atcppdbg
+ASAN_OPTIONS=handle_abort=1 python3 ~/kyopro/ahc/run.py -c ./dbg -s 0-9
+grep -m1 main.cpp out/0000.err   # 0000 は FAIL した seed にする。出てきた main.cpp:行番号 が落ちた行
+```
+
+- `-fsanitize=address`：配列の範囲外や、解放したメモリに触れた時点で止まる。
+- `-D_GLIBCXX_DEBUG`：`vector` の添字が範囲外のとき、`out-of-bounds index 404, but container only holds 11 elements`（404 番目を読もうとしたが 11 要素しかない）のように表示して止まる。
+- `-fsanitize=undefined`：符号付き整数のオーバーフローなど、結果が決まっていない操作を見つける。
+- `ASAN_OPTIONS=handle_abort=1`：これを付けないと、`vector` の範囲外では標準ライブラリの中の行しか出ず、main.cpp の何行目かが分からない。
+- この版はかなり遅い。時間で打ち切る解法では点数が大きく下がる（AHC002 の解答で、平均 32555 が 6090 になった）ので、点数は比べない。直したら普段のコンパイル（`atcpp`、`-O2`）に戻す。
+
 ## 比べ方と調整（コマンド）
 
 `run.py` は全 seed を並列に実行し、平均・失敗数・最大時間を出す。`K=V` と書くと、環境変数 `P_K` になり、コードの `param("K", 既定値)` がその値を返す。relative は、seed ごとに「比べる版のスコア ÷ 基準のスコア」を出して平均した値。
