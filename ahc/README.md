@@ -3,6 +3,7 @@
 AHC 用の貼り付けテンプレート。パラメータ調整の使い方は `usage.html` をブラウザで開く。
 
 HTTF本選で使う書き直した版 (名前空間つき、例は別ファイル) は [templates/](templates/) にある。下の表はこのフォルダにある元の版。
+本選の最中に見る練習のコードの写し (本人の版と AI が書いた解答) は [httf2027-final-ref/](httf2027-final-ref/) にある。
 
 acc で作った main.cpp の `// clang-format on` より下を消して、ファイルの中身をそのまま貼る。
 1 行目の `// 出典: https://github.com/Misodango/kyopro/...` は消さずに一緒に貼る (コンテスト前に AI で用意したコードは出典を書く必要がある)。
